@@ -1,7 +1,7 @@
 This demo is the absolute quickest way to get TinScript up and running.  It uses a minimal framework, that includes only a shell to enter commands and output text.  For a more interesting demonstration with a framework that uses some minor graphic elements, put together to script an "asteroids" game, see the [[TinQt Demo]].
 
 === Build: ===
-* Download the TinScript 1.0 zip file https://github.com/KidneyThief/TinScript1.0
+* Download the TinScript_2016 zip file https://github.com/KidneyThief/TinScript_2016/archive/master.zip
 * From your TinScript installation, navigate to \\TinScript1.0-master\tinconsole
 * Open the tinconsole.sln, you may have to "Update VC++ Projects" (right-click the solution) for 2012
 * Simply build the solution.
