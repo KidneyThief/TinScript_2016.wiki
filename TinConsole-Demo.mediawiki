@@ -1,4 +1,4 @@
-This demo is the absolute quickest way to get TinScript up and running.  It uses a minimal framework, that includes only a shell to enter commands and output text.  For a more interesting demonstration with a framework that uses some minor graphic elements, put together to script an "asteroids" game, see the [[FLTK Demo]].
+This demo is the absolute quickest way to get TinScript up and running.  It uses a minimal framework, that includes only a shell to enter commands and output text.  For a more interesting demonstration with a framework that uses some minor graphic elements, put together to script an "asteroids" game, see the [[TinQt Demo]].
 
 === Build: ===
 * Download the TinScript 1.0 zip file https://github.com/KidneyThief/TinScript1.0
