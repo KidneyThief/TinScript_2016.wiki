@@ -2,13 +2,13 @@ This demo is the absolute quickest way to get TinScript up and running.  It uses
 
 === Build: ===
 * Download the TinScript_2016 zip file https://github.com/KidneyThief/TinScript_2016/archive/master.zip
-* From your TinScript installation, navigate to \\TinScript1.0-master\tinconsole
-* Open the tinconsole.sln, you may have to "Update VC++ Projects" (right-click the solution) for 2012
-* Simply build the solution.
+* From your TinScript installation, navigate to \\TinScript_2016-master\TinConsole
+* Open the TinConsole.sln, currently meant for VS 2013, but opens successfully in VS 2015 
+* Simply build the solution (I suggest the debug configuration)
 
 === Run the demo: ===
 *  F5 to run the demo!
-*  You can also double-click the tinconsole.exe in the same directory as your solution.
+*  You can also double-click the TinConsole_d.exe in the same directory as your solution.
 *  Remember the language is case sensitive, so for example, execute:
 **  '''''Print("Hello, world!");'''''
 *  You may also want to run the [[Unit Tests]], by executing:
