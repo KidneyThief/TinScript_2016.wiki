@@ -4,7 +4,7 @@ The TinScript Debugger is a fully featured debugging tool, connecting remotely t
 The application itself is developed using Qt 5.0.1, and has the benefits of using the familiar features of Qt, including a configurable layout through a framework of tabbed and docking widgets.
 
 The debugging features for each component are described below.  While they are fairly standard, there are three features that may be of particular interest:
-*  While execution is halted upon triggering a breakpoint, the Console is still active, and capable of sending commands to the target for immediate execution.  See the [[Debugger#console|Console]] for more details.
+*  While execution is halted upon triggering a breakpoint, the Console is still active, and capable of sending commands to the target for immediate execution.  See the [[TinQt Console (Debugger)#console|Console]] for more details.
 *  Conditional breakpoints and tracepoints are supported.  See [[Debugger#breakpoints|Breakpoints]] for more details.
 *  Data breakpoints are supported.  See [[Debugger#variable-watches|Watches]] for more details.
 
