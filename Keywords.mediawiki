@@ -1,0 +1,52 @@
+The syntax of TinScript closely resembles C++ in it usage of [[types]], function definitions, namespaces, flow control, and other elements.
+
+=== Comments ===
+Starting with one of the basics, TinScript supports both single line and block comments:
+* Two forward slashes '//' will allow the parser to ignore all remaining text until a new line character is reached.
+** e.g. '''''<small><font color="purple">float x = 5; // the value of x will be 5</font></small>'''''
+* All text between the start of a block comment <nowiki>/*</nowiki> and the block end <nowiki>*/</nowiki> is ignored.
+** e.g. '''''<small><font color="purple"><br><nowiki>/*</nowiki><br>This entire block of text on multiple lines<br>is ignored by the parser.<br><nowiki>*/</nowiki></font></small>'''''
+
+=== Flow Control ===
+{| class="wikitable" style="text-align:center;"
+|-
+! Statement type
+! style="width:60px;" | Format
+! Example
+! Comments
+|-
+! 'if .. else'
+| <nowiki>if (<condition>)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><consequent statement></nowiki><br>else<br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><alternative statement></nowiki>
+|| '''''<small><font color="purple">// Determine if x is negative<br><nowiki>if (x < 0)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;Print("x is negative");<br>else<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("x is zero or positive");</font></small>'''''
+|| * You can specify a statement block for<br>either the consequent or alternative,<br> using { ... }
+* You can also chain a sequence of<br>'if' statements using 'else if'
+* TinScript always evaluates the entire<br>conditional, and does not "early out".
+|-
+! 'while' loop
+|| <nowiki>while (<condition>)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><statement block></nowiki>
+|| '''''<small><font color="purple">// Print 1 to 10<br>int counter = 1;<br><nowiki>while (counter <= 10)</nowiki><br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(counter);<br>&nbsp;&nbsp;&nbsp;&nbsp;counter = counter + 1;<br>}</font></small>'''''
+|| * As with 'if' statements, you can<br>use { ... } to execute a statement block<br>
+* As with 'if' statements, the entire<br>conditional is evaluated.
+* 'do .. while' loops are not yet supported
+|-
+! 'for' loop
+|| Contains three elements:<br>
+* <nowiki><init></nowiki>: a statement to<br>execute once at the start<br>
+* <nowiki><cont></nowiki>: a conditional that<br>must be true to execute the body<br>
+* <nowiki><iter></nowiki>:  a statement executed<br>each time the body is executed<br>
+<nowiki>for (<init>; <cont>; <iter>)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><statement block></nowiki>
+|| '''''<small><font color="purple">// Print 1 to 10<br>int i;<br><nowiki>for (i= 1; i<= 10; i += 1)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;Print(i);</font></small>'''''
+|| * As with 'if' statements, you can<br>use { ... } to execute a statement block<br>
+* As with 'if' statements, the entire<br>conditional is evaluated.<br>
+* Variable declarations must happen<br>before the 'for' loop - local variables<br>are not scoped beyond the function body.
+|-
+! break
+|| Used to prematurely exit the<br>body of any of the above statements
+|| '''''<small><font color="purple">// Print 1 to 7<br>int i;<br><nowiki>for (i = 1; i < 100; i += 1)</nowiki><br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;// should we exit?<br>&nbsp;&nbsp;&nbsp;&nbsp;if (i == 7)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(i);<br>}</font></small>'''''
+||
+|-
+! continue
+|| Used to prematurely exit the<br>current iteration but does not<br>exit the loop.
+|| '''''<small><font color="purple">// Print even numbers to 10<br>int i;<br><nowiki>for (i = 1; i <= 10; i += 1)</nowiki><br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;// skip odd numbers<br>&nbsp;&nbsp;&nbsp;&nbsp;if ((i % 2) == 1)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(i);<br>}</font></small>'''''
+||
+|}
