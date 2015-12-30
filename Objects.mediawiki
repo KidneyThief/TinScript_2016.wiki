@@ -1,0 +1,43 @@
+This page focuses on the life cycle of objects, and their access and integration with a C++ project.
+
+=== object ===
+
+*  In TinScript, this is a variable type, just like a float or an int variable.  The usage of variables of type object is as a handle.
+** e.g.  '''''<small><font color=purple>object obj_id = create CScriptObject("Test");</font></small>'''''
+*  They can be assigned or passed as parameters - important to note, that this *does not* create a copy of the object.
+** e.g.  '''''<small><font color=purple>object obj_id2 = obj_id;</font></small>'''''<br>both variables refer to the same instance named "Test".
+* Printing a variable of type object will display the ID (integer), which can actually be used to reference the object.  Object IDs are guaranteed unique within a thread.
+** e.g.  '''''<small><font color=purple>Print(obj_id);  // prints a number, say, 57</font></small>'''''
+
+=== create ===
+
+*  Any C++ class that is registered with TinScript, can be instanced using the 'create' keyword (as per the above example.
+*  The class must have a default constructor (no arguments) - the name given ("Test", in our example) is a script identifier that allows you to find that object by name.  Names are neither required to exist, or be unique.
+* The value returned by using the 'create' keyword is of type object, as described above.
+
+=== <nowiki><namespace>::OnCreate()</nowiki> ===
+
+*  The object's namespace is determined upon creation - either by registered C++ class name, or by the name of the object itself. For more details, see the [[Namespaces]] section.  
+** e.g. '''''<small><font color=purple>object obj_id = create CScriptObject("Test");</font></small>'''''<br>will automatically call <small><font color=purple>void Test::OnCreate() { ... }</font></small> if it exists.
+** If that method does not exist, then the C++ class (in this case CScriptObject) is used, and again, if it exists, we automatically call:  '''''<small><font color=purple>void CScriptObject::OnCreate() { ... }</font></small>'''''
+** This is similar, but not a constructor, in the sense that it is top down, calling only the objects actual <nowiki><namespace>::OnCreate()</nowiki> method.  You can mimic a constructor by scripting your ::OnCreate() methods to each call their parent class' ::OnCreate().
+
+=== destroy ===
+*  Since we have a 'create', we also have a 'destroy' keyword - which does what you would expect, it deletes an instance of an object.  Variables of type object will still retain the integer value of the ID, but using them to try to access an object will give an "Unable to find object" error.
+
+=== <nowiki><namespace>::OnDestroy()</nowiki> ===
+
+*  As in the case with ::OnCreate(), this method is automatically called when the destroy keyword is used to delete an object.
+*  And also in the same spirit, ::OnDestroy() is not a destructor - only the object's actual <nowiki><namespace>::OnDestroy()</nowiki> method is called.  You must manually call the parent namespace methods manually, if you want the same behavior as a destructor.
+** e.g. '''''<small><font color=purple>destroy obj_id;</font></small>'''''<br>will automatically call '''''<small><font color=purple>void Test::OnDestroy() { ... }</font></small>''''' if it exists.
+
+=== self ===
+
+*  There's an implicit 'this' keyword in C++, the TinScript equivalent is the 'self' keyword.  If you are within an object's method (anywhere in the hierarchy), the 'self' keyword is used to refer to the object who's method is currently being executed.
+** e.g. '''''<small><font color=purple>object obj_id = create CScriptObject("Test");<br>Print(obj_id);  // suppose it printed '41'.</font></small>'''''<br>We know that the ::OnCreate() is automatically called - suppose we had implemented:<br>'''''<small><font color=purple>void Test::OnCreate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print(self); // This would *also* print '41'<br>}</font></small>'''''
+*  The reason for the 'self' keyword, is to differentiate between local variables, and members of objects.  Within unittest.cpp, a class CBase has been registeredas well as a member named "floatvalue" (of type float, obviously), with a default value of 27.0f.
+** Suppose we had implemented:<br>'''''<small><font color=purple>object obj_id = create CBase("TestBase");<br>void TestBase::OnCreate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float floatvalue = 19.0f;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print(floatvalue); // prints 19.0000, as it refers to the local variable<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print(self.floatvalue); // prints 27.0000, since it's refering to the object member, not the local value.<br>}</font></small>'''''
+*  To go one step further, object can have members *added*, by declaring a variable using the self keyword:
+** e.g. Had we implemented the following methods, note the declaration of self.new_member in ::OnCreate()<br>and the print statement in ::TestNewMember()<br>'''''<small><font color=purple>void TestBase::OnCreate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int self.new_member = 15;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.TestNewMember(); // calls the method implemented below<br>}<br>void TestBase::TestNewMember()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print(self.new_member);  // prints 15<br>}</font></small>'''''
+*  Accessing members uses the same syntax, whether the member is a class member registered from code, or a member declared in script.  It is also the same, whether you reference a member through an object handle, or via the 'self' keyword.
+** e.g. Assuming the above methods were executed<br>'''''<small><font color=purple>object obj_id = create CBase("TestBase");<br>Print(obj_id.new_member); // also prints 15</font></small>'''''
