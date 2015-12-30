@@ -1,0 +1,52 @@
+A useful construct for managing data, TinScript supports the use of associative arrays.  This is one of the few elements of the language that was deemed so useful, that it is supported, even though there is no direct syntactic equivalent in C++.
+
+==== hashtable ====
+
+The array is declared, and then individual entries are defined using an n-dimensional key.  The actual variable type is named 'hashtable'.  The individual entries are all independently declared, as whatever type you'd like.
+
+For example, suppose we were implementing a game, and wanted to store the "weapon damage", for an assortment of different weapons, where the damage was dependent on:
+*  The weapon type
+*  The target receiving the damage
+*  The player skill level.
+
+Example:
+*  We have two weapons: a Colt .45 and a Bazooka.
+*  We have three types of damage recipients:  A soldier, A Jeep, and A Tank.
+*  We have two skill levels - easy and hard
+
+First we declare the hashtable
+*  '''''hashtable gWeaponDamage;'''''
+
+Then we declare the array elements (in this case, as %damage to the target)
+*  '''''<nowiki>// define all the data associated with the Colt</nowiki><br><nowiki>float gWeaponDamage["Colt", "soldier", "easy"] = 100.0f;</nowiki><br><nowiki>float gWeaponDamage["Colt", "soldier", "hard"] = 50.0f;</nowiki><br><nowiki>float gWeaponDamage["Colt", "jeep", "easy"] = 20.0f;</nowiki><br><nowiki>float gWeaponDamage["Colt", "jeep", "hard"] = 5.0f;</nowiki><br><nowiki>float gWeaponDamage["Colt", "tank", "easy"] = 10.0f;</nowiki><br><nowiki>float gWeaponDamage["Colt", "tank", "hard"] = 0.0f;</nowiki>'''''
+*  '''''<nowiki>// define all the data associated with the Bazooka</nowiki><br><nowiki>float gWeaponDamage["Bazooka", "soldier", "easy"] = 100.0f;</nowiki><br><nowiki>float gWeaponDamage["Bazooka", "soldier", "hard"] = 90.0f;</nowiki><br><nowiki>float gWeaponDamage["Bazooka", "jeep", "easy"] = 100.0f;</nowiki><br><nowiki>float gWeaponDamage["Bazooka", "jeep", "hard"] = 50.0f;</nowiki><br><nowiki>float gWeaponDamage["Bazooka", "tank", "easy"] = 50.0f;</nowiki><br><nowiki>float gWeaponDamage["Bazooka", "tank", "hard"] = 20.0f;</nowiki>'''''
+
+Now define a global to determine the skill level, and function to determine "how much damage to receive
+*  '''''string gPlayerSkillLevel = "easy";
+*  '''''float LookUpDamagePercent(string weapon_type, object recipient)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;// get the type of target being shot<br>&nbsp;&nbsp;&nbsp;&nbsp;string target_type = recipient.GetObjectName();<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// loop up in the hashtable, find the damage percent to apply<br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki>float damage_percent = gWeaponDamage[weapon_type, target_type, gPlayerSkillLevel];</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;Print("The percentage of damage to deal is: ", damage_percent);<br>&nbsp;&nbsp;&nbsp;&nbsp;return (damage_percent);<br>}
+
+Implement the targets:
+
+*  '''''// initialize our soldier<br>void Soldier::OnCreate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.max_health = 100;<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.health = 100;<br>}
+*  '''''// initialize our tank<br>void Tank::OnCreate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.max_health = 10000;<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.health = 10000;<br>}
+*  '''''// define an "apply damage" function<br>void ApplyDamage(string weapon_type, object target)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;float percent = LookUpDamagePercent(weapon_type, target);<br><br>&nbsp;&nbsp;&nbsp;&nbsp;float amount = (percent / 100.0f) * target.max_health;<br>&nbsp;&nbsp;&nbsp;&nbsp;target.health -= amount;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(target.GetObjectName(), " now has health: ", target.health);<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// see if we're dead<br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki>if (target.health <= 0)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print("I'm dead!");<br>}'''''
+
+Test run:
+*  '''''// create a soldier and a tank<br>object soldier = create CScriptObject("Soldier");<br>object tank = create CScriptObject("Tank");'''''
+*  '''''// put the game in "hard" mode<br>gPlayerSkillLevel = "hard";'''''
+*  '''''// shoot the soldier<br>ApplyDamage("Colt", soldier);'''''
+** output:  The percentage of damage to deal is 50.0000<br>output:  Soldier now has health: 50
+*  '''''ApplyDamage("Bazooka", soldier);'''''
+** output:  The percentage of damage to deal is 90.0000<br>output:  Soldier now has health: -40<br>output:  I'm dead!
+*  '''''// shoot the tank<br>ApplyDamage("Colt", tank);'''''
+**  output:  The percentage of damage to deal is 0.0000<br>output:  Tank how has health:  10000
+*  '''''ApplyDamage("Bazooka", tank);'''''
+**  output:  The percentage of damage to deal is 20.0000<br>output:  Tank now has health:  8000
+*  '''''ApplyDamage("Bazooka", tank);'''''
+**  output:  The percentage of damage to deal is 20.0000<br>output:  Tank now has health:  6000
+<br>
+*  The above example uses an associative array to manage and organize data - another example uses one to create a function table, and can be found in the section describing the [[Scheduler#wiki-function-table-example|Scheduler]].
+
+
+
+
