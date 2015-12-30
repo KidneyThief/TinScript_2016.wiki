@@ -1,0 +1,66 @@
+One of the benefits of many scripting languages is the ability to set up automatic script calls.  We've already seen the automatic calling of ::OnCreate() and ::OnDestroy().  Taking this a step further, the idea that a script can run in parallel with the update of an object is extremely useful.  One such approach is the use of co-routines, as found in other languages.
+
+==== Schedules and Co-routines ====
+
+In TinScript, we use a scheduler.  It could be argued that there are no problems that one approach can solve, that cannot be solved by the other - co-routines and schedulers are somewhat interchangeable.  As such, preference may be the main factor in choosing a language that supports one over the other.
+
+An example of each:
+*  A co-routine has multiple access points, and the ability to suspend execution (pause, yield...) and to pick up where we left of, when the co-routine is resumed (a pseudo code example):
+**  '''''function MyUpdate()<br>&nbsp;&nbsp;&nbsp;&nbsp;DoUpdatePhase1()<br>&nbsp;&nbsp;&nbsp;&nbsp;print("end of phase 1")<br>&nbsp;&nbsp;&nbsp;&nbsp;coroutine.yield()<br>&nbsp;&nbsp;&nbsp;&nbsp;DoUpdatePhase2()<br>&nbsp;&nbsp;&nbsp;&nbsp;print("end of phase 2")<br>end'''''
+
+*  Conversely, the functions when used in a schedule, execute from start to finish - just like in c++, there's no "pausing" the execution of a function call - it will execute until it hits the end of the function (or a return statement).  This does require the function to use, say, a state variable to achieve the same result (A TinScript example):
+**  '''''void MyUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;if (self.updatePhase == 1)<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DoUpdatePhase1();<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print("End of phase 1");<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.updatePhase = 2;<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;else if (self.updatePhase == 2)<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DoUpdatePhase2();<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print("End of phase 2");<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;schedule(self, 1, Hash("MyUpdate"));&nbsp;&nbsp;// schedule MyUpdate() to be called again next frame<br>}
+
+*  There is one main reason why I chose to go with a scheduler for TinScript:
+**  In the first example using a co-routine, the implementation reads a bit cleaner, but keep in mind that the script is responsible for the current state of the execution of the function.  The local variables and the current instruction to be executed when the co-routine is resumed - all of this is owned by the script.  This means, if you pause the game, and '''change''' the implementation of MyUpdate() while it is currently suspended, you'll either have find a way to also save and restore the co-routine context... *or* more likely, you'll simply destroy and recreate the object, starting the co-routine from the beginning.
+**  In the second example, the function executes completely (either phase 1, or phase 2), until it schedules another call to itself.  At this point, the function is stateless - if you pause the game, change the implementation of MyUpdate(), and recompile the script, nothing is lost.  When the game resumes, and the scheduler dispatches the next call to MyUpdate(), it simply finds the new implementation.  This, to me, allows much more flexibility in editing scripts and better supports speeding up the iteration of a runtime development approach.
+
+==== schedule ====
+*  The syntax for using the keyword schedule is:
+**  <nowiki>schedule(<object id>, <time msec>, <function hash>, <arg1>, <arg2>, ....);</nowiki>
+*  If the object ID is 0, then we're calling a global function, instead of an object member function.  Examples:
+**  '''''schedule(0, 5000, Hash("Print"), "This statement is printed in 5 seconds.");'''''
+***  In 5 seconds (5000 msec), the function Print() is called, with the above sentence.
+*  If the object ID is not 0, then we're calling the member function for an object.
+**  '''''void Foobar::PrintMyName()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("My name is ", self.GetObjectName());<br>}<br>object test_obj = create CScriptObject("Foobar");<br>schedule(test_obj, 5000, Hash("PrintMyName"));'''''
+***  In 5 seconds, the method ::PrintMyName() for object test_obj is executed.
+
+==== ScheduleCancel() ====
+*  Scheduling a function call, especially from a function to itself, can generate a potentially never ending thread.  Iterating on a function that schedules function calls - because this is happening at runtime, has the potential to spawn multiple "threads".  This can get unwieldy, or be problematic.
+*  Every call to schedule, whether it be for an object method, or a global function, returns a unique integer ID.  This ID can be used to cancel a schedule, through the function:
+**  '''''ScheduleCancel(<nowiki><id></nowiki>);'''''
+*  In practice, it's a good idea to implement the use of schedules as:
+**  '''''void TestObject::MyUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;// declare a member var to store the schedule id<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.update_sched_id;&nbsp;&nbsp;// even better, do this in ::OnCreate()<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// ...  update code ...<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// cancel any redundant threads<br>&nbsp;&nbsp;&nbsp;&nbsp;ScheduleCancel(self.update_sched_id);<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// schedule the next call to update<br>&nbsp;&nbsp;&nbsp;&nbsp;self.update_sched_id = schedule(self, 1, Hash("MyUpdate"));<br>}'''''
+*  There are two more convenience functions:
+**  <nowiki>ScheduleCancelObject(<object id>);</nowiki>
+***  This will cancel all pending schedules for a given object.  This happens automatically if the object is destroyed.
+**  ListSchedules();
+***  This will print out a list of pending scheduled calls, and the object that owns the schedule.
+
+==== execute ====
+*  A convenience keyword added, the performs much like 'schedule', is the command 'execute'.  The only difference is, it happens immediately, and you don't specify a <nowiki><time msec></nowiki> as you do for a schedule()
+**  <nowiki>execute(<object id>, <function hash>, <arg1>, <arg2>, ...);</nowiki>
+**  '''''execute(0, Hash("Print"), "This message prints instantly!");'''''
+***  As expected, the output is the same as if you had entered the command:  '''''Print("This message prints instantly!");'''''
+*  So why have this feature?
+**  This is essentially a replacement for having functions as first-class values of the language.  You can't pass a "function pointer" as an argument, but you can pass a <nowiki><function hash></nowiki> as an integer argument, and then '''''execute()''''' it.
+**  In conjunction with storing the values from Hash() in an [[Associative Arrays|Associative Array]], you can create your own function dictionary.  We'll look at an example at the end of this section.
+
+==== Hash() and Unhash() ====
+*  You'll notice in all the previous examples, when we schedule a function call, we hash the string name of the function.  The primary reason for this is because it allows schedules you to cache the "id" of the function, so it doesn't have to hash a string (expensive) every time you want to schedule.  Hash() returns an integer, which can be stored in a variable.  As mentioned above, storing the hashes of functions in an [[Associative Arrays|Associative Array]] allows you to set up a function dictionary.
+
+==== Function table example ====
+*  We'll look at an example setting up a function dictionary, using an [[Associative Arrays|Associative Array]] to store function hashes, combined with the keyword 'execute'.
+**  First, we'll define some response functions, based on a "mood":
+***  '''''void MoodObject::HappyResponse()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Isn't it a nice day?");<br>}<br>void MoodObject::SadResponse()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("I need a hug.");<br>}<br>void MoodObject::AngryResponse()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Go away!");<br>}'''''
+*  Now we'll set up a function table of the different responses.
+**  '''''hashtable gResponseFunctions;<br>int gResponseFunctions["happy"] = Hash("HappyResponse");<br>int gResponseFunctions["sad"] = Hash("SadResponse");<br>int gResponseFunctions["angry"] = Hash("AngryResponse");'''''
+*  Finally, we'll set up "set mood", and a "response" function, using the function table:
+**  '''''void MoodObject::SetMood(string mood)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;string self.mood = mood;<br>}<br>void MoodObject::OnGreeting(string greeting)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(greeting);<br>&nbsp;&nbsp;&nbsp;&nbsp;execute(self, gResponseFunctions[self.mood]);<br>}'''''
+*  Test run:
+**  '''''object moody = create CScriptObject("MoodObject");<br>moody.SetMood("happy");<br>moody.OnGreeting("Hi Moody, how are you?");'''''
+***  output:  Hi Moody, how are you?<br>output:  Isn't it a nice day?
+** '''''moody.SetMood("sad");<br>moody.OnGreeting("Hi Moody, how are you?");'''''
+***  output:  Hi Moody, how are you?<br>output:  I need a hug.
+** '''''moody.SetMood("angry");<br>moody.OnGreeting("Hi Moody, how are you?");'''''
+***  output:  Hi Moody, how are you?<br>output:  Go away!
