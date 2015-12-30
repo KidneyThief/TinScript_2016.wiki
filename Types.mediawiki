@@ -1,0 +1,124 @@
+The following is a list of the types available within Tinscript, for both literal values, and for variables.  All types are supported as part of the integration to C++, in that any C++ function signature that is comprised of any combination of the following types, can be directly registered and called from script.  The reverse is true as well - any scripted function can be called from code.
+
+=== int ===
+* Identical to the standard C++ implementation, this type stores a 32-bit signed integer value.
+* Assignment can be in decimal, hexadecimal or binary
+** e.g. '''''<small><font color="purple">int value = 13;</font></small>'''''
+** e.g. '''''<small><font color="purple">int value = 0x0d; // also 13</font></small>'''''
+** e.g. '''''<small><font color="purple">int value = 0b1101 // also 13</font></small>'''''
+* Conversion from other types include:
+{| class="wikitable" style="text-align:center; width:200px; height:200px;"
+|-
+! Convert from type
+! Description
+! Example
+! Result
+|-
+! float
+| Numerical assignment, with loss of precision || '''''<small><font color="purple">int x = 5.3f;</font></small>''''' || x contains 5
+|-
+! bool
+| Assigns the numerical value 1 or 0, converted from true or false || '''''<small><font color="purple">int x = true;<br>int x = false;</font></small>''''' || x contains 1.0<br>x contains 0.0
+|-
+! string
+| Assigns the value of a valid numerical string, 0 otherwise || '''''<small><font color="purple">int x = "5";<br>int x = "cat";</font></small>''''' || x contains 5<br>x contains 0
+|-
+! object
+| Because type object is stored internally as an unsigned<br>32-bit int, conversion to int gives the numerical value, but<br>the value itself has no meaning beyond a reference.<br>However, if the object does not exist, the value is 0.
+| '''''<small><font color="purple">// assume object obj<br>int i = obj;</font></small>'''''
+| x is non-zero<br>if 'obj' exists;<br>0 otherwise
+|}
+
+=== float ===
+* Identical to the standard C++ implementation, this type stores a 32-bit signed real value.
+* Assignment can include the trailing 'f' (as per C++)
+** e.g. '''''<small><font color="purple">float x = 3.5f;</font></small>'''''
+*Conversion from other types include:
+{| class="wikitable" style="text-align:center; width:200px; height:200px;"
+|-
+! Convert from type
+! Description
+! Example
+! Result
+|-
+! int
+| Numerical assignment || '''''<small><font color="purple">float x = 5;</font></small>''''' || x contains 5.0
+|-
+! bool
+| Assigns the numerical value 1.0 or 0.0, converted from true or false || '''''<small><font color="purple">float x = true;<br>float x = "cat";</font></small>''''' || x contains 1<br>x contains 0
+|-
+! string
+| Assigns the value of a valid numerical string, 0.0 otherwise || '''''<small><font color="purple">float x = "5.3f";<br>float x = "cat";</font></small>''''' || x contains 5.3<br>x contains 0.0
+|-
+! object
+| There is no conversion from type object to float
+||
+||
+|}
+
+=== bool ===
+* Identical to the standard C++ implementation, the value this type stores is either true or false.
+* Assignment uses the keywords true and false
+** e.g. bool success = true;
+{| class="wikitable" style="text-align:center; width:200px; height:200px;"
+|-
+! Convert from type
+! Description
+! Example
+! Result
+|-
+! int
+| Non-zero values are true  || '''''<small><font color="purple">bool value = 5;</font></small>''''' || value contains true
+|-
+! float
+| Non-zero values are true || '''''<small><font color="purple">bool value = -5.3f;</font></small>''''' || value contains true
+|-
+! string
+| Strings "true" and "false" convert directly;<br>Numerically valid non-zero strings are true<br>Non-empty strings are true (including " ")<br>All other strings are false || '''''<small><font color="purple">bool value = "false";<br>bool value = "-3.4f";<br>bool value = "cat"</font></small>''''' || value contains false<br>value contains true<br>value contains true
+|-
+! object
+| The converted value is true, if the object exists,<br>false otherwise.  However, using IsObject() is<br>recommended.
+| '''''<small><font color="purple">// assume object obj<br>bool val = obj;</font></small>'''''
+| val is true if 'obj'<br>exists; false otherwise
+|}
+
+=== string ===
+* The C++ equivalent to a string is a const char*.
+* Assignment would resemble a literal string assignment, as opposed to a cout or sprintf() implementation.
+** e.g. '''''<small><font color="purple">string hello = "Hello world!";</font></small>'''''
+* String literals are delineated by double quotes, single quotes, or back quotes, to provide a way to embed delineation characters without having to escape them.
+** e.g. '''''<small><font color="purple">string str = 'This is one way to print a " (double quote) character';</font></small>'''''
+* String values are stored in a reference counted string table, so their storage is protected as long as there is at least one variable still assigned to that string value. Unreferenced strings are removed from the string table upon completion of a function call.
+* Conversion to and from a string is guaranteed for all types. This is guaranteed as one of the requirements of registering a type includes registering both "to string" and "from string" methods.
+{| class="wikitable" style="text-align:center; width:200px; height:200px;"
+|-
+! Convert from type
+! Description
+! Example
+! Result
+|-
+! int
+| Assigns the numerical string equivalent  || '''''<small><font color="purple">string str = 5;</font></small>''''' || str contains "5"
+|-
+! float
+| Assigns the numerical string equivalent,<br>although the trailing 'f' is removed,<br>and the string will contain 4x decimal places.|| '''''<small><font color="purple">string str = -5.43f;</font></small>''''' || str contains "-5.4300"
+|-
+! bool
+| Boolean values are converted to "true" and "false"; || '''''<small><font color="purple">string str = true;</font></small>''''' || str contains "true"
+|-
+! object
+| As with converting from type object to type int,<br>The numerical value of the "object handle"<br>will be converted to a string.
+| '''''<small><font color="purple">// assume object obj<br>string str = obj;</font></small>'''''
+| str is non-zero<br>if 'obj' exists;<br>"0" otherwise
+|}
+
+=== object ===
+* The C++ equivalent to an object value is a 32-bit unsigned integer, equivalent to an ID number assigned to each instance.
+* It has a unique type, to ensure we script math operations using object types.
+* Variables of type object are usually assigned as the result either a "create" statement, or a call to FindObject().
+* Assigning an object value never creates a duplicate of the object - they should be treated as handles.
+* There are no valid conversions to type object - instead, use the function FindObject();
+** e.g. '''''<small><font color="purple">object playerObject = create CScriptObject("Player");</font></small>'''''
+** e.g. '''''<small><font color="purple">object playerObject = FindObject("Player");</font></small>'''''
+* C++ registered functions that manipulate objects (not object members, but objects passed as parameters) must call <nowiki>FindObjectEntry(<objectID>)</nowiki>, and static_cast<> the result back to the appropriate C++ pointer.
+* As objects are a key component of the integration of TinScript into a C++ project, more information on using objects can be found in their own section.
