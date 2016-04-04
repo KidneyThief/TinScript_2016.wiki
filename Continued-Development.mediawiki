@@ -4,7 +4,6 @@ Development of TinScript is an ongoing effort.  The current implementation is co
 
 *  'do - while()' statements have not yet been added to the syntax.
 *  'switch' statements have also not yet been added.
-*  'enum' as a type will be added - including registration from C++.
 *  Arrays...  this is a hugely important feature to be addressed soon.
 **  We have global associative arrays, CObjectGroup and CObjectSet implementations that can be used to solve many problems requiring the use of normal arrays - but the language will not be complete until regular arrays are supported.
 
