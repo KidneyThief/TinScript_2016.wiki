@@ -19,4 +19,4 @@ The integration of TinScript into a C++ solution is through the class CScriptCon
 **  '''''TinScript::DestroyContext();'''''
 ***  Once the application is finished, and you are shutting down the system, destroying the context will clean up all traces of Tinscript.
 
-That's all there is to it.  Once these three steps are in place, you're free to execute scripts, commands, bind classes, members and methods, and begin developing in a runtime environment.  The [[FLTK Demo]] is a clear example of integrating TinScript into a simple framework application, and then scripting a very simple asteroids game.
+That's all there is to it.  Once these three steps are in place, you're free to execute scripts, commands, bind classes, members and methods, and begin developing in a runtime environment.  The [[TinQt Demo]] is a clear example of integrating TinScript into a simple framework application, and then scripting a very simple asteroids game.
