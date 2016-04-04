@@ -77,7 +77,7 @@ There are two convenience macros provided to prevent 'Dead Code Elimination':
 
 All these macros do is to declare a global variable in the file subject to 'Dead Code Elimination', and then extern and set that variable from the main executable code path.  This is likely to be a compiler specific solution - so be aware of it when taking TinScript to other platforms.
 
-The [[Unit Tests]] are all examples of functions, none of which are directly called anywhere from the executable.  Both unittest.cpp, and from the [[FLTK Demo]], TinFLTKDemo.cpp use these macros to avoid dead code elimination.
+The [[Unit Tests]] are all examples of functions, none of which are directly called anywhere from the executable.  Both unittest.cpp, and from the [[TinQt Demo]], TinQtDemo.cpp use these macros to avoid dead code elimination.
 
 
 
