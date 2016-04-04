@@ -44,4 +44,4 @@ This page focuses on the life cycle of objects, and their access and integration
 
 === createlocal ===
 
-If you need to use an object, only for the duration a function is executing, you can create a local object using the keyword '''''<small><font color=purple>createlocal</font></small>'''''.  It works exactly the same as '''''<small><font color=purple>create</></small>''''', except the object created is automatically destroyed once the function goes out of scope.
+If you need to use an object, only for the duration a function is executing, you can create a local object using the keyword '''''<small><font color=purple>createlocal</font></small>'''''.  It works exactly the same as '''''<small><font color=purple>create</font></small>''''', except the object created is automatically destroyed once the function goes out of scope.
