@@ -52,6 +52,15 @@ A new keyword recently added, this operates exactly the same as '''schedule''', 
 ==== Hash() and Unhash() ====
 *  You'll notice in all the previous examples, when we schedule a function call, we hash the string name of the function.  The primary reason for this is because it allows schedules you to cache the "id" of the function, so it doesn't have to hash a string (expensive) every time you want to schedule.  Hash() returns an integer, which can be stored in a variable.  As mentioned above, storing the hashes of functions in an [[Associative Arrays|Associative Array]] allows you to set up a function dictionary.
 
+==== hash() vs Hash() ====
+An optimization has recently been added.  Hashing a string is an iterative process, so it can have a slight impact on performance.  There are two ways to calculate the has of a string:
+*  '''Hash(<argument>)''':  This is compiled to a function call.
+**  The upside is, you can algorithmically create a string, or pass in the argument in any way you'd like.
+**  The downside is, if used within a loop or repeated function, it hashes the argument each time.
+* '''hash("string literal")''':  This uses the keyword hash, and while it has a similar syntax to a function call, it isn't a true function, and can only be used with a string literal.
+**  The upside is, the result becomes part of the compiled code, so there is no runtime performance impact.
+**  The downside is, only a string literal can be used, so it can't be used with an expression where the string could be determined algorithmically.
+
 ==== Function table example ====
 *  We'll look at an example setting up a function dictionary, using an [[Associative Arrays|Associative Array]] to store function hashes, combined with the keyword 'execute'.
 **  First, we'll define some response functions, based on a "mood":
