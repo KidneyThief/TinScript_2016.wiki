@@ -26,7 +26,7 @@ An example of each:
 ***  In 5 seconds, the method ::PrintMyName() for object test_obj is executed.
 
 ==== repeat ====
-A new keyword recently added, this functions exactly the same as '''schedule''', except instead of the function being called once, when the given msec duration has elapsed, the function will be called repeatedly.
+A new keyword recently added, this operates exactly the same as '''schedule''', including the same argument list, except instead of the function being called once, the function will be called repeatedly, every time the specified milliseconds has elapsed.
 
 ==== ScheduleCancel() ====
 *  Scheduling a function call, especially from a function to itself, can generate a potentially never ending thread.  Iterating on a function that schedules function calls - because this is happening at runtime, has the potential to spawn multiple "threads".  This can get unwieldy, or be problematic.
