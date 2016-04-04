@@ -65,6 +65,15 @@ As with global variables, the macros to register global functions are almost ide
 ***  '''''int32 UnitTest_MultiplyBy2(int32 number);'''''
 ***  '''''CVector3f UnitTest_V3fNormalize(CVector3f v0);'''''
 
+=== Enum Registration ===
+
+If you consider an enum to be a set of named integer constants, it would be convenient to have the same access from script.  In fact, even in C++, it can be convenient to have an array of const char* enum_strings[], where each an enum value used to index into the array, will be the string corresponding to the enum name.  C# handles this with its .ToString() conversion, but C++ isn't so lucky.
+
+We've added a method through the use of some macros that allow a single #define that specifies the enum entries and their values, to be used to create the enum class, a const char* array, and global int variables, registered so their values are accessible from TinScript:
+
+*  First define the tuple:
+** '''''<small>#define MyEnum(TestEnum, ENUM_ENTRY) \<br>ENUM_ENTRY(TestEnum, Foo, 1) \<br>ENUM_ENTRY(TestEnum, Bar, 1)</small>'''''
+
 === Dead Code Elimination ===
 
 One of the problems with integrated scripting, is that functions that are never called directly from code, are stripped out of the executable as a compiler optimization.  This is because the compiler considers such functions as "unreachable code".  This is known as 'Dead Code Elimination', and is obviously a problem if a script calls a registered function, and the function implementation has been removed.
