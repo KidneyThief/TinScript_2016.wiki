@@ -54,7 +54,7 @@ A new keyword recently added, this operates exactly the same as '''schedule''', 
 
 ==== hash() vs Hash() ====
 An optimization has recently been added.  Hashing a string is an iterative process, so it can have a slight impact on performance.  There are two ways to calculate the has of a string:
-*  '''Hash(<argument>)''':  This is compiled to a function call.
+*  '''Hash(<nowiki><argument></nowiki>)''':  This is compiled to a function call.
 **  The upside is, you can algorithmically create a string, or pass in the argument in any way you'd like.
 **  The downside is, if used within a loop or repeated function, it hashes the argument each time.
 * '''hash("string literal")''':  This uses the keyword hash, and while it has a similar syntax to a function call, it isn't a true function, and can only be used with a string literal.
