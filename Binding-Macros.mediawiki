@@ -72,7 +72,13 @@ If you consider an enum to be a set of named integer constants, it would be conv
 We've added a method through the use of some macros that allow a single #define that specifies the enum entries and their values, to be used to create the enum class, a const char* array, and global int variables, registered so their values are accessible from TinScript:
 
 *  First define the tuple:
-** '''''<small>#define MyEnum(TestEnum, ENUM_ENTRY) \<br>ENUM_ENTRY(TestEnum, Foo, 1) \<br>ENUM_ENTRY(TestEnum, Bar, 1)</small>'''''
+** '''''<small>#define MyEnum(TestEnum, ENUM_ENTRY) \<br>ENUM_ENTRY(TestEnum, Foo, 0) \<br>ENUM_ENTRY(TestEnum, Bar, 1)</small>'''''
+* Use the following macro to define the C++ enum class:
+** '''''<small>CREATE_ENUM_CLASS(TestEnum, MyEnum); // defines: enum class TestEnum { Foo = 0, Bar = 1 };</small>'''''
+* Use this macro to create a table of matching strings (the name of the array appends 'Strings':
+** '''''<small>CREATE_ENUM_STRINGS(TestEnum, MyEnum); // declares: const char* TestEnumStrings[] = { "Foo", "Bar" };</small>'''''
+*  Finally, register global int variables, accessible from TinScript (note the variables are pre-pended by the enum table name:
+** '''''<small>REGISTER_SCRIPT_ENUM(TestEnum, MyEnum); // registers: int TestNum_Foo = 0; int TestNum_Bar = 1;</small>'''''
 
 === Dead Code Elimination ===
 
@@ -87,6 +93,5 @@ There are two convenience macros provided to prevent 'Dead Code Elimination':
 All these macros do is to declare a global variable in the file subject to 'Dead Code Elimination', and then extern and set that variable from the main executable code path.  This is likely to be a compiler specific solution - so be aware of it when taking TinScript to other platforms.
 
 The [[Unit Tests]] are all examples of functions, none of which are directly called anywhere from the executable.  Both unittest.cpp, and from the [[TinQt Demo]], TinQtDemo.cpp use these macros to avoid dead code elimination.
-
 
 
