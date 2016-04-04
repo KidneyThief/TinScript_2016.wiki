@@ -24,7 +24,7 @@ All of the functions listed below are available as both part of your script logi
 *  '''''ScheduleCancel();'''''
 **  Debugging a "runaway" thread, is often easier if you pause the system, '''''ListSchedules();''''', and then kill the thread that is being developed.
 *  '''''ScheduleCancelObject();'''''
-**  Same as above, except kills all scheduled methods associated with a specific object.  See the [[Scheduler]] section for more details.
+**  Same as above, except kills all scheduled methods associated with a specific object.  See the [[Scheduler and Function Tables]] section for more details.
 
 === Default Object Methods ===
 
