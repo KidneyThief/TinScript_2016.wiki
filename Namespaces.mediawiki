@@ -45,15 +45,15 @@
 ***  output:  My health is now 0
 ***  output:  I've had better days...
 
-==== LinkNamespaces ====
+==== Linking Namespaces ====
 *  The hierarchy of methods and members for an object isn't limited to just one extension above code.  Just like a hierarchy of class definitions in C++.  You can link a child namespace to a parent, allowing an object access to all the parent methods, and overriding what is needed for the child.
 
 *  In addition, you can explicitly call a method in any namespace by explicitly specifying the namespace as part of the call, instead of the self.
 
-*  As in declaring new members for an object, it is highly recommended that you only LinkNamespaces from within the ::OnCreate() method, and that you immediately call the parent ::OnCreate().
+*  The syntax for "deriving" or linking a namespace to a parent is similar to a class definition in C++.  When we define the ::OnCreate() method, we add a : <parentNamespace>.  As it servers the purpose of a constructor, this is the only method that permits this syntax.
 
 *  Extending on the above example, supposed we want to create a shielded character that only takes a percentage of the damage.  First we define an OnCreate() ShieldedCharacter, and link it to the parent.
-**  '''''ShieldedCharacter::OnCreate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;// link our namespace to the parent<br>&nbsp;&nbsp;&nbsp;&nbsp;LinkNamespaces("ShieldedCharacter", "Character");<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// call the parent OnCreate() to maintain the hierarchy<br>&nbsp;&nbsp;&nbsp;&nbsp;Character::OnCreate();<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// add a mitigation percent member for our shield<br>&nbsp;&nbsp;&nbsp;&nbsp;float self.shield_strength = 30.0f;<br>}'''''
+**  '''''ShieldedCharacter::OnCreate() : Character<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;// link our namespace to the parent<br>&nbsp;&nbsp;&nbsp;&nbsp;LinkNamespaces("ShieldedCharacter", "Character");<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// call the parent OnCreate() to maintain the hierarchy<br>&nbsp;&nbsp;&nbsp;&nbsp;Character::OnCreate();<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// add a mitigation percent member for our shield<br>&nbsp;&nbsp;&nbsp;&nbsp;float self.shield_strength = 30.0f;<br>}'''''
 
 *  Now we need to apply the shield, which would happen during OnDamage
 **  '''''ShieldedCharacter::OnDamage(int damage_amount)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;// calculate the amount of damage mitigated<br>&nbsp;&nbsp;&nbsp;&nbsp;int shielded_damage = damage_amount * self.shield_strength;<br>&nbsp;&nbsp;&nbsp;&nbsp;int actual_damage = damage_amount - shielded_damage;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("My shield absorbed ", shielded_damage);<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// now allow the parent class to apply the actual damage<br>&nbsp;&nbsp;&nbsp;&nbsp;Character::OnDamage(actual_damage);<br>}'''''
