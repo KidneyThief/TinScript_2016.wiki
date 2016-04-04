@@ -83,6 +83,8 @@ We've added a method through the use of some macros that allow a single #define 
 ** '''''<small>REGISTER_SCRIPT_ENUM(TestEnum, MyEnum);</small>'''''
 ***  registers: int TestNum_Foo = 0; int TestNum_Bar = 1;
 
+Now, any changes to the original #define MyEnum() tuple will automatically be reflected in all three locations - the enum class, the string table, and the registered globals.
+
 === Dead Code Elimination ===
 
 One of the problems with integrated scripting, is that functions that are never called directly from code, are stripped out of the executable as a compiler optimization.  This is because the compiler considers such functions as "unreachable code".  This is known as 'Dead Code Elimination', and is obviously a problem if a script calls a registered function, and the function implementation has been removed.
