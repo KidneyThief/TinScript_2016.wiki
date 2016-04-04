@@ -25,6 +25,9 @@ An example of each:
 **  '''''void Foobar::PrintMyName()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("My name is ", self.GetObjectName());<br>}<br>object test_obj = create CScriptObject("Foobar");<br>schedule(test_obj, 5000, Hash("PrintMyName"));'''''
 ***  In 5 seconds, the method ::PrintMyName() for object test_obj is executed.
 
+==== repeat ====
+A new keyword recently added, this functions exactly the same as '''schedule''', except instead of the function being called once, when the given msec duration has elapsed, the function will be called repeatedly.
+
 ==== ScheduleCancel() ====
 *  Scheduling a function call, especially from a function to itself, can generate a potentially never ending thread.  Iterating on a function that schedules function calls - because this is happening at runtime, has the potential to spawn multiple "threads".  This can get unwieldy, or be problematic.
 *  Every call to schedule, whether it be for an object method, or a global function, returns a unique integer ID.  This ID can be used to cancel a schedule, through the function:
