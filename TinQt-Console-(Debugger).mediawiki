@@ -181,3 +181,6 @@ There are four components of the [[TinQt Console (Debugger)#function-assist-1|Fu
 
 ==== Function Assist ====
 *  [[http://i.imgur.com/q0YFWT5.png]]
+
+==== Tool Palette ====
+*  [[http://i.imgur.com/KiAhgMw.png]]
