@@ -140,7 +140,6 @@ There are four components of the [[TinQt Console (Debugger)#function-assist-1|Fu
 === Screenshots ===
 
 ==== Standard layout ====
-*  [[http://i.imgur.com/gAjmlSc.png]]
 *  [[http://i.imgur.com/Ok5XIPD.png]]
 
 ==== Menu:  Debug ====
