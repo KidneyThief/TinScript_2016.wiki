@@ -119,7 +119,7 @@ There are four components of the [[TinQt Console (Debugger)#function-assist-1|Fu
 ***  In the screenshot below, the text string allows us to find the object '''Ship.'''' 
 *  Object / Function / Member / Method display
 **  Below the Search text entry are the results of the search string in the text entry.
-
+*** In the screenshot below, the methods for the "Ship" object are displayed, the selected method is '''Ship::OnUpdate()'''
 
 ----
 
