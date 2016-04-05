@@ -116,7 +116,7 @@ The [[TinQt Console (Debugger)#object-browser-1|Object Browser]] is a tree view 
 *  The second is heap management.  TinScript (purposefully) does not implement garbage collection.  Therefore, either an object must belong to a group (so it is destroyed at the same time), or it must be explicitly deleted.  Any object that you forgot to "manage" can easily be found displayed at the root level in the [[TinQt Console (Debugger)#object-browser-1|Object Browser]].
 
 === Function Assist ===
-The Function Assist window serves two main purposes - you can use it to find objects (by name, or by ID), and you can use it to search for functions - either global, or methods for the specified object.
+The [[TinQt Console (Debugger)#function-assist-1|Function Assist]] window serves two main purposes - you can use it to find objects (by name, or by ID), and you can use it to search for functions - either global, or methods for the specified object.
 There are four components of the [[TinQt Console (Debugger)#function-assist-1|Function Assist]] window:
 *  Search text entry
 **  As you type, this window will search for both global functions, and object containing the partial string.
