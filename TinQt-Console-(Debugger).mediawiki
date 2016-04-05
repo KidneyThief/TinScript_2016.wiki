@@ -117,9 +117,15 @@ There are four components of the [[TinQt Console (Debugger)#function-assist-1|Fu
 **  As you type, this window will search for both global functions, and object containing the partial string.
 **  If you enter either a valid ID number, or a valid object's name, followed by a '.', the window will display the members and methods of the object.
 ***  In the screenshot below, the text string allows us to find the object '''Ship.'''' 
-*  Object / Function / Member / Method display
+*  Search Results:  Object / Function / Member / Method
 **  Below the Search text entry are the results of the search string in the text entry.
 *** In the screenshot below, the methods for the "Ship" object are displayed, the selected method is '''Ship::OnUpdate()'''
+**  If you double-click an entry, the function/method signature will be copied to the Console Input, ready to be submitted to the connected target.
+*  Argument List
+** To the right of the Search Results, if a function or method is selected, then the argument names and types (and the return type) are listed.
+*  Method / Object Lookup Buttons
+**  Method Button:  For the selected Method/Function, pressing this button will open up the [[TinQt Console (Debugger)#source-view-1|Source View]] to the file/line containing the implementation (for scripted methods/functions only, of course)
+**  Object Button:  If the Search is for an object, then pressing this button will find the object in the hierarchy within the [[TinQt Console (Debugger)#object-browser-1|Object Browser]]
 
 ----
 
