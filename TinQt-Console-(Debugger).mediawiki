@@ -71,7 +71,7 @@ When a line containing a breakpoint is about to be executed, the execution is ha
 *  Each entry in the Callstack is of the following format:
 ** <nowiki>[ <object ID> ] <namespace>::<function name>   <filename>@<line number></nowiki>
 ** <nowiki>The <object ID> will be '0' and the <namespace> will be '_global', for global functions (not methods).</nowiki>
-*  Double-clicking any entry in the call stack will open up the file and line in the [[Debugger#Source_View|Source View]]
+*  Double-clicking any entry in the call stack will open up the file and line in the [[TinQt Console (Debugger)#source-view-1|Source View]]
 *  Screenshot:  [[TinQt Console (Debugger)#call-stack-1|Call Stack]]
 
 === Breakpoints ===
@@ -110,6 +110,9 @@ There are two windows used to display the value of variables and members:
 **  The "Break On Write" checkbox, if enabled, is how a Data Breakpoint is added.  If the watch expression, after being sent to the Target, does in fact resolve to a valid variable or member, An corresponding entry in the [[TinQt Console (Debugger)#breakpoints|Breakpoints]] window will appear.
 * Screenshot:  [[TinQt Console (Debugger)#variable-watches-1|Variable Watches]]
 
+=== Scheduler ===
+The [[TinQt Console (Debugger)#scheduler-1|Scheduler]] lists the actively running scheduled function/method calls.
+
 === Object Browser ===
 The [[TinQt Console (Debugger)#object-browser-1|Object Browser]] is a tree view of the hierarchy of objects.  There are two main purposes served by the Object Browser:
 *  The most obvious use, is finding or ensuring the objects are where you expect them.  For example, all objects that are parented by the '''GameObjects''' entry in the hierarchy, are objects that will have their ::OnUpdate() method called.  If an object isn't getting updated, it could be because you forgot to add it to this group.
@@ -138,6 +141,7 @@ There are four components of the [[TinQt Console (Debugger)#function-assist-1|Fu
 
 ==== Standard layout ====
 *  [[http://i.imgur.com/gAjmlSc.png]]
+*  [[http://i.imgur.com/Ok5XIPD.png]]
 
 ==== Menu:  Debug ====
 *  [[http://i.imgur.com/eeJC0mZ.png]]
@@ -167,6 +171,9 @@ There are four components of the [[TinQt Console (Debugger)#function-assist-1|Fu
 ==== Variable Watches ====
 *  [[http://i.imgur.com/0bwE17Z.png]]
 *  [[http://i.imgur.com/6kCyYjd.png]]
+
+==== Scheduler ====
+*  [[http://i.imgur.com/4GCqbXY.png]]
 
 ==== Object Browser ====
 *  [[http://i.imgur.com/BtuQgks.png]]
