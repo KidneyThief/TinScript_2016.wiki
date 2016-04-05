@@ -163,5 +163,8 @@ There are four components of the [[TinQt Console (Debugger)#function-assist-1|Fu
 *  [[http://i.imgur.com/0bwE17Z.png]]
 *  [[http://i.imgur.com/6kCyYjd.png]]
 
+==== Object Browser ====
+*  [[http://i.imgur.com/BtuQgks.png]]
+
 ==== Function Assist ====
 *  [[http://i.imgur.com/q0YFWT5.png]]
