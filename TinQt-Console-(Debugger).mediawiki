@@ -110,6 +110,17 @@ There are two windows used to display the value of variables and members:
 **  The "Break On Write" checkbox, if enabled, is how a Data Breakpoint is added.  If the watch expression, after being sent to the Target, does in fact resolve to a valid variable or member, An corresponding entry in the [[TinQt Console (Debugger)#breakpoints|Breakpoints]] window will appear.
 * Screenshot:  [[TinQt Console (Debugger)#variable-watches-1|Variable Watches]]
 
+=== Function Assist ===
+The Function Assist window serves two main purposes - you can use it to find objects (by name, or by ID), and you can use it to search for functions - either global, or methods for the specified object.
+There are four components of the [[TinQt Console (Debugger)#function-assist-1|Function Assist]] window:
+*  Search text entry
+**  As you type, this window will search for both global functions, and object containing the partial string.
+**  If you enter either a valid ID number, or a valid object's name, followed by a '.', the window will display the members and methods of the object.
+***  In the screenshot below, the text string allows us to find the object '''Ship.'''' 
+*  Object / Function / Member / Method display
+**  Below the Search text entry are the results of the search string in the text entry.
+
+
 ----
 
 === Screenshots ===
