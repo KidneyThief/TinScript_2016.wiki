@@ -8,9 +8,9 @@ The [[TinQt Console (IDE)#scheduler-1|Scheduler]] lists the actively running sch
 *  One thing to note, if the checkbox displays a "check", the schedule call will be executed once.  If the box is filled in with a square, then the scheduled call came from a repeat instruction.
 
 === Object Browser ===
-The [[TinQt Console (Debugger)#object-browser-1|Object Browser]] is a tree view of the hierarchy of objects.  There are two main purposes served by the Object Browser:
+The [[TinQt Console (IDE)#object-browser-1|Object Browser]] is a tree view of the hierarchy of objects.  There are two main purposes served by the Object Browser:
 *  The most obvious use, is finding or ensuring the objects are where you expect them.  For example, all objects that are parented by the '''GameObjects''' entry in the hierarchy, are objects that will have their ::OnUpdate() method called.  If an object isn't getting updated, it could be because you forgot to add it to this group.
-*  The second is heap management.  TinScript (purposefully) does not implement garbage collection.  Therefore, either an object must belong to a group (so it is destroyed at the same time), or it must be explicitly deleted.  Any object that you forgot to "manage" can easily be found displayed at the root level in the [[TinQt Console (Debugger)#object-browser-1|Object Browser]].
+*  The second is heap management.  TinScript (purposefully) does not implement garbage collection.  Therefore, either an object must belong to a group (so it is destroyed at the same time), or it must be explicitly deleted.  Any object that you forgot to "manage" can easily be found displayed at the root level in the [[TinQt Console (IDE)#object-browser-1|Object Browser]].
 
 === Function Assist ===
 The [[TinQt Console (Debugger)#function-assist-1|Function Assist]] window serves two main purposes - you can use it to find objects (by name, or by ID), and you can use it to search for functions - either global, or methods for the specified object.
@@ -27,7 +27,7 @@ There are four components of the [[TinQt Console (Debugger)#function-assist-1|Fu
 ** To the right of the Search Results, if a function or method is selected, then the argument names and types (and the return type) are listed.
 *  Method / Object Lookup Buttons
 **  Method Button:  For the selected Method/Function, pressing this button will open up the [[TinQt Console (Debugger)#source-view-1|Source View]] to the file/line containing the implementation (for scripted methods/functions only, of course)
-**  Object Button:  If the Search is for an object, then pressing this button will find the object in the hierarchy within the [[TinQt Console (Debugger)#object-browser-1|Object Browser]]
+**  Object Button:  If the Search is for an object, then pressing this button will find the object in the hierarchy within the [[TinQt Console (IDE)#object-browser-1|Object Browser]]
 
 ----
 
