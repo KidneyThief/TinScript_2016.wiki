@@ -3,7 +3,7 @@ In addition to being being a remote debugger, the TinQt Console also provides co
 
 === Scheduler ===
 
-The [[TinQt Console-(IDE)#scheduler-1|Scheduler]] lists the actively running scheduled function/method calls.
+The [[TinQt-Console-(IDE)#scheduler-1|Scheduler]] lists the actively running scheduled function/method calls.
 *  It will display the ID, time to execute, the object (if applicable), and the command to execute.  If you click in the checkbox under "Kill", this will stop that scheduled call, which can be useful if an error, or your iteration causes excess or duplicate schedules.
 *  One thing to note, if the checkbox displays a "check", the schedule call will be executed once.  If the box is filled in with a square, then the scheduled call came from a repeat instruction.
 
