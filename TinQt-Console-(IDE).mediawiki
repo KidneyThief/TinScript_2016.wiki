@@ -44,7 +44,7 @@ Our example command to add a button to the re-execute the script "asteroids.ts":
 *  '''''<nowiki>SocketSend("ToolPaletteAddButton('Asteroids', 'Exec', 'Execute asteroids.ts', 'Exec Asteroids', 'Exec(`asteroids.ts`);');");</nowiki>'''''
 Breaking this down, we see:
 *  '''''<nowiki>SocketSend()</nowiki>'''''
-**  This command is executed on the target, to cause the string argument to be executed in the IDE.
+**  This command is executed on the target, to cause the string contents to be executed in the IDE.
 *  '''''<nowiki>ToolPaletteAddButton()</nowiki>'''''
 **  This is the function to add a button, and it is executed on the IDE, to update the IDE.  Looking at the arguments:
 **  First argument:  '''''<nowiki>'Asteroids'</nowiki>'''''
