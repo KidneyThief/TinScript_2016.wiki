@@ -38,7 +38,11 @@ A simple example of this using our TinQtDemo, the main script that contains the 
 Adding an entry to the [[TinQt Console (IDE)#tool-palette-1|Tool Palette]] is simple, a single command per entry.  It's worth knowing the three basic steps that allow an entry in the IDE to communicate with the target:
 *  Tabbed Pages:  The Tool Palette allows you to group entries by specifying which "page" they appear on.  In the existing example, the tabbed page (and also the Window title) is names "Asteroids".
 *  Console command:  Each entry specifies the console command to be executed when the entry is pressed (check box is checked, slider is moved, etc...).  All entries except simple buttons have a value that is passed to the command as an argument - this allows for example, the slider value to be passed to a "HandleFloatTunable" function.
-*  The script to populate the [[TinQt Console (IDE)#tool-palette-1|Tool Palette]] is located on the target, and when executed, it remotely sends commands to the IDE to cache the commands to be sent back. 
+*  The script to populate the [[TinQt Console (IDE)#tool-palette-1|Tool Palette]] is located on the target, and when executed, it remotely sends commands to the IDE to cache the commands to be sent back.
+
+Breaking down our example command to add a button to the re-execute the script "asteroids.ts":
+*  <nowiki>SocketSend("ToolPaletteAddButton('Asteroids', 'Exec', 'Execute asteroids.ts', 'Exec Asteroids', 'Exec(`asteroids.ts`);');");</nowiki>
+
 
 ----
 
