@@ -57,7 +57,7 @@ Near the end of the file, we registered functions that we need accessible from s
 ***  Since all objects in the game are owned by the CObjectGroup, deleting that group cleans up the entire game.
 **  DefaultGame::OnUpdate()
 ***  Calls OnUpdate() on every object in the group
-***  Schedules a call to itself to update the following frame (works the same as Fl::repeate_timeout())
+***  Schedules a call to itself to update the following frame.
 **  NotifyEvent()
 *** Is called from code, through TinScript::ExecF()
 *** Receives events and passes them along to whatever "game manager object" was created.
