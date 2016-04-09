@@ -145,15 +145,3 @@ There are two windows used to display the value of variables and members:
 ==== Variable Watches ====
 *  [[http://i.imgur.com/0bwE17Z.png]]
 *  [[http://i.imgur.com/6kCyYjd.png]]
-
-==== Scheduler ====
-*  [[http://i.imgur.com/4GCqbXY.png]]
-
-==== Object Browser ====
-*  [[http://i.imgur.com/BtuQgks.png]]
-
-==== Function Assist ====
-*  [[http://i.imgur.com/q0YFWT5.png]]
-
-==== Tool Palette ====
-*  [[http://i.imgur.com/KiAhgMw.png]]
