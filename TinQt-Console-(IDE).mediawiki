@@ -29,6 +29,12 @@ There are four components of the [[TinQt Console (IDE)#function-assist-1|Functio
 **  Method Button:  For the selected Method/Function, pressing this button will open up the [[TinQt Console (Debugger)#source-view-1|Source View]] to the file/line containing the implementation (for scripted methods/functions only, of course)
 **  Object Button:  If the Search is for an object, then pressing this button will find the object in the hierarchy within the [[TinQt Console (IDE)#object-browser-1|Object Browser]]
 
+=== Tool Palette ===
+
+The [[TinQt Console (IDE)#tool-palette-1|Tool Palette]] component of the IDE is unique to TinScript. It's purpose is to help customize your workflow by creating an interface (at runtime) to execute commands/functions, manipulate tunables, iterate scripts, etc...
+
+A simple example of this using our TinQtDemo, the main script that contains the implementation we're working on is "asteroids.ts".  Every time a change is made to that file, you must use the Console and issue the command '''Exec("asteroids.ts");'''.  The [[TinQt Console (IDE)#tool-palette-1|Tool Palette]] allows you to create a button bound to that command, so you don't have to type it each time.  In the screenshot, the button I'm referring to is the one labeled "". 
+
 ----
 
 === Screenshots ===
