@@ -50,7 +50,7 @@ Breaking this down, we see:
 **  First argument:  '''''<nowiki>'Asteroids'</nowiki>'''''
 ***  This specifies tabbed page, to which the button is added.
 **  Second argument:  '''''<nowiki>'Exec'</nowiki>'''''
-***  The (short) entry label.
+***  The (short) entry label, always displayed on the left side of the entry.
 **  Third argument:  '''''<nowiki>'Execute asteroids.ts'</nowiki>'''''
 ***  The (longer) entry description, which can be updated to display status, or a value (as in the case of sliders).
 **  Fourth argument:  '''''<nowiki>'Exec Asteroids'</nowiki>'''''
