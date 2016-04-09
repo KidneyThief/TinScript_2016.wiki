@@ -49,4 +49,4 @@ A simple example of this using our TinQtDemo, the main script that contains the 
 *  [[http://i.imgur.com/q0YFWT5.png]]
 
 ==== Tool Palette ====
-*  [[http://i.imgur.com/KiAhgMw.png]]
+*  [[http://i.imgur.com/A5OLyYx.png]]
