@@ -41,7 +41,7 @@ Adding an entry to the [[TinQt Console (IDE)#tool-palette-1|Tool Palette]] is si
 *  The script to populate the [[TinQt Console (IDE)#tool-palette-1|Tool Palette]] is located on the target, and when executed, it remotely sends commands to the IDE to cache the commands to be sent back.
 
 Breaking down our example command to add a button to the re-execute the script "asteroids.ts":
-*  <nowiki>SocketSend("ToolPaletteAddButton('Asteroids', 'Exec', 'Execute asteroids.ts', 'Exec Asteroids', 'Exec(`asteroids.ts`);');");</nowiki>
+*  '''''<nowiki>SocketSend("ToolPaletteAddButton('Asteroids', 'Exec', 'Execute asteroids.ts', 'Exec Asteroids', 'Exec(`asteroids.ts`);');");</nowiki>'''''
 
 
 ----
