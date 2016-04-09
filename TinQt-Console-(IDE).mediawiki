@@ -40,9 +40,23 @@ Adding an entry to the [[TinQt Console (IDE)#tool-palette-1|Tool Palette]] is si
 *  Console command:  Each entry specifies the console command to be executed when the entry is pressed (check box is checked, slider is moved, etc...).  All entries except simple buttons have a value that is passed to the command as an argument - this allows for example, the slider value to be passed to a "HandleFloatTunable" function.
 *  The script to populate the [[TinQt Console (IDE)#tool-palette-1|Tool Palette]] is located on the target, and when executed, it remotely sends commands to the IDE to cache the commands to be sent back.
 
-Breaking down our example command to add a button to the re-execute the script "asteroids.ts":
+Our example command to add a button to the re-execute the script "asteroids.ts":
 *  '''''<nowiki>SocketSend("ToolPaletteAddButton('Asteroids', 'Exec', 'Execute asteroids.ts', 'Exec Asteroids', 'Exec(`asteroids.ts`);');");</nowiki>'''''
-
+Breaking this down, we see:
+*  '''''<nowiki>SocketSend()</nowiki>'''''
+**  This command is executed on the target, to cause the string argument to be executed in the IDE.
+*  '''''<nowiki>ToolPaletteAddButton()</nowiki>'''''
+**  This is the function to add a button, and it is executed on the IDE, to update the IDE.  Looking at the arguments:
+**  First argument:  '''''<nowiki>'Asteroids'</nowiki>'''''
+***  This specifies tabbed page, to which the button is added.
+**  Second argument:  '''''<nowiki>'Exec'</nowiki>'''''
+***  The (short) entry label.
+**  Third argument:  '''''<nowiki>'Execute asteroids.ts'</nowiki>'''''
+***  The (longer) entry description, which can be updated to display status, or a value (as in the case of sliders).
+**  Fourth argument:  '''''<nowiki>'Exec Asteroids'</nowiki>'''''
+***  The button text, which can be also be updated.
+**  Fifth argument:  '''''<nowiki>'Exec(`asteroids.ts`);'</nowiki>'''''
+***  The actual command to be executed on the target, when the button is pressed.
 
 ----
 
