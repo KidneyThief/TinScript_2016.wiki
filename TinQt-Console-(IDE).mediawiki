@@ -58,6 +58,14 @@ Breaking this down, we see:
 **  Fifth argument:  '''''<nowiki>'Exec(`asteroids.ts`);'</nowiki>'''''
 ***  The actual command to be executed on the target, when the button is pressed.
 
+The '''''<nowiki>"demotools.ts"</nowiki>''''' script, part of the [[TinQt Demo#overview|TinQt Demo]] contains several working examples, and is worth exploring.  There are six main methods relevant to configuring a [[TinQt Console (IDE)#tool-palette-1|Tool Palette]] page:
+*  '''''<nowiki>ToolPaletteClear()</nowiki>''''':  Used to delete all entries.  Without this, each time you execute the script to populate entries, you'd append duplicates instead of starting from a fresh page.
+*  '''''<nowiki>ToolPaletteAddMessage()</nowiki>''''':  Used solely to provide information, or identify the following entries, just to help you organize your tools.
+*  '''''<nowiki>ToolPaletteAddButton()</nowiki>''''':  Adds a button, as per the above example.
+*  '''''<nowiki>ToolPaletteAddSlider()</nowiki>''''':  Adds a slider, the value of which is passed as a parameter to function specified in the last argument.
+*  '''''<nowiki>ToolPaletteAddTextEdit()</nowiki>''''':  Adds a text edit field.  When the 'return' key is pressed, the text value is passed as a parameter to the function specified in the last argument.
+*  '''''<nowiki>ToolPaletteAddCheckBox()</nowiki>''''':  Adds a check box.  When clicked, the value true(or false) is passed as the argument to the function specified in the last argument.
+
 ----
 
 === Screenshots ===
