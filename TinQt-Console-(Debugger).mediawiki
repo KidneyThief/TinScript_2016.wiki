@@ -1,5 +1,5 @@
 === Overview ===
-The [[TinQt Console (Debugger)#standard-layout|TinQt Console]] is a fully featured debugger and [[TinQt Console (IDE)#overview|IDE]], connecting remotely to any TinScript application through the threaded winsock2 socket implementation included in the socket.cpp implementation within this depot.  This page will focus on the debugging elements.  Visit the [[TinQt Console (IDE)#overview|TinQt Console (IDE)]] page for an overview of the additional components.
+The [[TinQt Console (Debugger)#standard-layout|TinQt Console]] is a fully featured debugger and [[TinQt Console (IDE)#overview|IDE]], connecting remotely to any TinScript application through the threaded winsock2 socket implementation included in the socket.cpp implementation within this depot.  This page will focus on the debugging elements.  Visit the [[TinQt Console (IDE)|TinQt Console (IDE)]] page for an overview of the additional components.
 
 The application itself is developed using Qt 5.0.1 (or later), and has the benefits of using the familiar features of Qt, including a configurable layout through a framework of tabbed and docking widgets.
 
