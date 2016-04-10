@@ -1,5 +1,5 @@
 === Overview ===
-In addition to being being a remote debugger, the TinQt Console also provides components that reflect the features of integrating TinScript into your development environment.  There are four important elements comprising this IDE.
+In addition to being being a remote [[TinQt Console (Debugger)#overview|debugger]], the TinQt Console also provides components that reflect the features of integrating TinScript into your development environment.  There are four important elements comprising this IDE.
 
 === Scheduler ===
 
