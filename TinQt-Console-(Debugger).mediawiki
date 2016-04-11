@@ -118,7 +118,7 @@ There are two windows used to display the value of variables and members:
 *  [[http://i.imgur.com/Ok5XIPD.png]]
 
 ==== Menu:  Debug ====
-*  [[http://i.imgur.com/eeJC0mZ.png]]
+*  [[http://i.imgur.com/F9SMas6.png]]
 
 ==== Menu:  Scripts ====
 *  [[http://i.imgur.com/rXGrtVu.png]]
