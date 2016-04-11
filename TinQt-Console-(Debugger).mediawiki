@@ -92,7 +92,7 @@ For each breakpoint, there are two attributes available.  Selecting a breakpoint
 **  In addition, the Tracepoints can be set to only execute when the Condition (if it exists) evaluates to 'true'.
 <br>
 *  For both Tracepoints and Conditionals for a location breakpoint, local variables and the 'self' keyword are supported.
-*  For Data Breakpoints, you are not restricted from using local variables, but because there is no specific location, use of them may result in a compilable expression.
+*  For Data Breakpoints, you are not restricted from using local variables, but because there is no specific location, use of them may not result in a compilable expression.
 *  Note:  If the variable or member is modified *outside* the execution of a script (e.g. from code), the execution will halted and the debugger will break on the next statement executed, regardless of where it is.  The location will probably be unrelated, but the data breakpoint still be highlighted.
 *  Screenshot:  [[TinQt Console (Debugger)#breakpoints-1|Breakpoints]]
 
