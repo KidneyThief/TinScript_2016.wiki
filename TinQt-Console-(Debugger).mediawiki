@@ -90,7 +90,7 @@ For each breakpoint, there are two attributes available.  Selecting a breakpoint
 **  Can be toggled - this is a full syntactically correct statement block.
 **  Tracepoints are executed regardless of whether the breakpoint is enabled - this allows a stream of output (assuming the the statement block contains a Print() statement) without halting execution.
 **  In addition, the Tracepoints can be set to only execute when the Condition (if it exists) evaluates to 'true'.
-<br>
+
 *  For both Tracepoints and Conditionals for a location breakpoint, local variables and the 'self' keyword are supported.
 *  For Data Breakpoints, you are not restricted from using local variables, but because there is no specific location, use of them may not result in a compilable expression.
 *  Note:  If the variable or member is modified *outside* the execution of a script (e.g. from code), the execution will halted and the debugger will break on the next statement executed, regardless of where it is.  The location will probably be unrelated, but the data breakpoint still be highlighted.
