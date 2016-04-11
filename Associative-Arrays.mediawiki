@@ -1,4 +1,4 @@
-A useful construct for managing data, TinScript supports the use of associative arrays.  This is one of the few elements of the language that was deemed so useful, that it is supported, even though there is no direct syntactic equivalent in C++.
+A useful construct for managing data, TinScript supports the use of associative arrays.  This is one of the few elements of the language that was deemed so useful, that it is supported, even though it deviates syntactically from C++.
 
 ==== hashtable ====
 
