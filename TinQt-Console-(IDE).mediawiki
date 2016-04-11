@@ -12,6 +12,9 @@ The [[TinQt Console (IDE)#object-browser-1|Object Browser]] is a tree view of th
 *  The most obvious use, is finding or ensuring the objects are where you expect them.  For example, all objects that are parented by the '''GameObjects''' entry in the hierarchy, are objects that will have their ::OnUpdate() method called.  If an object isn't getting updated, it could be because you forgot to add it to this group.
 *  The second is heap management.  TinScript (purposefully) does not implement garbage collection.  Therefore, either an object must belong to a group (so it is destroyed at the same time), or it must be explicitly deleted.  Any object that you forgot to "manage" can easily be found displayed at the root level in the [[TinQt Console (IDE)#object-browser-1|Object Browser]].
 
+=== Object Inspector ===
+The [[TinQt Console (IDE)#object-inspector-1|Object Inspector]] allows you to view the members of a specific object.  You can track multiple objects, each with their own window.  To inspect an object, select an entry in the [[TinQt Console (IDE)#object-browser-1|Object Browser]] and either use the shortcut  "Ctrl + I", or select "Inspect Object" from the Debug Menu in the title bar.
+
 === Function Assist ===
 The [[TinQt Console (IDE)#function-assist-1|Function Assist]] window serves two main purposes - you can use it to find objects (by name, or by ID), and you can use it to search for functions - either global, or methods for the specified object.
 There are four components of the [[TinQt Console (IDE)#function-assist-1|Function Assist]] window:
@@ -75,6 +78,9 @@ The '''''<nowiki>"demotools.ts"</nowiki>''''' script, part of the [[TinQt Demo#o
 
 ==== Object Browser ====
 *  [[http://i.imgur.com/BtuQgks.png]]
+
+==== Object Inspector ====
+*  [[http://i.imgur.com/qprxba5.png]]
 
 ==== Function Assist ====
 *  [[http://i.imgur.com/q0YFWT5.png]]
