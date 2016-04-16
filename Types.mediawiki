@@ -132,3 +132,4 @@ The following is a list of the types available within Tinscript, for both litera
 **  '''''void MyArrayFunction(int[] array_param, int index)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(array_param[index]);<br>}'''''
 **  '''''int[10] test_array;<br>test_array[4] = 17;<br>MyArrayFunction(test_array, 4);'''''
 ***  Output:  prints the number 17.
+*  Array variables are 1-dimensional only.  The syntax int[10][10] is not valid.  For implementations requiring advanced or extensive array support, please refer to the associative array feature of TinScript.
