@@ -122,3 +122,8 @@ The following is a list of the types available within Tinscript, for both litera
 ** e.g. '''''<small><font color="purple">object playerObject = FindObject("Player");</font></small>'''''
 * C++ registered functions that manipulate objects (not object members, but objects passed as parameters) must call <nowiki>FindObjectEntry(<objectID>)</nowiki>, and static_cast<> the result back to the appropriate C++ pointer.
 * As objects are a key component of the integration of TinScript into a C++ project, more information on using objects can be found in their own section.
+
+=== arrays ===
+*  Any variable of any type can be declared an array, using same square brackets to denote both the number of elements in the array, and to access the array element with the specified index.
+**  '''''<nowiki>int[20] my_array;</nowiki>'''''' // declares an array of 20 integers
+*** note:  the declaration of an array (and its size) is part of the type.
