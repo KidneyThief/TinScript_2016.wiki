@@ -129,5 +129,6 @@ The following is a list of the types available within Tinscript, for both litera
 *** note:  the declaration of an array (and its size) is part of the type ('''''int[20]''''').
 **  '''''<nowiki>my_array[7] = 63;</nowiki>''''' // accesses the element of '''''my_array''''' indexed by '''''7'''''. 
 *  Array variables can be passed as parameters (by reference) in the same way that an object is passed.
-**  '''''void MyArrayFunction(int[] array_param)<br>{<br>    Print(array_param[3]);<br>}'''''
-***  The '''''MyArrayFunction()''''' function 
+**  '''''void MyArrayFunction(int[] array_param, int index)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(array_param[index]);<br>}'''''
+**  '''''int[10] test_array;<br>test_array[4] = 17;<br>MyArrayFunction(test_array, 4);'''''
+***  Output:  prints the number 17.
