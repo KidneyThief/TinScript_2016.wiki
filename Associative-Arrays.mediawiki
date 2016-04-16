@@ -45,7 +45,7 @@ Test run:
 *  '''''ApplyDamage("Bazooka", tank);'''''
 **  output:  The percentage of damage to deal is 20.0000<br>output:  Tank now has health:  6000
 <br>
-*  The above example uses an associative array to manage and organize data - another example uses one to create a function table, and can be found in the section describing the [[Scheduler#wiki-function-table-example|Scheduler]].
+*  The above example uses an associative array to manage and organize data - another example uses one to create a function table, and can be found in the section describing the [[Scheduler-and-Function-Tables#wiki-function-table-example|Scheduler]].
 
 
 
