@@ -29,7 +29,7 @@ More of a a support feature of the environment, and not specifically a syntax el
 **  '''''<nowiki>::OnRemove(<objectid>)</nowiki>'''''
 ***  Likewise, this method is automatically called when an object is removed from this set.
 
-==== Iterating ====
+==== First() / Next() ====
 *  One important point about sets - the methods described below will iterate through the objects in a set, in the same order in which they were added.
 *  There are two ways of iterating through a CObjectSet
 **  '''''::First()'''''
