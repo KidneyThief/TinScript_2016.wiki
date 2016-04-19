@@ -47,7 +47,7 @@ More of a a support feature of the environment, and not specifically a syntax el
 ==== CreateIterator ====
 There are two additional features of TinScript that make iterating through a CObjectSet more convenient:
 *  Modifying a set during iteration - this is not permitted in most languages, but in TinScript, iterators are tracked by the set, and when modified, the iterators are updated to ensure Next() call returns the correct "next" object.
-**  '''''void CreateTestGroup()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;object test_group = create CObjectGroup("foo");<br>&nbsp;&nbsp;&nbsp;&nbsp;int i;<br>&nbsp;&nbsp;&nbsp;&nbsp;for (i = 0; i<nowiki> < </nowiki>10; ++i)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;object child = create CScriptObject(StringCat("obj_", i));<br>}''''
+**  '''''void CreateTestGroup()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;object test_group = create CObjectGroup("foo");<br>&nbsp;&nbsp;&nbsp;&nbsp;int i;<br>&nbsp;&nbsp;&nbsp;&nbsp;for (i = 0; i<nowiki> < </nowiki>10; ++i)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;object child = create CScriptObject(StringCat("obj_", i));<br>}'''''
 **  '''''void TestIterator()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;object test_group = FindObject("foo");<br>&nbsp;&nbsp;&nbsp;&nbsp;object iter = test_group.First();<br>&nbsp;&nbsp;&nbsp;&nbsp;while (IsObject(iter))<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print(iter.GetObjectName());<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iter = test_group.Next();<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}'''''
 
 === CObjectGroup ===
