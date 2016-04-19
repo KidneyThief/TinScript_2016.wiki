@@ -56,7 +56,8 @@ One feature of TinScript that makes iterating through a CObjectSet more convenie
 
 The second feature of TinScript that facilitates iterating through a CObjectSet is the use of an explicit iterator.  The use '''''First()''''' and '''''Next()''''' make use of the default iterator internal to the set.  You can also create independent iterators so you can run multiple loops through your set.  Remember that all iterators are automatically updated when the CObjectSet is modified (e.g. by having an child object removed).
 *  '''''void TestCreateIterator()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;object test_group = FindObject("foo");<br>&nbsp;&nbsp;&nbsp;&nbsp;object test_iter = test_group.CreateIterator();<br>&nbsp;&nbsp;&nbsp;&nbsp;object iter = test_iter.First();<br>&nbsp;&nbsp;&nbsp;&nbsp;while (IsObject(iter))<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print(iter.GetObjectName());<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iter = test_iter.Next();<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}'''''
-
+*  Notice that calling '''''test_iter.First()''''' and '''''test_iter.Next()''''' return the same objects as accessing the '''''test_group''''' directly. 
+*  Also notice that '''''test_iter''''' is an object, created like any other object, so must be destroyed when you're finished with it.
 
 === CObjectGroup ===
 
