@@ -44,13 +44,18 @@ More of a a support feature of the environment, and not specifically a syntax el
 **  '''''<nowiki>::GetObjectByIndex(<index>)</nowiki>'''''
 ***  Iterating from index '0' to an index one less than the number returned by '''''Used()''''' will also allow you to access every object in the set.
 
-==== CreateIterator() ====
+==== Iteratation ====
 
-There are two additional features of TinScript that make iterating through a CObjectSet more convenient:
+One feature of TinScript that makes iterating through a CObjectSet more convenient:
 *  Modifying a set during iteration - this is not permitted in most languages, but in TinScript, iterators are tracked by the set, and when modified, the iterators are updated to ensure Next() call returns the correct "next" object.
 **  '''''void CreateTestGroup()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;object test_group = create CObjectGroup("foo");<br>&nbsp;&nbsp;&nbsp;&nbsp;int i;<br>&nbsp;&nbsp;&nbsp;&nbsp;for (i = 0; i<nowiki> < </nowiki>5; ++i)<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;object child = create CScriptObject(StringCat("obj_", i));<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test_group.AddObject(child);<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}'''''
 **  '''''void TestIterator()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;object test_group = FindObject("foo");<br>&nbsp;&nbsp;&nbsp;&nbsp;object iter = test_group.First();<br>&nbsp;&nbsp;&nbsp;&nbsp;while (IsObject(iter))<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print(iter.GetObjectName());<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iter = test_group.Next();<br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!IsObject(iter))<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (StringCmp(iter.GetObjectName(), "obj_2") == 0)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destroy iter;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iter = test_group.Next();<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}'''''
 *** Executing the above two functions, the output prints the names of objects obj_0, obj_1, obj_3 and obj_4, and object obj_2 was successfully destroyed, during the iteration loop.
+
+==== CreateIterator() ====
+
+The second feature of TinScript that facilitates iterating through a CObjectSet is the use of an explicit iterator.  The use '''''First()''''' and '''''Next()''''' make use of the default iterator internal to the set.  You can also create independent iterators so you can run multiple loops through your set.  Remember that all iterators are automatically updated when the CObjectSet is modified (e.g. by having an child object removed).
+
 
 === CObjectGroup ===
 
