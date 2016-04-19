@@ -2,7 +2,7 @@ More of a a support feature of the environment, and not specifically a syntax el
 
 ===  CObjectSet ===
 
-==== Adding / Removing ====
+==== AddObject() / RemoveObject() ====
 
 *  An object set is created just like any other object, by using the 'create' keyword:
 **  '''''object my_set = create CObjectSet("MySet");'''''
@@ -12,7 +12,7 @@ More of a a support feature of the environment, and not specifically a syntax el
 **  '''''<nowiki>::RemoveObject(<objectid>)</nowiki>'''''
 ***  Removes an object from this set.
 
-==== Listing Objects ====
+==== Contains() / ListObjects() ====
 
 *  There are two methods used to determine the contents of a set:
 **  '''''<nowiki>::Contains(<objectid>)</nowiki>'''''
@@ -44,7 +44,8 @@ More of a a support feature of the environment, and not specifically a syntax el
 **  '''''<nowiki>::GetObjectByIndex(<index>)</nowiki>'''''
 ***  Iterating from index '0' to an index one less than the number returned by '''''Used()''''' will also allow you to access every object in the set.
 
-==== CreateIterator ====
+==== CreateIterator() ====
+
 There are two additional features of TinScript that make iterating through a CObjectSet more convenient:
 *  Modifying a set during iteration - this is not permitted in most languages, but in TinScript, iterators are tracked by the set, and when modified, the iterators are updated to ensure Next() call returns the correct "next" object.
 **  '''''void CreateTestGroup()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;object test_group = create CObjectGroup("foo");<br>&nbsp;&nbsp;&nbsp;&nbsp;int i;<br>&nbsp;&nbsp;&nbsp;&nbsp;for (i = 0; i<nowiki> < </nowiki>5; ++i)<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;object child = create CScriptObject(StringCat("obj_", i));<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test_group.AddObject(child);<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}'''''
