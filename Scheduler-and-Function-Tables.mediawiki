@@ -35,9 +35,9 @@ A new keyword recently added, this operates exactly the same as '''schedule''', 
 *  In practice, it's a good idea to implement the use of schedules as:
 **  '''''void TestObject::MyUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;// declare a member var to store the schedule id<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.update_sched_id;&nbsp;&nbsp;// even better, do this in ::OnCreate()<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// ...  update code ...<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// cancel any redundant threads<br>&nbsp;&nbsp;&nbsp;&nbsp;ScheduleCancel(self.update_sched_id);<br><br>&nbsp;&nbsp;&nbsp;&nbsp;// schedule the next call to update<br>&nbsp;&nbsp;&nbsp;&nbsp;self.update_sched_id = schedule(self, 1, Hash("MyUpdate"));<br>}'''''
 *  There are two more convenience functions:
-**  <nowiki>ScheduleCancelObject(<object id>);</nowiki>
+**  '''''<nowiki>ScheduleCancelObject(<object id>);</nowiki>'''''
 ***  This will cancel all pending schedules for a given object.  This happens automatically if the object is destroyed.
-**  ListSchedules();
+**  '''''ListSchedules();'''''
 ***  This will print out a list of pending scheduled calls, and the object that owns the schedule.
 
 ==== execute ====
