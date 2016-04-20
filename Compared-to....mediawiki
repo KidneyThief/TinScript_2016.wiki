@@ -1,6 +1,6 @@
 === C++ ===
 
-While Tinscript will never have the depth or flexibility of C++, the goal is that whatever features it does provide, is uses a syntax that is *almost* valid C++ syntax as well.  Eventually, I hope to provide a C++ export method that will handle the few discrepancies:
+While TinScript will never have the depth or flexibility of C++, the goal is that whatever features it does provide, is uses a syntax that is *almost* valid C++ syntax as well.  Eventually, I hope to provide a C++ export method that will handle the few discrepancies:
 
 * Class definitions:
 **  TinScript does not require them, as methods and members of an object's namespace can be added dynamically - not just by reloading a script, but to the current objects as well.
