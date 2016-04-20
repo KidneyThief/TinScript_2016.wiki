@@ -7,7 +7,7 @@ I have integrated multiple scripting language into half a dozen projects - in se
 
 What I had not done up to this point, is actually implement a language, so I wanted to "put my money where my mouth is".
 
-I wrote Tinscript to focus on 3x aspects of development, theoretically to improve on each:
+I wrote TinScript to focus on 3x aspects of development, theoretically to improve on each:
 *  Debuggable
 **  When an implementation doesn't execute as expected, figuring out where the assumptions are incorrect are relative to how easy the system is to figure out.  In the case of a "black box" solution that is outside the normal C++ environment, it is even more critical that the system be transparent.
 **  TinScript uses a very straightforward interface with no unnecessary complications, in everything from its integration and binding, it's parsing, and the execution of its virtual machine.
