@@ -49,4 +49,4 @@ The current sizes of the most used classes are:
 
 Some napkin math:
 *  If you used TinScript with, say, 200 namespaces, 10000 objects, and 2000 functions, 2000 dynamic variables, the approximate footprint would be somewhere in the neighborhood of 1.4Mb.
-*  From the [[TinQt-Demo]], the compiled (in memory) size of the 500 line script file "asteroids.ts" is approximately 14Kb.
+*  From the [[TinQt-Demo|TinQt Demo]], the compiled (in memory) size of the 500 line script file "asteroids.ts" is approximately 14Kb.
