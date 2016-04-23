@@ -111,5 +111,6 @@ Many of the binary operators include an assignment variation, which, if specifie
 ! <nowiki>||</nowiki> || Logical OR || . || . || <nowiki>(true || false) is true</nowiki><br><nowiki>(false || false) is false</nowiki> || . || '''''<small><font color="purple">// obj1 still exists</font></small>'''''<br><nowiki>(obj0 || obj1) is true</nowiki>
 |}
 
+* Note: boolean operators && and || use short-circuit evaluation.
 * Note: As mentioned, using object type values with boolean operators essentially tests if the object(s) exists.
 * Note: There are no operators that deal directly with values of type string. All string values are converted to the appropriate type before being used.  For actually manipulating strings, refer to the $$$TZA(add a link to registered string functions) section of this guide.
