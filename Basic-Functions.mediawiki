@@ -5,7 +5,12 @@ In order to begin exploring the workflow provided by TinScript, you will need to
 Let's begin our initial introduction with learning how to print "Hello, world!".  Assuming you have a TinScript environment set up, as suggested above, issue the command:
 *  '''''Print("Hello, world!");'''''
 Hopefully you'll see the output displayed to the console.  The next step is to create a script containing this command:
-
 *  From your executable directory (by default, the directory containing TinConsole.sln), use a text editor (Sublime Text, Notepad++, etc...) to create the file "MyScript.ts".
 *  Add the command '''''Print("Hello, world!");''''' and save the file.
 *  Switch back to the TinScript console, and execute the command '''''Exec("MyScript.ts");'''''
+
+From here, you can begin implementing functions in your script, and iterating on your solution.  A few helpful tips:
+*  Any time you make a change to your script file, don't forget to save, and re-execute it, or the changes won't apply.
+*  Any functions you define within your script will be updated when you re-execute.  You don't have to re-start the console for your changes to apply.
+*  Remember that a script executes a series of commands - it has no "ownership" or persistence to variables or objects created:
+**  If your script contains the command to create an object, outside of a function definition, then each time you execute the script, and the creation command is executed, you'll create another instance of the object.
