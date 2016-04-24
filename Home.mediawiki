@@ -5,6 +5,7 @@ This is a lightweight scripting language, using a C++ lite syntax (no pointers, 
 
 === Getting Started ===
 * [[Purpose]]
+* [[Basic Functions]]
 * [[TinConsole Demo]]
 * [[TinQt Demo]]
 * [[TinQt Console (Debugger)]]
