@@ -53,4 +53,4 @@ Strings are always more complicated than other types (integers, bools, etc...), 
 ***  returns -1 if the first string alphabetically precedes the second
 ***  returns 1, if the second string is alphabetically first.
 **  '''''if (StringCmp("cat", "CAT") == 0)<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("identical");<br>else<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("different");'''''
-If the problems you're trying to solve are heavily dependent on string manipulation, TinScript may not be the best solution for you, as it's current support is fairly minimal.  
+If the problems you're trying to solve are heavily dependent on string manipulation, TinScript may not be the best solution for you, as it's current support is fairly minimal.  However, you can implement and register whatever string support functions (substitutions, sub-string searches, etc...) you require.  '''''TinStringTable.cpp''''' contains the registered implementation for all of the above functions, while '''''TinScript.h''''' contains the definition for '''''kStringTableSize''''', should you require more storage.
