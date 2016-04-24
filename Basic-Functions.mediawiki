@@ -48,4 +48,5 @@ Strings are always more complicated than other types (integers, bools, etc...), 
 *  '''''<nowiki>StringLen(<string>)</nowiki>'''''
 **  e.g.  Print(StringLen("cat")); //  prints the length of "cat", 3
 *  '''''<nowiki>StringCmp(<string 1>, <string 2>)</nowiki>'''''
-**  '''''if (StringCmp("cat", "CAT"))<br>Print("identical");<br>else<br>Print("different");'''''
+**  '''''StringCmp()''''' behaves the same as C++'s strcmp(), returning 0 if the strings are identical, -1 if the first string alphabetically precedes the second, otherwise 1.
+**  '''''if (StringCmp("cat", "CAT") == 0)<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("identical");<br>else<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("different");'''''
