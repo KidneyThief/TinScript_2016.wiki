@@ -13,4 +13,4 @@ From here, you can begin implementing functions in your script, and iterating on
 *  Any time you make a change to your script file, don't forget to save, and re-execute it, or the changes won't apply.
 *  Any functions you define within your script will be updated when you re-execute.  You don't have to re-start the console for your changes to apply.
 *  Remember that a script executes a series of commands - it has no "ownership" or persistence to variables or objects created:
-**  If your script contains the command to create an object, outside of a function definition, then each time you execute the script, and the creation command is executed, you'll create another instance of the object.
+**  If your script contains the command to create an object outside of a function definition, then each time you execute the script, you'll create another instance of the object.
