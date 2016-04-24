@@ -1,6 +1,6 @@
 In order to begin exploring the workflow provided by TinScript, you will need to set up an environment.  The simplest is the [[TinConsole Demo|TinConsole Demo]], which provides a simple command shell for issuing commands, and displaying the output.
 
-=== Hello, world! ===
+==== Hello, world! ====
 
 Let's begin our initial introduction with learning how to print "Hello, world!".  Assuming you have a TinScript environment set up, as suggested above, issue the command:
 *  '''''Print("Hello, world!");'''''
@@ -18,6 +18,9 @@ From here, you can begin implementing functions in your script, and iterating on
 ==== '''''ListFunctions()''''' ====
 
 There are several useful functions that are part of the TinScript environment by default:
+*  '''''<nowiki>Print(<str 1>, <str 2>, ..., <str 8>)</nowiki>'''''
+**  You can pass any expression as an argument (for all expressions, objects, variables...) anything that can be represented by a string.
+**  e.g.  '''''Print("hello, ", "world!");  //  
 *  '''''ListFunctions()''''''
 **  Displays a list of all global functions, both default functions, and ones defined in scripts that you've executed.
 *  '''''ListVariables()'''''
