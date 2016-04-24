@@ -14,3 +14,11 @@ From here, you can begin implementing functions in your script, and iterating on
 *  Any functions you define within your script will be updated when you re-execute.  You don't have to re-start the console for your changes to apply.
 *  Remember that a script executes a series of commands - it has no "ownership" or persistence to variables or objects created:
 **  If your script contains the command to create an object outside of a function definition, then each time you execute the script, you'll create another instance of the object.
+
+==== '''''ListFunctions()''''' ====
+
+There are several useful functions that are part of the TinScript environment by default:
+*  '''''ListFunctions()''''''
+**  Displays a list of all global functions, both default functions, and ones defined in scripts that you've executed.
+*  '''''ListVariables()'''''
+**  Displays a list of all global variables declared in scripts that you've executed.
