@@ -20,8 +20,17 @@ From here, you can begin implementing functions in your script, and iterating on
 There are several useful functions that are part of the TinScript environment by default:
 *  '''''<nowiki>Print(<str 1>, <str 2>, ..., <str 8>)</nowiki>'''''
 **  You can pass any expression as an argument (for all expressions, objects, variables...) anything that can be represented by a string.
-**  e.g.  '''''Print("hello, ", "world!");  //  
-*  '''''ListFunctions()''''''
+**  e.g.  '''''Print("hello, ", "world!");'''''  //  displays the same "hello, world!" message, using two arguments 
+*  '''''ListFunctions()'''''
 **  Displays a list of all global functions, both default functions, and ones defined in scripts that you've executed.
 *  '''''ListVariables()'''''
 **  Displays a list of all global variables declared in scripts that you've executed.
+*  '''''ListObjects()'''''
+**  Displays a list of all objects that have been created.
+*  '''''<nowiki>Exec(<script filename>)</nowiki>'''''
+** e.g.  '''''Exec("MyScript.ts");'''''
+**  Executes a text file of TinScript commands.
+*  '''''<nowiki>Include(<script filename>)</nowiki>'''''
+**  e.g.  '''''Include("MyOtherScript.ts");'''''
+**  Not a true include, this executes a script only if it has not already been executed.
+**  This allows you to have two scripts, each dependent on a common script.  Executing either will execute the common script, but executing both will only cause the common script to be executed the first time.
