@@ -1,0 +1,1 @@
+In order to begin exploring the workflow provided by TinScript, you will need to set up an environment.  The simplest is the [[TinConsole]]
