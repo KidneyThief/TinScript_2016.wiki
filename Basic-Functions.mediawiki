@@ -48,7 +48,7 @@ Strings are always more complicated than other types (integers, bools, etc...), 
 *  '''''<nowiki>StringLen(<string>)</nowiki>'''''
 **  e.g.  Print(StringLen("cat")); //  prints the length of "cat", 3
 *  '''''<nowiki>StringCmp(<string 1>, <string 2>)</nowiki>'''''
-**  '''''StringCmp()''''' behaves the same as C++'s strcmp():
+**  '''''StringCmp()''''' performs the same (case sensitive) comparison as C++'s strcmp():
 ***  returns 0 if the strings are identical
 ***  returns -1 if the first string alphabetically precedes the second
 ***  returns 1, if the second string is alphabetically first.
