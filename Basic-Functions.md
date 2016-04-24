@@ -1,1 +1,1 @@
-In order to begin exploring the workflow provided by TinScript, you will need to set up an environment.  The simplest is the [[TinConsole]]
+In order to begin exploring the workflow provided by TinScript, you will need to set up an environment.  The simplest is the [[TinConsole-Demo|TinConsole Demo]], which provides a simple command shell for issuing commands, and displaying the output.
