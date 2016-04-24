@@ -48,5 +48,9 @@ Strings are always more complicated than other types (integers, bools, etc...), 
 *  '''''<nowiki>StringLen(<string>)</nowiki>'''''
 **  e.g.  Print(StringLen("cat")); //  prints the length of "cat", 3
 *  '''''<nowiki>StringCmp(<string 1>, <string 2>)</nowiki>'''''
-**  '''''StringCmp()''''' behaves the same as C++'s strcmp(), returning 0 if the strings are identical, -1 if the first string alphabetically precedes the second, otherwise 1.
+**  '''''StringCmp()''''' behaves the same as C++'s strcmp():
+***  returns 0 if the strings are identical
+***  returns -1 if the first string alphabetically precedes the second
+***  returns 1, if the second string is alphabetically first.
 **  '''''if (StringCmp("cat", "CAT") == 0)<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("identical");<br>else<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("different");'''''
+If the problems you're trying to solve are heavily dependent on string manipulation, TinScript may not be the best solution for you, as it's current support is fairly minimal.  
