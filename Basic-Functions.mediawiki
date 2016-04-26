@@ -33,7 +33,7 @@ There are several useful functions that are part of the TinScript environment by
 *  '''''<nowiki>Include(<script filename>)</nowiki>'''''
 **  e.g.  '''''Include("MyOtherScript.ts");'''''
 **  Not a true include, this executes a script only if it has not already been executed.
-**  This allows you to have two scripts, each dependent on a common script.  Executing either will execute the common script, but executing both will only cause the common script to be executed the first time.
+**  This allows you to have two scripts, each dependent on a third common script.  Executing either will execute the common script, but executing both will only cause the common script to be executed the first time.
 
 ==== String Functions ====
 
