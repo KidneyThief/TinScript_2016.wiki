@@ -46,4 +46,5 @@ Executing code that uses strings for variable names and formatted strings for co
 *  '''''ExecFunction(R& return_value, uint32 func_hash, T1 p1, ...)'''''
 *  '''''ObjExecMethod(void* obj_addr, R& return_value, uint32 method_hash, T1 p1, ...)'''''
 Within unittest.ts, we have a script implementation for '''''int Fibonacci(int n)'''''
-*  An example accessing this script function from code, that does not require parsing or compiling:<br>'''''static uint32 fibonacci_func = TinScript::Hash("Fibonacci");<br>int32 fib_result;<br>if (TinScript::ExecFunction(fib_result, fibonacci_func, 7))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf("The %dth fibonacci number is: %d\n", 7, fib_result);'''''
+*  An example accessing this script function from code, that does not require parsing or compiling:<br>'''''static uint32 fibonacci_func = TinScript::Hash("Fibonacci");<br>int32 fib_result;<br>if (TinScript::ExecFunction(fib_result, fibonacci_func, 7))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf("The %d fibonacci number is: %d\n", 7, fib_result);'''''
+*  The output:  The 7 fibonacci number is 13
