@@ -12,3 +12,9 @@ From code, you can use the method '''''<nowiki>ExecScript(<filename>);</nowiki>'
 Use '''''<nowiki>ExecCommand(<text string>)</nowiki>''''' to execute a text string as a command, as if you'd typed it directly into the TinConsole.  The boolean return value is true, if the text string was valid syntax, and was executed successfully.
 *  e.g.  '''''TinScript::ExecCommand("Print('Hello from code!');");'''''
 
+=== GetGlobalVar() ===
+
+The above function is used to get the value of a global variable that has been defined in script.  It is templatized, so you provide the variable for the return value.  The function itself will return true, if it was successfully able to find the script global, and return a value of the requested type.
+*  Suppose you executed a script that contained the declaration:  '''''string my_global_var = "Script String!";'''''
+*  From code:<br>'''''const char* script_result;<br>if (TinScript::GetGlobalVar(TinScript::GetContext(), "my_global_var ", script_result))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf("Script value: %s\n", script_result);'''''
+
