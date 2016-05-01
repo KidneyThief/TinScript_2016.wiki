@@ -30,4 +30,15 @@ Similar to the above funtion '''''TinScript::ExecCommand()''''', there is a more
 *  e.g.  assuming we have the script global '''''gUnitTestScriptInt''''' currently set to 23:
 *  From code:<br>'''''const char* script_result;<br>if (TinScript::Execf(int_result, "Print('Our script value is: ", gUnitTestScriptInt);"))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf(script_result);'''''
 
+=== ObjExecF() ===
+
+The above functions are for accessing script variables and functions.  Accessing a scripted object method is also doable through the function '''''ObjExecF(<object>, <return result>, <method format string>, ...)'''''
+*  In our unit tests, we have a complete example implemented in '''''UnitTest_CallScriptedMethod()''''':
+**  We create an object named '''''"TestCodeNSObject".
+**  In unittest.ts, we defined a script method:  '''''TestCodeNSObject::ModifyTestMember()'''''
+**  From code:<br>'''''const char* result = NULL;<br>if (TinScript::ObjExecF(test_obj, result, "ModifyTestMember('Moooo');"))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf(result);
+
+
+
+
 
