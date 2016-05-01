@@ -1,10 +1,16 @@
 === Symbols ===
-*  [[Types#arrays|<nowiki>[  ]</nowiki>]]:  The array operator, both for dereferencing an array, and declaring a variable type to be an array.
+*  [[Types#arrays|<nowiki>[  ]</nowiki>]]:  The array operator, both for de-referencing an array, and declaring a variable type to be an array.
 
 === A ===
 *  [[Types#arrays|arrays]]:  Array support for both C++ registered arrays, and script array variables.
 
+=== B ===
+*  BeginMultiThreadTest()
+*  BeginProfilingTests()
+*  BeginUnitTests()
+
 === C ===
+*  Compile()
 
 === E ===
 *  Exec()
@@ -49,6 +55,9 @@
 *  StringCat()
 *  StringCmp()
 *  StringLen()
+
+=== T ===
+*  [[TinConsole Demo]]:  The project for creating a simple console to demonstrate a simple TinScript environment.
 
 === U ===
 *  UnHash()
