@@ -1,0 +1,1 @@
+One of the strengths of TinScript is that it provides support both from the script side calling C++ elements through the [[Binding Macros]], but also access to scripted object/members/methods from the C++ side.
