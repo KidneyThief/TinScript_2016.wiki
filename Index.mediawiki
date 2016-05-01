@@ -1,3 +1,9 @@
+int
+float
+bool
+string
+object
+
 === Symbols ===
 *  [[Types#arrays|<nowiki>[  ]</nowiki>]]:  The array operator, both for de-referencing an array, and declaring a variable type to be an array.
 
@@ -26,6 +32,7 @@
 
 === I ===
 *  Include()
+*  [[Types#int|int]]:  A registered type for integer variables.
 *  IsObject()
 
 === L ===
@@ -59,7 +66,8 @@
 === T ===
 *  [[TinConsole Demo]]:  The project for creating a simple console to demonstrate a simple TinScript environment.
 *  [[TinQt Demo]]:  The project using Qt that integrates TinScript into an environment that graphically demonstrates coordinated between script and registered code. 
-*  [[TinQt Console (Debugger)]]:  The Qt debugger that connects remotely to an application with TinScript integrated.
+*  [[TinQt Console (Debugger)]]:  The Qt IDE that connects remotely to an application with TinScript integrated.
+*  [[TinQt Console (IDE)]]:  The Qt debugger that connects remotely to an application with TinScript integrated.
 
 === U ===
 *  UnHash()
