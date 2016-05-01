@@ -40,4 +40,10 @@ In our unit tests, we have a complete example implemented in '''''UnitTest_CallS
 *  From code:<br>'''''const char* result = NULL;<br>if (TinScript::ObjExecF(test_obj, result, "ModifyTestMember('%s');", "Mooo"))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf(result);
 *  The result printed is "TestCodeNSObject foobar Moooo"
 
+===  Optimized Functions ===
+
+Executing code that uses strings for variable names and formatted strings for constructing commands is relatively inefficient - not only do we invoke a '''''Hash()''''' call, but internally, we have to parse and compile the string before executing.  There are two templatized functions available, if a the command is a single function or method call:
+*  '''''ExecFunction(R& return_value, uint32 func_hash, T1 p1, ...)'''''
+*  Within unittest.ts, we have a script implementation for '''''int Fibonacci(int n)'''''<br>From code:<br>
+'''''static uint32 fibonacci_func = TinScript::Hash("Fibonacci");<br>int32 fib_result;<br>if (TinScript::ExecFunction(fib_result, fibonacci_func, 7))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf("The %dth fibonacci number is: %d\n", 7, fib_result);'''''
 
