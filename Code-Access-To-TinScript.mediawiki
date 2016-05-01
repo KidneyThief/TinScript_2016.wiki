@@ -5,10 +5,10 @@ You can find the C++ interface in '''''TinIntegration.h''''':
 === ExecScript() ===
 
 From code, you can use the method '''''<nowiki>ExecScript(<filename>);</nowiki>''''' to execute a script.
-*  e.g.  '''''TinScript::GetContext()->ExecScript("MyTestScript.ts");'''''
+*  e.g.  '''''TinScript::ExecScript("MyTestScript.ts");'''''
 
 === ExecCommand() ===
 
 Use '''''<nowiki>ExecCommand(<text string>)</nowiki>''''' to execute a text string as a command, as if you'd typed it directly into the TinConsole.  The boolean return value is true, if the text string was valid syntax, and was executed successfully.
-*  e.g.  '''''TinScript::GetContext()->ExecCommand("Print('Hello from code!');");'''''
+*  e.g.  '''''TinScript::ExecCommand("Print('Hello from code!');");'''''
 
