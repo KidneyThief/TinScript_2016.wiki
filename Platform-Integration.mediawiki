@@ -1,6 +1,6 @@
 Ideally, the goal of TinScript is to use platform independent C++, no assembler, no overly complex templated implementations that might not be supported on all platforms.
 
-However, as I have only ever integrated TinScript on two platforms (PS/4 and Windows 7), There are a few quirks that have been consolidated into the header file '''''integration.h'''''.
+However, as I have only ever integrated TinScript on two platforms (PS/4 and Windows 7/8.1/10), There are a few quirks that have been consolidated into the header file '''''integration.h'''''.
 
 ==== Constants ====
 
