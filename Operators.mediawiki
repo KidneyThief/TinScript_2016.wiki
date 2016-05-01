@@ -24,9 +24,9 @@ Many of the binary operators include an assignment variation, which, if specifie
 ! string
 ! object
 |-
-! ++ || Pre/post increment || Coming soon! || . || . || . || .
+! ++ || Pre-increment || Coming soon! || . || . || . || .
 |-
-! -- || Pre/post decrement || Coming soon! || . || . || . || .
+! -- || Pre-decrement || Coming soon! || . || . || . || .
 |-
 ! ~ || Bit invert (ones complement) || (~5) is -6 || . || . || . || .
 |-
