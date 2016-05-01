@@ -45,7 +45,7 @@ The current sizes of the most used classes are:
 *  CObjectEntry:  36b
 *  CNamespace:  40b
 *  CVariableEntry:  300b  (most of which is the char[256] name)
-*  CFunctionEntry:  372b  (most of which is the char[256] name), with 8x
+*  CFunctionEntry:  372b  (most of which is the char[256] name)
 
 Some napkin math:
 *  If you used TinScript with, say, 200 namespaces, 10000 objects, and 2000 functions, 2000 dynamic variables, the approximate footprint would be somewhere in the neighborhood of 1.4Mb.
