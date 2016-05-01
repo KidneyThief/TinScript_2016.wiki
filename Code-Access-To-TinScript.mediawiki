@@ -18,3 +18,11 @@ The above function is used to get the value of a global variable that has been d
 *  Suppose you executed a script that contained the global var declaration:<br>'''''string g_MyGlobalVar= "Script String!";'''''
 *  From code:<br>'''''const char* script_result;<br>if (TinScript::GetGlobalVar(TinScript::GetContext(), "g_MyGlobalVar", script_result))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf("Script value: %s\n", script_result);'''''
 
+=== SetGlobalVar() ===
+
+Similar to retrieving the value of a script variable, you can set the value from code.  The following example comes directly from the unit tests:
+*  '''''TinScript::SetGlobalVar(TinScript::GetContext(), "gUnitTestScriptInt", 23);'''''
+**  Sets the script int global "gUnitTestScriptInt" to the value of 23.
+
+
+
