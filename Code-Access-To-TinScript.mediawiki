@@ -1,6 +1,6 @@
 One of the strengths of TinScript is that it provides support both from the script side calling C++ elements through the [[Binding Macros]], but also access to scripted object/members/methods from the C++ side.
 
-You can find the C++ interface in '''''TinIntegration.h''''':
+You can find the C++ interface in '''''TinIntegration.h'''''.  You can also find many examples to follow, implemented in '''''unittest.cpp'''''
 
 === ExecScript() ===
 
@@ -15,6 +15,6 @@ Use '''''<nowiki>ExecCommand(<text string>)</nowiki>''''' to execute a text stri
 === GetGlobalVar() ===
 
 The above function is used to get the value of a global variable that has been defined in script.  It is templatized, so you provide the variable for the return value.  The function itself will return true, if it was successfully able to find the script global, and return a value of the requested type.
-*  Suppose you executed a script that contained the declaration:<br>'''''string my_global_var = "Script String!";'''''
-*  From code:<br>'''''const char* script_result;<br>if (TinScript::GetGlobalVar(TinScript::GetContext(), "my_global_var ", script_result))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf("Script value: %s\n", script_result);'''''
+*  Suppose you executed a script that contained the global var declaration:<br>'''''string g_MyGlobalVar= "Script String!";'''''
+*  From code:<br>'''''const char* script_result;<br>if (TinScript::GetGlobalVar(TinScript::GetContext(), "g_MyGlobalVar", script_result))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf("Script value: %s\n", script_result);'''''
 
