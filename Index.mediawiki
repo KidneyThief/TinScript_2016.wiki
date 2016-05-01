@@ -58,6 +58,8 @@
 
 === T ===
 *  [[TinConsole Demo]]:  The project for creating a simple console to demonstrate a simple TinScript environment.
+*  [[TinQt Demo]]:  The project using Qt that integrates TinScript into an environment that graphically demonstrates coordinated between script and registered code. 
+*  [[TinQt Console (Debugger)]]:  The Qt debugger that connects remotely to an application with TinScript integrated.
 
 === U ===
 *  UnHash()
