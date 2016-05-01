@@ -32,7 +32,8 @@ Similar to the above funtion '''''TinScript::ExecCommand()''''', there is a more
 
 === ObjExecF() ===
 
-The above functions are for accessing script variables and functions.  Accessing a scripted object method is also doable through the function:<br>'''''<nowiki>ObjExecF(<object>, <return result>, <method format string>, ...)</nowiki>'''''
+The above functions are for accessing script variables and functions.  Accessing a scripted object method is also doable through the function:
+* '''''<nowiki>ObjExecF(<object>, <return result>, <method format string>, ...)</nowiki>'''''
 In our unit tests, we have a complete example implemented in '''''UnitTest_CallScriptedMethod()''''':
 *  We create an object named '''''"TestCodeNSObject".
 *  In unittest.ts, we defined a script method:  '''''TestCodeNSObject::ModifyTestMember()'''''
