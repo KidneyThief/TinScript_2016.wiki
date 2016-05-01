@@ -1,9 +1,59 @@
 === Symbols ===
-
 *  [[Types#arrays|<nowiki>[  ]</nowiki>]]:  The array operator, both for dereferencing an array, and declaring a variable type to be an array.
 
 === A ===
-
 *  [[Types#arrays|arrays]]:  Array support for both C++ registered arrays, and script array variables.
 
 === C ===
+
+=== E ===
+*  Exec()
+
+=== F ===
+* FindObject()
+
+=== G ===
+*  GetObjectNamespace()
+
+=== H ===
+*  Hash()
+
+=== I ===
+*  Include()
+*  IsObject()
+
+=== L ===
+*  ListObjects()
+*  ListFunctions()
+*  ListSchedules()
+*  ListVariables()
+
+=== O ===
+*  ObjectHasMethod()
+*  ObjectHasNamespace()
+
+=== P ===
+*  Print()
+*  PrintObject()
+
+=== S ===
+*  ScheduleCancel()
+*  ScheduleCancelObject()
+*  SetDebugCodeBlock()
+*  SetDebugParseTree()
+*  SetDebugTrace()
+*  SocketConnect()
+*  SocketDisconnect()
+*  SocketListen()
+*  SocketSend()
+*  StringCat()
+*  StringCmp()
+*  StringLen()
+
+=== U ===
+*  UnHash()
+
+
+
+
+
