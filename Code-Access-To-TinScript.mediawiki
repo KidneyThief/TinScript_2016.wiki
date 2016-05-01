@@ -27,7 +27,7 @@ Similar to retrieving the value of a script variable, you can set the value from
 === ExecF() ===
 
 Similar to the above funtion '''''TinScript::ExecCommand()''''', there is a more flexible function available, that takes a formatted string, and returns the script result.
-*  e.g.  assuming we have the script global '''''gUnitTestScriptInt'''' currently set to 23:<br>
+*  e.g.  assuming we have the script global '''''gUnitTestScriptInt''''' currently set to 23:<br>
 '''''const char* script_result;<br>if (TinScript::Execf(int_result, "Print('Our script value is: ", gUnitTestScriptInt);"))<br>&nbsp;&nbsp;&nbsp;&nbsp;printf(script_result);'''''
 
 
