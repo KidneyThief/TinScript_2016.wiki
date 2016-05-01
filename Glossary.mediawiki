@@ -1,5 +1,5 @@
 === A ===
 
-*  [Types#arrays|arrays]:  support for both C++ registered arrays, and script array variables.
+*  [[Types#arrays|arrays]]:  support for both C++ registered arrays, and script array variables.
 
 === C ===
