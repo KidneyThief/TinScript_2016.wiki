@@ -24,6 +24,7 @@ This is a lightweight scripting language, using a C++ lite syntax (no pointers, 
 === Integration to C++ ===
 *  [[Initialization]]
 *  [[Binding Macros]]
+*  [[C++ <==> TinScript]] 
 *  [[Unit Tests]]
 *  [[Runtime Support]]
 
