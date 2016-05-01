@@ -24,5 +24,7 @@ Similar to retrieving the value of a script variable, you can set the value from
 *  '''''TinScript::SetGlobalVar(TinScript::GetContext(), "gUnitTestScriptInt", 23);'''''
 **  Sets the script int global "gUnitTestScriptInt" to the value of 23.
 
+===  ExecF  ===
+bool ExecF(T& returnval, const char* stmtformat, ...)
 
 
