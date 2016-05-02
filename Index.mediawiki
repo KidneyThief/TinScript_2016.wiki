@@ -53,7 +53,7 @@
 
 === I ===
 *  [[Keywords#flow-control|if]]:  Keyword for implementing an 'if' statement.
-*  Include()
+*  [[Basic-Functions#default-functions|Include()]]:  Executes the given script, but only if it has not already been executed.
 *  [[Types#int|int]]:  A registered type for integer variables.
 *  [[Basic-Functions#default-functions|IsObject()]]:  Returns true if the given object ID is for a valid object.
 
