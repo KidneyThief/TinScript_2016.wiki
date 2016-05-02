@@ -1,10 +1,10 @@
-int
-float
-bool
-string
-object
-
 === Symbols ===
+*  [[Operators#unary-operators|<nowiki>++</nowiki>]]:  Unary operator for pre-increment.
+*  [[Operators#unary-operators|<nowiki>--</nowiki>]]:  Unary operator for pre-decrement.
+*  [[Operators#unary-operators|<nowiki>~</nowiki>]]:  Unary bit operator for invert.
+*  [[Operators#unary-operators|<nowiki>!</nowiki>]]:  Unary logical operator for 'not'.
+*  [[Operators#unary-operators|<nowiki>-</nowiki>]]:  Unary math operator for 'negative'.
+*  [[Operators#unary-operators|<nowiki>+</nowiki>]]:  Unary math operator for 'positive'.
 *  [[Types#arrays|<nowiki>[  ]</nowiki>]]:  The array operator, both for de-referencing an array, and declaring a variable type to be an array.
 
 === A ===
@@ -14,6 +14,7 @@ object
 *  BeginMultiThreadTest()
 *  BeginProfilingTests()
 *  BeginUnitTests()
+*  [[Types#bool|bool]]:  A registered type for boolean variables.
 
 === C ===
 *  Compile()
@@ -23,6 +24,7 @@ object
 
 === F ===
 * FindObject()
+*  [[Types#float|float]]:  A registered type for 32-bit floating point variables.
 
 === G ===
 *  GetObjectNamespace()
@@ -42,6 +44,7 @@ object
 *  ListVariables()
 
 === O ===
+*  [[Types#object|object]]:  A registered type for variables referencing objects.
 *  ObjectHasMethod()
 *  ObjectHasNamespace()
 
@@ -59,6 +62,7 @@ object
 *  SocketDisconnect()
 *  SocketListen()
 *  SocketSend()
+*  [[Types#string|string]]:  A registered type for string variables.
 *  StringCat()
 *  StringCmp()
 *  StringLen()
