@@ -30,7 +30,7 @@
 *  [[Object-Groups-and-Sets#contains--listobjects|Contains()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to return true, if an [[Objects|object]] is part of the collection.
 *  [[Keywords#flow-control|continue]]:  Keyword for skipping the remaining instructions and continue at the next iteration of the 'for' or 'while' loop.
 *  [[Types#create|create]]:  Keyword for creating an instance of an [[Objects#object|object]], of the given [[Namespaces|namespace]].
-*  [[Object-Groups-and-Sets#createiterator|CreateIterator()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to return an iterator object, that 
+*  [[Object-Groups-and-Sets#createiterator|CreateIterator()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to return an iterator object, that has it's own First() and Next() methods to independently iterate on a container.
 *  [[Types#createlocal|createlocal]]:  Keyword for creating an instance of an object, of the given [[Namespaces|namespace]], that will automatically be destroyed once the current function exits.
 *  [[Object-Groups-and-Sets#cobjectset|CObjectSet]]:  A registered container class to which you can add and remove [[Objects#object|objects]].
 
