@@ -25,7 +25,7 @@ There are several useful functions that are part of the TinScript environment by
 *  '''''ListObjects()'''''
 **  Displays a list of all objects that have been created.
 *  '''''<nowiki>Exec(<script filename>)</nowiki>'''''
-*  '''''<nowiki>Compile(<scrilt filename>)</nowiki>'''''
+*  '''''<nowiki>Compile(<script filename>)</nowiki>'''''
 ** e.g.  '''''Compile("MyScript.ts");
 **  Compiles the script without executing it - useful to iterate on the script, removing the compile errors, until all errors have been removed, and the script is ready to be executed.
 ** e.g.  '''''Exec("MyScript.ts");'''''
