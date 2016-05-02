@@ -24,6 +24,8 @@ There are several useful functions that are part of the TinScript environment by
 **  Displays a list of all global variables declared in scripts that you've executed.
 *  '''''ListObjects()'''''
 **  Displays a list of all objects that have been created.
+*  '''''<nowiki>FindObject(<object name>)</nowiki>'''''
+**  Returns the ID of an object with the given name.  Ideally, you should use unique names if you expect to find them this way.
 *  '''''<nowiki>Exec(<script filename>)</nowiki>'''''
 *  '''''<nowiki>Compile(<script filename>)</nowiki>'''''
 ** e.g.  '''''Compile("MyScript.ts");
