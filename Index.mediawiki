@@ -15,6 +15,7 @@
 *  [[Keywords#comment|<nowiki>//</nowiki>]]:  Denotes the the start of a comment that extends to the end of the line.
 
 === A ===
+*  [[Object-Groups-and-Sets#addobject--removeobject|AddObject()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CScriptObject]] class to add an [[Objects|object]] to the collection.
 *  [[Types#arrays|arrays]]:  Array support for both C++ registered arrays, and script array variables.
 
 === B ===
@@ -29,6 +30,7 @@
 *  [[Keywords#flow-control|continue]]:  Keyword for skipping the remaining instructions and continue at the next iteration of the 'for' or 'while' loop.
 *  [[Types#create|create]]:  Keyword for creating an instance of an [[Objects#object|object]], of the given [[Namespaces|namespace]].
 *  [[Types#createlocal|createlocal]]:  Keyword for creating an instance of an object, of the given [[Namespaces|namespace]], that will automatically be destroyed once the current function exits.
+*  [[Object-Groups-and-Sets#cobjectset|CObjectSet]]:  A registered container class to which you can add and remove [[Objects#object|objects]].
 
 === D ===
 * [[Objects#destroy|destroy]]:  Keyword to delete an instance of [[Objects#object|object]].
