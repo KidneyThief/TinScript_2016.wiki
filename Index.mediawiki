@@ -35,7 +35,7 @@
 
 === E ===
 *  [[Keywords#flow-control|else]]:  Keyword for defining a statement block to be executed if the condition of an 'if' statement is false.
-*  [[https://github.com/KidneyThief/TinScript_2016/wiki/Basic-Functions#default-functions|Exec()]]:  Executes a script.
+*  [[Basic-Functions#default-functions|Exec()]]:  Executes a script.
 *  [[Scheduler-and-Function-Tables#execute|execute]]:  Uses the Scheduler to execute a function or method immediately.
 
 === F ===
