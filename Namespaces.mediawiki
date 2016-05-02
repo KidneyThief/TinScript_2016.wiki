@@ -68,3 +68,10 @@
 
 *  While you can link namespaces indefinitely, you cannot create circular links  (A is linked as a child of B, B is a child of C, C is child of A...) or you'll assert.
 *  Neither can you change the change what a scripted namespace is linked to, once it has been set, or any object created using the original linked hierarchy, would have it's inheritance changed, which would be extremely error prone and unpredictable.
+
+==== GetObjectNamespace() ====
+
+This global function returns the first namespace in the object's derivation hierarchy.
+From the above example:
+*  Print(GetObjectNamespace(shield_character));
+**  Output:  "ShieldedCharacter".
