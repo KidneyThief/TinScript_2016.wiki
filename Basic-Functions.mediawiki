@@ -26,6 +26,8 @@ There are several useful functions that are part of the TinScript environment by
 **  Displays a list of all objects that have been created.
 *  '''''<nowiki>FindObject(<object name>)</nowiki>'''''
 **  Returns the ID of an object with the given name.  Ideally, you should use unique names if you expect to find them this way.
+*  '''''<nowiki>IsObject(<object id>)</nowiki>'''''
+**  Returns true, if the given object id refers to a valid object.
 *  '''''<nowiki>Exec(<script filename>)</nowiki>'''''
 *  '''''<nowiki>Compile(<script filename>)</nowiki>'''''
 ** e.g.  '''''Compile("MyScript.ts");
