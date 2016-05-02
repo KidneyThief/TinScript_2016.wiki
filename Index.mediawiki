@@ -34,6 +34,8 @@
 === C ===
 *  Compile()
 *  [[Keywords#flow-control|continue]]:  Keyword for skipping the remaining instructions and continue at the next iteration of the 'for' or 'while' loop.
+*  [[Types#create|create]]:  Keyword for creating an instance of an object, of the given [[Namespaces|namespace]].
+*  [[Types#createlocal|createlocal]]:  Keyword for creating an instance of an object, of the given [[Namespaces|namespace]], that will automatically be destroyed once the current function exits.
 
 === E ===
 *  [[Keywords#flow-control|else]]:  Keyword for defining a statement block to be executed if the condition of an 'if' statement is false.
@@ -44,7 +46,7 @@
 * FindObject()
 *  [[Types#float|float]]:  A registered type for 32-bit floating point variables.
 *  [[Keywords#flow-control|for]]:  Keyword for implementing a 'for' loop.
-*  [[Scheduler-and-Function-Tables#function-table-example|Function Table]]:  A function table can be implemented using an *  *  [[Types#arrays|array]] of [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] values, called with the [[Scheduler-and-Function-Tables#execute|execute]] keyword.
+*  [[Scheduler-and-Function-Tables#function-table-example|Function Table]]:  A function table can be implemented using an [[Types#arrays|array]] of [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] values, called with the [[Scheduler-and-Function-Tables#execute|execute]] keyword.
 
 === G ===
 *  GetObjectNamespace()
@@ -64,6 +66,10 @@
 *  ListFunctions()
 *  ListSchedules()
 *  ListVariables()
+
+=== M ===
+*  [[Namespaces#Methods|Member]]:  A variable defined in a [[Namespaces|namespace]].  Each object with that [[Namespaces|namespace]] in its derivation hierarchy will own an instance of this variable.
+*  [[Namespaces#Methods|Method]]:  A function defined in a [[Namespaces|namespace]], that can be executed for an object with that [[Namespaces|namespace]]in its derivation hierarchy.
 
 === O ===
 *  [[Types#object|object]]:  A registered type for variables referencing objects.
