@@ -18,9 +18,9 @@
 *  [[Types#arrays|arrays]]:  Array support for both C++ registered arrays, and script array variables.
 
 === B ===
-*  BeginMultiThreadTest()
-*  BeginProfilingTests()
-*  BeginUnitTests()
+*  [[Unit-Tests#beginmultithreadtest|BeginMultiThreadTest()]]:  Part of the [[Unit-Tests|unit tests]] to validate the integrity of TinScript in a threaded environment.
+*  [[Unit-Tests|BeginProfilingTests()]]:  Part of the [[Unit-Tests|unit tests]], a place to implement profiling tests and measure performance.
+*  [[Unit-Tests#beginunittests|BeginUnitTests()]]:  Begins the suite of [[Unit-Tests|unit tests]] to validate the integrity of TinScript. 
 *  [[Types#bool|bool]]:  A registered type for boolean variables.
 *  [[Keywords#flow-control|break]]:  Keyword for exiting out of the execution of a 'for' or 'while' loop.
 
@@ -110,4 +110,3 @@
 
 === W ===
 *  [[Keywords#flow-control|while]]:  Keyword for implementing a 'while' loop.
-
