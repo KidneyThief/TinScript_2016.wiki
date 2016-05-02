@@ -45,7 +45,7 @@
 *  [[Scheduler-and-Function-Tables#function-table-example|Function Table]]:  A function table can be implemented using an [[Types#arrays|array]] of [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] values, called with the [[Scheduler-and-Function-Tables#execute|execute]] keyword.
 
 === G ===
-*  GetObjectNamespace()
+*  [[Namespaces#getobjectnamespace|GetObjectNamespace()]]:  Returns the first [[Namespaces|namespace]] in the given object's derivation hierarchy.
 
 === H ===
 *  [[Scheduler-and-Function-Tables#hash-and-unhash|hash()]]:  Converts a string literal to a hash value at compile time.
@@ -55,7 +55,7 @@
 *  [[Keywords#flow-control|if]]:  Keyword for implementing an 'if' statement.
 *  Include()
 *  [[Types#int|int]]:  A registered type for integer variables.
-*  IsObject()
+*  [[Basic-Functions#default-functions|IsObject()]]:  Returns true if the given object ID is for a valid object.
 
 === L ===
 *  [[Namespaces#linking-namespaces|Linking Namespaces]]:  Namespace hierarchies are defined when a child [[Namespaces|namespace]] is linked to the parent [[Namespaces|namespace]].
