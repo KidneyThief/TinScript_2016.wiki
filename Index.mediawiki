@@ -27,11 +27,11 @@
 === C ===
 *  Compile()
 *  [[Keywords#flow-control|continue]]:  Keyword for skipping the remaining instructions and continue at the next iteration of the 'for' or 'while' loop.
-*  [[Types#create|create]]:  Keyword for creating an instance of an [[Objects#object]], of the given [[Namespaces|namespace]].
+*  [[Types#create|create]]:  Keyword for creating an instance of an [[Objects#object|object]], of the given [[Namespaces|namespace]].
 *  [[Types#createlocal|createlocal]]:  Keyword for creating an instance of an object, of the given [[Namespaces|namespace]], that will automatically be destroyed once the current function exits.
 
 === D ===
-* [[Objects#destroy]]:  Keyword to delete an instance of [[Objects#object]].
+* [[Objects#destroy]]:  Keyword to delete an instance of [[Objects#object|object]].
 
 === E ===
 *  [[Keywords#flow-control|else]]:  Keyword for defining a statement block to be executed if the condition of an 'if' statement is false.
