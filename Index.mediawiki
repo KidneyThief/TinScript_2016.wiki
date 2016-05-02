@@ -13,6 +13,7 @@
 
 === A ===
 *  [[Object-Groups-and-Sets#addobject--removeobject|AddObject()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to add an [[Objects|object]] to the collection.
+*  [[Types#arrays|array_count]]:  Keyword to return the number of elements in a variable declared as an array.
 *  [[Types#arrays|arrays]]:  Array support for both C++ registered arrays, and script array variables.
 
 === B ===
