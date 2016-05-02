@@ -24,9 +24,9 @@ Many of the binary operators include an assignment variation, which, if specifie
 ! string
 ! object
 |-
-! ++ || Pre-increment || ++3 is 4 || . || . || . || .
+! ++ || Pre-increment || int var = 3;<br>++var;<br>var is now 4 || . || . || . || .
 |-
-! -- || Pre-decrement || --3 is 2 || . || . || . || .
+! -- || Pre-decrement || int var = 3;<br>--var;<br>var is now 2 || . || . || . || .
 |-
 ! ~ || Bit invert (ones complement) || (~5) is -6 || . || . || . || .
 |-
