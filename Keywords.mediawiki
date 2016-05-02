@@ -50,3 +50,14 @@ Starting with one of the basics, TinScript supports both single line and block c
 || '''''<small><font color="purple">// Print even numbers to 10<br>int i;<br><nowiki>for (i = 1; i <= 10; i += 1)</nowiki><br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;// skip odd numbers<br>&nbsp;&nbsp;&nbsp;&nbsp;if ((i % 2) == 1)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(i);<br>}</font></small>'''''
 ||
 |}
+
+
+	ReservedKeywordEntry(schedule)		\
+    ReservedKeywordEntry(execute)		\
+	ReservedKeywordEntry(repeat)		\
+    ReservedKeywordEntry(hash)			\
+	ReservedKeywordEntry(create)   		\
+	ReservedKeywordEntry(createlocal)   \
+	ReservedKeywordEntry(destroy) 		\
+	ReservedKeywordEntry(self)   		\
+	ReservedKeywordEntry(array_count)   \
