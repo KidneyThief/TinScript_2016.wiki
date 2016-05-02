@@ -48,3 +48,17 @@ If you need to use an object, only for the duration a function is executing, you
 * e.g.  The following function uses an object created locally:<br>'''''<small><font color=purple>void CreateLocalObject()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;createlocal CScriptObject("foo");<br>&nbsp;&nbsp;&nbsp;&nbsp;ListObjects();<br>}<br>
 CreateLocalObject(); // displays the object "foo" from the ListObjects() call within the function<br>
 ListObjects();  // no object "foo" because it was destroyed once the function exited.</font></small>'''''
+
+=== Default Methods ===
+
+All objects, whether created from script or registered from code, provide the following default methods:
+*  '''''GetObjectID()'''''
+**  Returns the object's ID.
+*  '''''GetObjectName()'''''
+**  Returns the object's string name.
+*  '''''GetGroupID()'''''
+**  Returns the ID of the [[Object-Groups-and-Sets#cobjectgroup|CObjectGroup]] to which the [[Objects|object]] belongs.
+*  '''''ListMembers()'''''
+**  Lists the members of the object, registered to each [[Namespaces|namespace]] in the object's derivation hierarchy.
+*  '''''ListMethods()'''''
+**  Lists the methods of the object, registered to each [[Namespaces|namespace]] in the object's derivation hierarchy.
