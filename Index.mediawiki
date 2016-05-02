@@ -32,6 +32,7 @@
 *  [[Types#create|create]]:  Keyword for creating an instance of an [[Objects#object|object]], of the given [[Namespaces|namespace]].
 *  [[Object-Groups-and-Sets#createiterator|CreateIterator()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to return an iterator object, that has it's own First() and Next() methods to independently iterate on a container.
 *  [[Types#createlocal|createlocal]]:  Keyword for creating an instance of an object, of the given [[Namespaces|namespace]], that will automatically be destroyed once the current function exits.
+*  [[Object-Groups-and-Sets#cobjectgroup:CObjectGroup]]:  A registered container class, similar to [[Object-Groups-and-Sets#cobjectset|CObjectSet]], but enforces exclusive ownership.
 *  [[Object-Groups-and-Sets#cobjectset|CObjectSet]]:  A registered container class to which you can add and remove [[Objects#object|objects]].
 
 === D ===
