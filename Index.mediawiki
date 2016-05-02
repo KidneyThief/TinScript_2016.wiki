@@ -51,6 +51,7 @@
 *  [[Scheduler-and-Function-Tables#function-table-example|Function Table]]:  A function table can be implemented using an [[Types#arrays|array]] of [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] values, called with the [[Scheduler-and-Function-Tables#execute|execute]] keyword.
 
 === G ===
+*  [[Object-Groups-and-Sets#ownership|GetGroupID()]]:  A default method for any [[Objects|object]] that returns the ID of the [[Object-Groups-and-Sets#cobjectgroup|CObjectGroup]] to which the [[Objects|object]] belongs.
 *  [[Namespaces#getobjectnamespace|GetObjectNamespace()]]:  Returns the first [[Namespaces|namespace]] in the given object's derivation hierarchy.
 
 === H ===
