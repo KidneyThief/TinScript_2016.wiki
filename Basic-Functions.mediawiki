@@ -49,6 +49,8 @@ Strings are always more complicated than other types (integers, bools, etc...), 
 **  e.g.  '''''StringCat("hello, ", "world!");'''''
 **  Functionally identical to '''''Print()''''', except it doesn't immediately display the final string, but provides the concatenated result as a return value.
 **  Note:  '''''Print()''''' also returns the same concatenated result.
+*  '''''<nowiki>PrintObject(<object id>);</nowiki>'''''
+**  Given a valid object id, this function prints a string containing the name, ID, and the derivation hierarchy.
 *  '''''<nowiki>StringLen(<string>)</nowiki>'''''
 **  e.g.  Print(StringLen("cat")); //  prints the length of "cat", 3
 *  '''''<nowiki>StringCmp(<string 1>, <string 2>)</nowiki>'''''
