@@ -25,7 +25,7 @@
 *  [[Keywords#flow-control|break]]:  Keyword for exiting out of the execution of a 'for' or 'while' loop.
 
 === C ===
-*  Compile()
+*  [[Basic-Functions#default-functions|Compile()]]:  Compiles a script without executing it, useful for resolving all compile errors.
 *  [[Keywords#flow-control|continue]]:  Keyword for skipping the remaining instructions and continue at the next iteration of the 'for' or 'while' loop.
 *  [[Types#create|create]]:  Keyword for creating an instance of an [[Objects#object|object]], of the given [[Namespaces|namespace]].
 *  [[Types#createlocal|createlocal]]:  Keyword for creating an instance of an object, of the given [[Namespaces|namespace]], that will automatically be destroyed once the current function exits.
