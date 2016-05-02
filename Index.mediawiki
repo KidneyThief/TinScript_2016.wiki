@@ -15,7 +15,7 @@
 *  [[Keywords#comment|<nowiki>//</nowiki>]]:  Denotes the the start of a comment that extends to the end of the line.
 
 === A ===
-*  [[Object-Groups-and-Sets#addobject--removeobject|AddObject()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CScriptObject]] class to add an [[Objects|object]] to the collection.
+*  [[Object-Groups-and-Sets#addobject--removeobject|AddObject()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to add an [[Objects|object]] to the collection.
 *  [[Types#arrays|arrays]]:  Array support for both C++ registered arrays, and script array variables.
 
 === B ===
@@ -27,10 +27,10 @@
 
 === C ===
 *  [[Basic-Functions#default-functions|Compile()]]:  Compiles a script without executing it, useful for resolving all compile errors.
-*  [[Object-Groups-and-Sets#contains--listobjects|Contains()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CScriptObject]] class to return true, if an [[Objects|object]] is part of the collection.
+*  [[Object-Groups-and-Sets#contains--listobjects|Contains()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to return true, if an [[Objects|object]] is part of the collection.
 *  [[Keywords#flow-control|continue]]:  Keyword for skipping the remaining instructions and continue at the next iteration of the 'for' or 'while' loop.
 *  [[Types#create|create]]:  Keyword for creating an instance of an [[Objects#object|object]], of the given [[Namespaces|namespace]].
-*  [[Object-Groups-and-Sets#createiterator|CreateIterator()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CScriptObject]] class to return an iterator
+*  [[Object-Groups-and-Sets#createiterator|CreateIterator()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to return an iterator object, that 
 *  [[Types#createlocal|createlocal]]:  Keyword for creating an instance of an object, of the given [[Namespaces|namespace]], that will automatically be destroyed once the current function exits.
 *  [[Object-Groups-and-Sets#cobjectset|CObjectSet]]:  A registered container class to which you can add and remove [[Objects#object|objects]].
 
@@ -44,7 +44,7 @@
 
 === F ===
 *  [[Basic-Functions#default-functions|FindObject()]]:  Returns the ID of an object with the given name.
-*  [[Object-Groups-and-Sets#first--next|First()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CScriptObject]] class to return the first [[Objects|object]] in the collection.
+*  [[Object-Groups-and-Sets#first--next|First()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to return the first [[Objects|object]] in the collection.
 *  [[Types#float|float]]:  A registered type for 32-bit floating point variables.
 *  [[Keywords#flow-control|for]]:  Keyword for implementing a 'for' loop.
 *  [[Scheduler-and-Function-Tables#function-table-example|Function Table]]:  A function table can be implemented using an [[Types#arrays|array]] of [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] values, called with the [[Scheduler-and-Function-Tables#execute|execute]] keyword.
@@ -65,7 +65,7 @@
 === L ===
 *  [[Namespaces#linking-namespaces|Linking Namespaces]]:  Namespace hierarchies are defined when a child [[Namespaces|namespace]] is linked to the parent [[Namespaces|namespace]].
 *  [[Basic-Functions#default-functions|ListObjects()]]:  Prints out a list of all [[Objects#object|objects]], organized by their [[Object-Groups-and-Sets|group]] hierarchy.
-*  [[Object-Groups-and-Sets#contains--listobjects|ListObjects()]]:  also a method from the registered [[Object-Groups-and-Sets#cobjectset|CScriptObject]] class to list the set of [[Objects|objects]] contained in the collection.
+*  [[Object-Groups-and-Sets#contains--listobjects|ListObjects()]]:  also a method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to list the set of [[Objects|objects]] contained in the collection.
 *  [[Basic-Functions#default-functions|ListFunctions()]]:  Prints out a list of all global functions.
 *  [[Basic-Functions#default-functions|ListSchedules()]]:  Prints out a list of all active [[Scheduler-and-Function-Tables|scheduled]] requests.
 *  [[Basic-Functions#default-functions|ListVariables()]]:  Prints out a list of all global variables.
@@ -75,16 +75,16 @@
 *  [[Namespaces#Methods|Method]]:  A function defined in a [[Namespaces|namespace]], that can be executed for an object with that [[Namespaces|namespace]] in its derivation hierarchy.
 
 === N ===
-*  [[Object-Groups-and-Sets#first--next|Next()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CScriptObject]] class to return the next [[Objects|object]] in the collection.
+*  [[Object-Groups-and-Sets#first--next|Next()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to return the next [[Objects|object]] in the collection.
 
 === O ===
 *  [[Types#object|object]]:  A registered type for variables referencing an instance of an [[Objects#object]].
 *  ObjectHasMethod()
 *  ObjectHasNamespace()
-*  [[Object-Groups-and-Sets#automatic-calls|OnAdd()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CScriptObject]] class, automatically called when an [[Objects|objects]] is added to the collection.
+*  [[Object-Groups-and-Sets#automatic-calls|OnAdd()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class, automatically called when an [[Objects|objects]] is added to the collection.
 *  [[Objects#oncreate|::OnCreate()]]:  A [[Namespaces#Methods|method]] implemented in a [[Namespaces|namespace]], similar to a similar to a constructor, that is automatically called when an [[Objects#object|object]] is created.
 *  [[Objects#ondestroy|::OnDestroy()]]:  A [[Namespaces#Methods|method]] implemented in a [[Namespaces|namespace]], similar to a similar to a destructor, that is automatically called when an [[Objects#object|object]] is destroyed.
-*  [[Object-Groups-and-Sets#automatic-calls|OnRemove()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CScriptObject]] class, automatically called when an [[Objects|objects]] is removed from the collection.
+*  [[Object-Groups-and-Sets#automatic-calls|OnRemove()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class, automatically called when an [[Objects|objects]] is removed from the collection.
 
 === P ===
 *  [[Basic-Functions#string-functions|Print()]]:  Converts each argument to a string value, and concatenates, prints, and returns the string result.
