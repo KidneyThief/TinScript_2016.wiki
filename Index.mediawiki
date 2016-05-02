@@ -44,7 +44,7 @@
 * FindObject()
 *  [[Types#float|float]]:  A registered type for 32-bit floating point variables.
 *  [[Keywords#flow-control|for]]:  Keyword for implementing a 'for' loop.
-*  [[Scheduler-and-Function-Tables#function-table-example|Function Table]:  A function table can be implemented using an *  *  [[Types#arrays|array]] of [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] values, called with the [[Scheduler-and-Function-Tables#execute|execute]] keyword.
+*  [[Scheduler-and-Function-Tables#function-table-example|Function Table]]:  A function table can be implemented using an *  *  [[Types#arrays|array]] of [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] values, called with the [[Scheduler-and-Function-Tables#execute|execute]] keyword.
 
 === G ===
 *  GetObjectNamespace()
