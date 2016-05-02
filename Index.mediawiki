@@ -59,10 +59,10 @@
 
 === L ===
 *  [[Namespaces#linking-namespaces|Linking Namespaces]]:  Namespace hierarchies are defined when a child [[Namespaces|namespace]] is linked to the parent [[Namespaces|namespace]].
-*  ListObjects()
-*  ListFunctions()
-*  ListSchedules()
-*  ListVariables()
+*  [[Basic-Functions#default-functions|ListObjects()]]:  Prints out a list of all [[Objects#object|objects]], organized by their group hierarchy.
+*  [[Basic-Functions#default-functions|ListFunctions()]]:  Prints out a list of all global functions.
+*  [[Basic-Functions#default-functions|ListSchedules()]]:  Prints out a list of all active scheduled requests.
+*  [[Basic-Functions#default-functions|ListVariables()]]:  Prints out a list of all global variables.
 
 === M ===
 *  [[Namespaces#Members|Member]]:  A variable defined in a [[Namespaces|namespace]].  Each object with that [[Namespaces|namespace]] in its derivation hierarchy will own an instance of this variable.
