@@ -20,7 +20,6 @@ Starting with one of the basics, TinScript supports both single line and block c
 || '''''<small><font color="purple">// Determine if x is negative<br><nowiki>if (x < 0)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;Print("x is negative");<br>else<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("x is zero or positive");</font></small>'''''
 || * You can specify a statement block for<br>either the consequent or alternative,<br> using { ... }
 * You can also chain a sequence of<br>'if' statements using 'else if'
-* TinScript always evaluates the entire<br>conditional, and does not "early out".
 |-
 ! 'while' loop
 || <nowiki>while (<condition>)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><statement block></nowiki>
