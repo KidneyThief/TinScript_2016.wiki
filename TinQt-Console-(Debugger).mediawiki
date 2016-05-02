@@ -19,6 +19,10 @@ The debugging features for each component are described below.  While they are f
 *  Build the solution, and either:
 **  Run through the debugger
 **  Copy both the TinQTConsole.exe from the /Release, and the "TinScript Default Layout" from the solution directory, and run from your preferred location
+
+=== Connecting To A Target ===
+I'll recommend using the [[TinQt Demo|TinQt Demo]] as your target application.  You'll need to perform its build instructions and start it up, so you have something to connect to.  In order to connect to a TinScript application, the application must first be listening for a connection.  From the [[TinQt Demo|TinQt Demo]] console, enter the command:<br>'''''SocketListen();'''''
+
  
 === Menu / Toolbar ===
 There are several drop down menus, but the two most significant are:
