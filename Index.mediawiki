@@ -1,3 +1,13 @@
+	ReservedKeywordEntry(schedule)		\
+    ReservedKeywordEntry(execute)		\
+	ReservedKeywordEntry(repeat)		\
+    ReservedKeywordEntry(hash)			\
+	ReservedKeywordEntry(create)   		\
+	ReservedKeywordEntry(createlocal)   \
+	ReservedKeywordEntry(destroy) 		\
+	ReservedKeywordEntry(self)   		\
+	ReservedKeywordEntry(array_count)   \
+
 === Symbols ===
 *  [[Operators#unary-operators|<nowiki>++, --, ~, !</nowiki>]]:  Unary operators.
 *  [[Operators#arithmetic-operators|<nowiki>+, -, *, /, %</nowiki>]]:  Arithmentic operators.
@@ -28,17 +38,20 @@
 === E ===
 *  [[Keywords#flow-control|else]]:  Keyword for defining a statement block to be executed if the condition of an 'if' statement is false.
 *  Exec()
+*  [[Scheduler-and-Function-Tables#execute|execute]]:  Uses the Scheduler to execute a function or method immediately.
 
 === F ===
 * FindObject()
 *  [[Types#float|float]]:  A registered type for 32-bit floating point variables.
 *  [[Keywords#flow-control|for]]:  Keyword for implementing a 'for' loop.
+*  [[Scheduler-and-Function-Tables#function-table-example|Function Table]:  A function table can be implemented using an *  *  [[Types#arrays|array]] of [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] values, called with the [[Scheduler-and-Function-Tables#execute|execute]] keyword.
 
 === G ===
 *  GetObjectNamespace()
 
 === H ===
-*  Hash()
+*  [[Scheduler-and-Function-Tables#hash-and-unhash|hash()]]:  Converts a string literal to a hash value at compile time.
+*  [[Scheduler-and-Function-Tables#hash-and-unhash|Hash()]]:  Converts a string expression to a hash value at run-time.
 
 === I ===
 *  [[Keywords#flow-control|if]]:  Keyword for implementing an 'if' statement.
@@ -61,7 +74,11 @@
 *  Print()
 *  PrintObject()
 
+=== R ===
+*  [[Scheduler-and-Function-Tables#repeat|repeat]]:  Creates a scheduled request to execute a function or method repeatedly, after each time period has elapsed.
+
 === S ===
+*  [[Scheduler-and-Function-Tables#schedule|schedule]]:  Creates a scheduled request to execute a function or method after a given time has elapsed.
 *  ScheduleCancel()
 *  ScheduleCancelObject()
 *  SetDebugCodeBlock()
