@@ -15,7 +15,7 @@ From here, you can begin implementing functions in your script, and iterating on
 *  Remember that a script executes a series of commands - it has no "ownership" or persistence to variables or objects created:
 **  If your script contains the command to create an object outside of a function definition, then each time you execute the script, you'll create another instance of the object.
 
-==== '''''ListFunctions()''''' ====
+==== '''''Default Functions''''' ====
 
 There are several useful functions that are part of the TinScript environment by default:
 *  '''''ListFunctions()'''''
