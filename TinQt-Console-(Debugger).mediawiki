@@ -24,7 +24,7 @@ The debugging features for each component are described below.  While they are f
 I'll recommend using the [[TinQt Demo|TinQt Demo]] as your target application.  You'll need to perform its build instructions and start it up, so you have something to connect to.  In order to connect to a TinScript application, the application must first be listening for a connection.<br>
 From the [[TinQt Demo|TinQt Demo]] console, enter the command:
 *  '''''SocketListen();'''''
-Now focus the [[TinQt Console(Debugger)|TinQt Console]], locate the button in the bottom right corner labelled '''''"Connect"'''''
+Now focus the [[TinQt-Console-(Debugger)|TinQt Console]], locate the button in the bottom right corner of the [[TinQt-Console-(Debugger)#status-bar-1|Status Bar]] labelled '''''"Connect"'''''
 
 
  
