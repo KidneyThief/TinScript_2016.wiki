@@ -51,13 +51,20 @@ Starting with one of the basics, TinScript supports both single line and block c
 ||
 |}
 
+=== Scheduler keywords ===
 
-	ReservedKeywordEntry(schedule)		\
-    ReservedKeywordEntry(execute)		\
-	ReservedKeywordEntry(repeat)		\
-    ReservedKeywordEntry(hash)			\
-	ReservedKeywordEntry(create)   		\
-	ReservedKeywordEntry(createlocal)   \
-	ReservedKeywordEntry(destroy) 		\
-	ReservedKeywordEntry(self)   		\
-	ReservedKeywordEntry(array_count)   \
+The functionality of the following keywords are best described in our section outlining the [[Scheduler-and-Function-Tables|Scheduler]].
+
+*  '''''schedule''''':  Creates a request to [[Scheduler-and-Function-Tables#schedule|schedule]] a function or method when the given time has elapsed.
+*  '''''execute''''':  Creates a request to [[Scheduler-and-Function-Tables#execute|execute]] a function or method immediately.
+*  '''''repeat''''':  Creates a request to [[Scheduler-and-Function-Tables#scheduler|repeat]] a function or method repeatedly, each time the given time period has elapsed.
+*  '''''hash''''':  Returns the [[Scheduler-and-Function-Tables#scheduler|hash]] value of a string literal
+
+=== Object keywords ===
+
+The functionality of the following keywords is best described in our section on [[Objects|objects]].
+
+*  '''''create''''':  This keyword [[Objects#create|creates]] an instance of an object in a given [[Namespaces|namespace]].
+*  '''''createlocal''''':  This keyword [[Objects#createlocal|creates]] an instance of an object in a given [[Namespaces|namespace]], that is automatically destroyed when the current function context exits.
+*  '''''destroy''''':  This keyword This keyword [[Objects#destroy|destroys]] an instance of an object.
+*  '''''self''''':  During the execution of a [[Namespaces#methods|method]], this keyword refers to the current object instance.
