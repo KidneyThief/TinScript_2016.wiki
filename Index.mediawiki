@@ -1,12 +1,10 @@
 === Symbols ===
 *  [[Operators#unary-operators|<nowiki>++, --, ~, !</nowiki>]]:  Unary operators.
-*  [[Operators#unary-operators|<nowiki>--</nowiki>]]:  Unary operator for pre-decrement.
-*  [[Operators#unary-operators|<nowiki>~</nowiki>]]:  Unary bit operator for invert.
-*  [[Operators#unary-operators|<nowiki>!</nowiki>]]:  Unary logical operator for 'not'.
-*  [[Operators#arithmetic-operators|<nowiki>+</nowiki>]]:  Math operator for 'add'.
-*  [[Operators#arithmetic-operators|<nowiki>+=</nowiki>]]:  Assignment math operator for 'add to'.
-*  [[Operators#arithmetic-operators|<nowiki>-</nowiki>]]:  Math operator for 'subtract'.
-*  [[Operators#arithmetic-operators|<nowiki>-=</nowiki>]]:  Assignment math operator for 'subtract from'.
+*  [[Operators#arithmetic-operators|<nowiki>+, -, *, /, %</nowiki>]]:  Arithmentic operators.
+*  [[Operators#arithmetic-operators|<nowiki>+=, -=, *=, /=, %=</nowiki>]]:  Arithmentic assignment operators.
+*  [[Operators#bitwise-operators|<nowiki><<, >>, &, ^, |</nowiki>]]:  Bit operators.
+*  [[Operators#bitwise-operators|<nowiki><<=, >>=, &=, ^=, |=</nowiki>]]:  Bit assignment operators.
+*  [[Operators#boolean-operators|<nowiki><, >, <=, >=, ==, !=, &&, ||</nowiki>]]:  Boolean operators.
 *  [[Types#arrays|<nowiki>[  ]</nowiki>]]:  The array operator, both for de-referencing an array, and declaring a variable type to be an array.
 
 === A ===
