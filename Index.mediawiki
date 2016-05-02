@@ -35,11 +35,11 @@
 
 === E ===
 *  [[Keywords#flow-control|else]]:  Keyword for defining a statement block to be executed if the condition of an 'if' statement is false.
-*  Exec()
+*  [[https://github.com/KidneyThief/TinScript_2016/wiki/Basic-Functions#default-functions|Exec()]]:  Executes a script.
 *  [[Scheduler-and-Function-Tables#execute|execute]]:  Uses the Scheduler to execute a function or method immediately.
 
 === F ===
-* FindObject()
+*  [[Basic-Functions#default-functions|FindObject()]]:  Returns the ID of an object with the given name.
 *  [[Types#float|float]]:  A registered type for 32-bit floating point variables.
 *  [[Keywords#flow-control|for]]:  Keyword for implementing a 'for' loop.
 *  [[Scheduler-and-Function-Tables#function-table-example|Function Table]]:  A function table can be implemented using an [[Types#arrays|array]] of [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] values, called with the [[Scheduler-and-Function-Tables#execute|execute]] keyword.
