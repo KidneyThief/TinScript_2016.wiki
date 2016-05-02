@@ -51,7 +51,9 @@
 *  [[Scheduler-and-Function-Tables#function-table-example|Function Table]]:  A function table can be implemented using an [[Types#arrays|array]] of [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] values, called with the [[Scheduler-and-Function-Tables#execute|execute]] keyword.
 
 === G ===
-*  [[Object-Groups-and-Sets#ownership|GetGroupID()]]:  A default method for any [[Objects|object]] that returns the ID of the [[Object-Groups-and-Sets#cobjectgroup|CObjectGroup]] to which the [[Objects|object]] belongs.
+*  [[Objects#default-methods|GetObjectID()]]:  A default method for any [[Objects|object]] that returns the object's ID.
+*  [[Objects#default-methods|GetObjectName()]]:  A default method for any [[Objects|object]] that returns the object's string name.
+*  [[Objects#default-methods|GetGroupID()]]:  A default method for any [[Objects|object]] that returns the ID of the [[Object-Groups-and-Sets#cobjectgroup|CObjectGroup]] to which the [[Objects|object]] belongs.
 *  [[Namespaces#getobjectnamespace|GetObjectNamespace()]]:  Returns the first [[Namespaces|namespace]] in the given object's derivation hierarchy.
 
 === H ===
@@ -66,9 +68,11 @@
 
 === L ===
 *  [[Namespaces#linking-namespaces|Linking Namespaces]]:  Namespace hierarchies are defined when a child [[Namespaces|namespace]] is linked to the parent [[Namespaces|namespace]].
+*  [[Basic-Functions#default-functions|ListFunctions()]]:  Prints out a list of all global functions.
+*  [[Objects#default-methods|ListMembers()]]:  Lists the members of the object, registered to each [[Namespaces|namespace]] in the object's derivation hierarchy.
+*  [[Objects#default-methods|ListMethods()]]:  Lists the methods of the object, registered to each [[Namespaces|namespace]] in the object's derivation hierarchy.
 *  [[Basic-Functions#default-functions|ListObjects()]]:  Prints out a list of all [[Objects#object|objects]], organized by their [[Object-Groups-and-Sets|group]] hierarchy.
 *  [[Object-Groups-and-Sets#contains--listobjects|ListObjects()]]:  also a method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to list the set of [[Objects|objects]] contained in the collection.
-*  [[Basic-Functions#default-functions|ListFunctions()]]:  Prints out a list of all global functions.
 *  [[Basic-Functions#default-functions|ListSchedules()]]:  Prints out a list of all active [[Scheduler-and-Function-Tables|scheduled]] requests.
 *  [[Basic-Functions#default-functions|ListVariables()]]:  Prints out a list of all global variables.
 
