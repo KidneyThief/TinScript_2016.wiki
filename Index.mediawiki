@@ -105,7 +105,7 @@
 *  [[TinQt Console (IDE)]]:  The Qt debugger that connects remotely to an application with TinScript integrated.
 
 === U ===
-*  UnHash()
+*  [[Scheduler-and-Function-Tables#hash-and-unhash|Unhash()]]:Default function to convert a [[Scheduler-and-Function-Tables#hash-and-unhash|hash]] value back into a [[Types#string|string]].
 
 === W ===
 *  [[Keywords#flow-control|while]]:  Keyword for implementing a 'while' loop.
