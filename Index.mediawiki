@@ -1,6 +1,3 @@
-	ReservedKeywordEntry(self)   		\
-	ReservedKeywordEntry(array_count)   \
-
 === Symbols ===
 *  [[Operators#unary-operators|<nowiki>++, --, ~, !</nowiki>]]:  Unary operators.
 *  [[Operators#arithmetic-operators|<nowiki>+, -, *, /, %</nowiki>]]:  Arithmentic operators.
