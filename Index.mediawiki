@@ -59,7 +59,7 @@
 
 === L ===
 *  [[Namespaces#linking-namespaces|Linking Namespaces]]:  Namespace hierarchies are defined when a child [[Namespaces|namespace]] is linked to the parent [[Namespaces|namespace]].
-*  [[Basic-Functions#default-functions|ListObjects()]]:  Prints out a list of all [[Objects#object|objects]], organized by their group hierarchy.
+*  [[Basic-Functions#default-functions|ListObjects()]]:  Prints out a list of all [[Objects#object|objects]], organized by their [[Object-Groups-and-Sets|group]] hierarchy.
 *  [[Basic-Functions#default-functions|ListFunctions()]]:  Prints out a list of all global functions.
 *  [[Basic-Functions#default-functions|ListSchedules()]]:  Prints out a list of all active scheduled requests.
 *  [[Basic-Functions#default-functions|ListVariables()]]:  Prints out a list of all global variables.
