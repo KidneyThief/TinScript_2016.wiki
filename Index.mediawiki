@@ -31,7 +31,7 @@
 *  [[Types#createlocal|createlocal]]:  Keyword for creating an instance of an object, of the given [[Namespaces|namespace]], that will automatically be destroyed once the current function exits.
 
 === D ===
-* [[Objects#destroy]]:  Keyword to delete an instance of [[Objects#object|object]].
+* [[Objects#destroy|destroy]]:  Keyword to delete an instance of [[Objects#object|object]].
 
 === E ===
 *  [[Keywords#flow-control|else]]:  Keyword for defining a statement block to be executed if the condition of an 'if' statement is false.
@@ -85,7 +85,7 @@
 *  [[Scheduler-and-Function-Tables#schedule|schedule]]:  Creates a scheduled request to execute a function or method after a given time has elapsed.
 *  ScheduleCancel()
 *  ScheduleCancelObject()
-*  [[Objects#self]]:  Keyword that refers to the current [[Objects#object]] during the execution of its [[Namespaces#Methods|method]].
+*  [[Objects#self|self]]:  Keyword that refers to the current [[Objects#object]] during the execution of its [[Namespaces#Methods|method]].
 *  SetDebugCodeBlock()
 *  SetDebugParseTree()
 *  SetDebugTrace()
