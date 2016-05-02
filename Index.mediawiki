@@ -57,7 +57,7 @@
 === H ===
 *  [[Scheduler-and-Function-Tables#hash-and-unhash|hash()]]:  Converts a string literal to a hash value at compile time.
 *  [[Scheduler-and-Function-Tables#hash-and-unhash|Hash()]]:  Converts a string expression to a hash value at run-time.
-
+*  [[Associative-Arrays#hashtable|hashtable]]:  The variable type used to declare an associative array.
 === I ===
 *  [[Keywords#flow-control|if]]:  Keyword for implementing an 'if' statement.
 *  [[Basic-Functions#default-functions|Include()]]:  Executes the given script, but only if it has not already been executed.
