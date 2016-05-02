@@ -6,7 +6,7 @@
 *  [[Operators#bitwise-operators|&lt;&lt;=, &gt;&gt;=, &=, ^=, &#124;=]]:  Bit assignment operators.
 *  [[Operators#boolean-operators|&lt;, &gt;, &lt;=, &gt;=, ==, !=, &&, &#124; &#124;]]:  Boolean operators.
 *  [[Types#arrays|<nowiki>[  ]</nowiki>]]:  The array operator, both for de-referencing an array, and declaring a variable type to be an array.
-*  [[Types#objects|<nowiki>.</nowiki>]]:  The object dereference object, for accessing object members and methods.
+*  [[Types#object|<nowiki>.</nowiki>]]:  The object dereference object, for accessing object members and methods.
 
 === A ===
 *  [[Types#arrays|arrays]]:  Array support for both C++ registered arrays, and script array variables.
