@@ -2,8 +2,8 @@
 *  [[Operators#unary-operators|<nowiki>++, --, ~, !</nowiki>]]:  Unary operators.
 *  [[Operators#arithmetic-operators|<nowiki>+, -, *, /, %</nowiki>]]:  Arithmentic operators.
 *  [[Operators#arithmetic-operators|<nowiki>+=, -=, *=, /=, %=</nowiki>]]:  Arithmentic assignment operators.
-*  [[Operators#bitwise-operators|&lt;&lt;, &gt;&gt;, &, ^]]:  Bit operators.
-*  [[Operators#bitwise-operators|&lt;&lt;=, &gt;&gt;=, &=, ^=]]:  Bit assignment operators.
+*  [[Operators#bitwise-operators|&lt;&lt;, &gt;&gt;, &, ^, &#124;]]:  Bit operators.
+*  [[Operators#bitwise-operators|&lt;&lt;=, &gt;&gt;=, &=, ^=, &#124;=]]:  Bit assignment operators.
 *  [[Operators#boolean-operators|&lt;, &gt, &lt;=, &gt=, ==, !=, &&, &#124; &#124;]]:  Boolean operators.
 *  [[Types#arrays|<nowiki>[  ]</nowiki>]]:  The array operator, both for de-referencing an array, and declaring a variable type to be an array.
 
