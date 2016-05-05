@@ -35,7 +35,7 @@ Before describing how to use the above commands to connect two TinScript applica
 
 === SocketCommand() ===
 
-In the above example for '''''SocketSend("Print(`Hello!`);");''''', we see the typical, and clumsy nesting of a statement within a statement, and nested string delineators.  In order to clean up the readability for sending statements remotely,  we can use a simpler syntax through '''''<nowiki>SocketCommand(<function name>, <arg 0>, <arg 1>, ...)</nowiki>'''''
+In the above example for '''''SocketSend("Print(`Hello!`);");''''', we see the typical, and clumsy nesting of a statement within a statement, and nested string delineators.  In order to clean up the readability for sending commands remotely,  we can use a simpler syntax through '''''<nowiki>SocketCommand(<function name>, <arg 0>, <arg 1>, ...)</nowiki>'''''
 *  The convoluted syntax of:
 ** '''''SocketSend("Print(`Hello!`);");'''''
 *  Now becomes:
