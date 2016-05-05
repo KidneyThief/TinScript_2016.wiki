@@ -28,6 +28,7 @@ This is a lightweight scripting language, using a C++ lite syntax (no pointers, 
 *  [[Runtime Support]]
 
 === Advanced ===
+*  [[Networking]]
 *  [[External Type Registration]]
 *  [[Memory Usage]]
 *  [[Platform Integration]]
