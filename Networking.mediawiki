@@ -42,4 +42,5 @@ In the above example for '''''SocketSend("Print(`Hello!`);");''''', we see the t
 
 There are still some things to note:
 *  '''''SocketSend()''''' can send any string - a variable declaration, multiple statements, etc...
-*  '''''SocketCommand()''''  specifically formats the arguments into a function call, inserting the parenthesis, commas between arguments, and concluding semi-colon.
+*  '''''SocketCommand()'''''  specifically formats the arguments into a function call, inserting the parenthesis, commas between arguments, and concluding semi-colon.
+*  '''''SocketCommand()''''' will construct the statement by converting every argument to a string, delineated by the rarely used back-quote character.  If you use this character yourself, the statement will probably not compile.
