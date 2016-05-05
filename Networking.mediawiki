@@ -21,7 +21,7 @@ Before describing how to use the above commands to connect two TinScript applica
 
 === SocketDisconnect() ===
 
-*  To manually disconnect (issued by either '''target''' or '''host'''), issue the command:
+*  To manually disconnect (either '''target''' or '''host'''), issue the command:
 **  '''''SocketDisconnect();'''''
 *  If the '''target''' disconnects, this will also prevent it from further "listening for connections", until '''''SocketListen()''''' is once again issued.
 *  If the '''host''' disconnects (or is closed), the '''target''' application will return to "listening for connections".
