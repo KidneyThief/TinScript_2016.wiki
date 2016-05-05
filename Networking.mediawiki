@@ -1,4 +1,4 @@
-One of the features of TinScript is the ability to connect two Windows TinScript applications through an internal winsock2 connection.  The primary purpose was to support the [[TinQt Console (Debugger)|TinQt Console]], to connect to a target application, but any two applications can communicate.  It's not a broadcast system (yet!), so we're limited to peer to peer.
+One of the features of TinScript is the ability to connect two Windows TinScript applications through an internal winsock2 connection.  The primary purpose is to support the [[TinQt Console (Debugger)|TinQt Console]], to connect to a target application, but any two applications can communicate.  It's not a broadcast system (yet!), so we're limited to peer to peer functionality.
 
 === Connection Setup  ===
 
