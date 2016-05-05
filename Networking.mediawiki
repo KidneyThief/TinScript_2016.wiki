@@ -1,0 +1,20 @@
+One of the features of TinScript is the ability to connect two Windows TinScript applications through an internal winsock2 connection.  The primary purpose was to support the [[TinQt Console (Debugger}|TinQt Console]], to connect to a target application, but any two applications can communicate.  It's not a broadcast system (yet!), so we're limited to peer to peer.
+
+=== Connection Setup  ===
+
+*  As mentioned, both application instances must be Windows apps.
+*  You'll need the IP address for the "target".
+*  In addition to creating the TinScript context, both applications will need to initialize the SocketManager:
+**  TinQtDemo.cpp does this in it's _tmain(), with the statement:  '''''SocketManager::Initialize();'''''
+*  The rest of this section will be described, having used used two instances of [[TinQt Demo|TinQt Demo]].
+
+=== SocketListen() / SocketConnect() ===
+
+*  Start one of the two instances (of [[TinQt Demo| TinQt Demo]], we'll refer to the first as the '''target''' application.)
+*  Use the console to issue the command:
+**  '''''SocketListen();'''''
+*  Start the second application instance (of [[TinQt Demo| TinQt Demo]], we'll refer to this as the '''host''' application.)
+*  Given the IP of the '''target''' application's system, use the '''host''' console to issue the command:
+**  '''''SocketConnect(<target IP address>);'''''
+** e.g.  '''''SocketConnect("127.0.0.1");'''''  // works if both the '''target''' and the '''host''' are on the same system.
+
