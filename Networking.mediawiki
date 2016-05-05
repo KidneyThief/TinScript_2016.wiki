@@ -1,4 +1,4 @@
-One of the features of TinScript is the ability to connect two Windows TinScript applications through an internal winsock2 connection.  The primary purpose was to support the [[TinQt Console (Debugger}|TinQt Console]], to connect to a target application, but any two applications can communicate.  It's not a broadcast system (yet!), so we're limited to peer to peer.
+One of the features of TinScript is the ability to connect two Windows TinScript applications through an internal winsock2 connection.  The primary purpose was to support the [[TinQt Console (Debugger)|TinQt Console]], to connect to a target application, but any two applications can communicate.  It's not a broadcast system (yet!), so we're limited to peer to peer.
 
 === Connection Setup  ===
 
@@ -32,3 +32,10 @@ One of the features of TinScript is the ability to connect two Windows TinScript
 **  '''''SocketSend("Print(`Hello!`);");'''''
 **  The '''target''' console output will be the one to display '''Hello!'''
 
+=== SocketCommand() ===
+
+In the above example for '''''SocketSend("Print(`Hello!`);");''''', we see the typical, and clumsy nesting of a statement within a statement, and nested string delineators.  In order to clean up the readability for sending statements remotely,  we can use a simpler syntax through '''''<nowiki>SocketCommand(<function name>, <arg 0>, <arg 1>, ...)</nowiki>'''''
+*  The convoluted syntax of:
+** '''''SocketSend("Print(`Hello!`);");'''''
+*  Now becomes:
+** '''''SocketCommand("Print", "Hello!");'''''
