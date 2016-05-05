@@ -6,7 +6,7 @@ One of the features of TinScript is the ability to connect two Windows TinScript
 *  You'll need the IP address for the "target".
 *  In addition to creating the TinScript context, both applications will need to initialize the SocketManager:
 **  TinQtDemo.cpp does this in it's _tmain(), with the statement:  '''''SocketManager::Initialize();'''''
-*  The rest of this section will be described, having used used two instances of [[TinQt Demo|TinQt Demo]].
+*  The rest of this section will be described as if two instances of [[TinQt Demo|TinQt Demo]] were used.
 
 === SocketListen() / SocketConnect() ===
 
