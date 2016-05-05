@@ -8,7 +8,7 @@ One of the features of TinScript is the ability to connect two Windows TinScript
 **  TinQtDemo.cpp does this in it's _tmain(), with the statement:  '''''SocketManager::Initialize();'''''
 *  The rest of this section will be described, having used used two instances of [[TinQt Demo|TinQt Demo]].
 
-=== Connecting ===
+=== SocketListen() / SocketConnect() ===
 
 *  Start one of the two instances (of [[TinQt Demo| TinQt Demo]], we'll refer to the first as the '''target''' application.)
 *  Use the console to issue the command:
@@ -18,9 +18,17 @@ One of the features of TinScript is the ability to connect two Windows TinScript
 **  '''''<nowiki>SocketConnect(<target IP address>);</nowiki>'''''
 ** e.g.  '''''SocketConnect("127.0.0.1");'''''  // works if both the '''target''' and the '''host''' are on the same system.
 
-=== Disconnecting ===
+=== SocketDisconnect() ===
+
 *  To manually disconnect (issued by either '''target''' or '''host'''), issue the command:
 **  '''''SocketDisconnect();'''''
 *  If the '''target''' disconnects, this will also prevent it from further "listening for connections", until '''''SocketListen()''''' is once again issued.
 *  If the '''host''' disconnects (or is closed), the '''target''' application will return to "listening for connections".
+
+=== SocketSend() ===
+
+*  To communicate with each other, an application can executes a '''''<nowiki>SocketSend(<string command>)</nowiki>''''' statement, and the '''''<nowiki><string command></nowiki>''''' argument will be executed on its connected target instead of locally.
+*  e.g.  If the '''host''' executes the statement:
+**  '''''SocketSend("Print(`Hello!`);");'''''
+**  The '''target''' console output will be the one to display '''Hello!'''
 
