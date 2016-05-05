@@ -10,6 +10,7 @@ One of the features of TinScript is the ability to connect two Windows TinScript
 
 === SocketListen() / SocketConnect() ===
 
+Before describing how to use the above commands to connect two TinScript applications, I want to emphasize that '''''SocketListen()''''' must be executed by any TinScript application, before the [[TinQt Console (Debugger)|TinQt Console]] can connect, for development and debugging.
 *  Start one of the two instances (of [[TinQt Demo| TinQt Demo]], we'll refer to the first as the '''target''' application.)
 *  Use the console to issue the command:
 **  '''''SocketListen();'''''
