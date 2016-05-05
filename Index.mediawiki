@@ -106,10 +106,11 @@
 *  [[Runtime-Support#debugging-functions|SetDebugCodeBlock()]]: Enables debug output when a script is compiled, consisting of an "assembly" view of the instructions.
 *  [[Runtime-Support#debugging-functions|SetDebugParseTree()]]:  Enables debug output when a script is compiled, consisting of a display of the parse tree.
 *  [[Runtime-Support#debugging-functions|SetDebugTrace()]]:  Enables debug output, as the virtual machine is run, each instruction is displayed in an assembly format, as it is executed.
-*  SocketConnect():  Not documented, this will allow one TinScript application to connect remotely to another, allowing each to issue SocketSend() commands to communicate.
-*  SocketDisconnect():  Not documented, this disconnects an application using TinScript from it's current remote connection.
-*  [[TinQt-Console-(Debugger)#connecting|SocketListen()]]:  This allows a TinScript application (like the [[TinQt Demo|TinQt Demo]]) to enter a "listening" mode, waiting for another TinScript application (like the [[TinQt Console (Debugger)|TinQt Console]] to connect.
-*  SocketSend():  Not documented, this allows a TinScript application to send a script command to be executed on the remote TinScript application it is currently connected to.
+*  [[Networking#socketcommand|SocketCommand()]]:  Similar to [[Networking#socketsend|SocketSend()]], this will format the arguments into a function call format, before sending to a connected application.
+*  [[Networking#socketlisten--socketconnect|SocketConnect()]]:  This will allow one TinScript application to connect remotely to another, allowing each to issue [[Networking#socketsend|SocketSend()]] commands to communicate.
+*  [[Networking#socketdisconnect|SocketDisconnect()]]:  Disconnects an application using TinScript from it's current remote connection.
+*  [[Networking#socketlisten--socketconnect|SocketListen()]]:  This allows a TinScript application (like the [[TinQt Demo|TinQt Demo]]) to enter a "listening" mode, waiting for another TinScript application (like the [[TinQt Console (Debugger)|TinQt Console]] to connect.
+*  [[Networking#socketsend|SocketSend()]]:  This allows a TinScript application to send a script command to be executed on the remote TinScript application it is currently connected to.
 *  [[Types#string|string]]:  A registered type for string variables.
 *  [[Basic-Functions#string-functions|StringCat()]]:  Converts each argument to a string, concatenates and returns the final string result.
 *  [[Basic-Functions#string-functions|StringCmp()]]:  Compares to string arguments, and returns -1 0, or 1, if the first alphabetically preceeds, is equal to, or follows the second string.  Case sensitive comparison.
