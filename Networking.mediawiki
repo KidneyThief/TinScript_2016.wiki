@@ -39,3 +39,7 @@ In the above example for '''''SocketSend("Print(`Hello!`);");''''', we see the t
 ** '''''SocketSend("Print(`Hello!`);");'''''
 *  Now becomes:
 ** '''''SocketCommand("Print", "Hello!");'''''
+
+There are still some things to note:
+*  '''''SocketSend()''''' can send any string - a variable declaration, multiple statements, etc...
+*  '''''SocketCommand()''''  specifically formats the arguments into a function call, inserting the parenthesis, commas between arguments, and concluding semi-colon.
