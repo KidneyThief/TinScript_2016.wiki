@@ -17,4 +17,6 @@ One of the features of TinScript is the ability to connect two Windows TinScript
 *  Given the IP of the '''target''' application's system, use the '''host''' console to issue the command:
 **  '''''<nowiki>SocketConnect(<target IP address>);</nowiki>'''''
 ** e.g.  '''''SocketConnect("127.0.0.1");'''''  // works if both the '''target''' and the '''host''' are on the same system.
+*  To manually disconnect (issued by either '''target''' or '''host'''), issue the command:
+**  '''''SocketDisconnect();'''''
 
