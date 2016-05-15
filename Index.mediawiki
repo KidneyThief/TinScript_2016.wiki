@@ -102,7 +102,7 @@
 *  [[Scheduler-and-Function-Tables#schedule|schedule]]:  Creates a scheduled request to execute a function or method after a given time has elapsed.
 *  [[Scheduler-and-Function-Tables#schedulecancel|ScheduleCancel()]]:  Cancels a scheduled request, by request ID.
 *  [[Scheduler-and-Function-Tables#schedulecancel|ScheduleCancelObject()]]:  Given an object ID, cancels all schedule method requests for that object.
-*  [[Objects#self|self]]:  Keyword that refers to the current [[Objects#object]] during the execution of its [[Namespaces#Methods|method]].
+*  [[Objects#self|self]]:  Keyword that refers to the current [[Objects#object|object]] during the execution of its [[Namespaces#Methods|method]].
 *  [[Runtime-Support#debugging-functions|SetDebugCodeBlock()]]: Enables debug output when a script is compiled, consisting of an "assembly" view of the instructions.
 *  [[Runtime-Support#debugging-functions|SetDebugParseTree()]]:  Enables debug output when a script is compiled, consisting of a display of the parse tree.
 *  [[Runtime-Support#debugging-functions|SetDebugTrace()]]:  Enables debug output, as the virtual machine is run, each instruction is displayed in an assembly format, as it is executed.
