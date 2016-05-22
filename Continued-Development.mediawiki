@@ -37,6 +37,5 @@ Development of TinScript is an ongoing effort.  The current implementation is co
 
 === Misc ===
 *  Update TinQt Console to read key presses properly and generically, instead of using this awful CharToInt() "event" value.
-*  Update TinConsole, to use a more "unix" like syntax for history...  !ex<tab> would tab complete the last command issued beginning with "ex" (e.g.  Exec("asteroids");)
 *  SocketCommand() works, as long as you don't have to refer to variables that exist on the target.  DemoTools.ts, in its implementation, still has to use SocketSend() in several places.
 *  Improve SocketCommand(), so it doesn't have to be parses, but can use the same pipeline as the execute() keyword?
