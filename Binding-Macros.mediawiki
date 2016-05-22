@@ -84,7 +84,7 @@ We've added a method through the use of some macros that allow a single #define 
 ***  registers: int TestNum_Foo = 0; int TestNum_Bar = 1;
 
 Now, any changes to the original #define MyEnum() tuple will automatically be reflected in all three locations - the enum class, the string table, and the registered globals.
-<br>
+<br><br>
 There's a good example in [[TinQt-Demo|TinQt Demo]], creating an enum to name the key codes used by Qt when receiving an key press event, and then registering the enum so we can query the key states from asteroids.ts:
 *  The '''''KeyCodes()''''' tuple is defined in TinQtDemo.h
 *  The '''''enum class KeyCode''''' is defined from the macro '''''CreateEnumClass()''''' in TinQtDemo.cpp
