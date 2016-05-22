@@ -36,5 +36,4 @@ Development of TinScript is an ongoing effort.  The current implementation is co
 *  Providing an interface to customize exactly which classes and functions are registered to each thread, as well as minimizing the duplication of the string table would be a benefit to the language.
 
 === Misc ===
-*  SocketCommand() works, as long as you don't have to refer to variables that exist on the target.  DemoTools.ts, in its implementation, still has to use SocketSend() in several places.
 *  Improve SocketCommand(), so it doesn't have to be parses, but can use the same pipeline as the execute() keyword?
