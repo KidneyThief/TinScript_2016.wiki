@@ -85,6 +85,12 @@ We've added a method through the use of some macros that allow a single #define 
 
 Now, any changes to the original #define MyEnum() tuple will automatically be reflected in all three locations - the enum class, the string table, and the registered globals.
 
+There's a good example in [[TinQt-Demo|TinQt Demo]], creating an enum to name the key codes used by Qt when receiving an key press event, and then registering the enum so we can query the key states from asteroids.ts:
+*  The KeyCodes() tuple is defined in TinQtDemo.h
+*  The '''''enum class KeyCode''''' is defined from the macro '''''CreateEnumClass()''''' in TinQtDemo.cpp
+*  The entries are registered with TinScript, as KeyCode_a, KeyCode_b, etc... using the macro '''''REGISTER_ENUM_CLASS()'''''
+*  In '''''asteroids.ts''''', the method '''''AsteroidsGame::UpdateKeys()''''' uses the registered enum values.
+
 === Dead Code Elimination ===
 
 One of the problems with integrated scripting, is that functions that are never called directly from code, are stripped out of the executable as a compiler optimization.  This is because the compiler considers such functions as "unreachable code".  This is known as 'Dead Code Elimination', and is obviously a problem if a script calls a registered function, and the function implementation has been removed.
@@ -98,4 +104,3 @@ There are two convenience macros provided to prevent 'Dead Code Elimination':
 All these macros do is to declare a global variable in the file subject to 'Dead Code Elimination', and then extern and set that variable from the main executable code path.  This is likely to be a compiler specific solution - so be aware of it when taking TinScript to other platforms.
 
 The [[Unit Tests]] are all examples of functions, none of which are directly called anywhere from the executable.  Both unittest.cpp, and from the [[TinQt Demo]], TinQtDemo.cpp use these macros to avoid dead code elimination.
-
