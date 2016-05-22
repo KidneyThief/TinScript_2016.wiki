@@ -34,3 +34,9 @@ Development of TinScript is an ongoing effort.  The current implementation is co
 *  As of right now, the multi-threaded verification of TinScript exists in the functional test '''''BeginMultiThreadTest()'''''.  Verification that each has its own separate context, that objects can be instantiated, and they have their own dictionaries of variables / functions / members / methods, etc...  has been established.
 *  Each thread is required to be created separately, non-concurrently, as the process of initializing a script context is not thread safe.  However, once the contexts are created, they operate independently and are as thread safe as any other piece of code (as far as they've been tested, that is).
 *  Providing an interface to customize exactly which classes and functions are registered to each thread, as well as minimizing the duplication of the string table would be a benefit to the language.
+
+=== Misc ===
+*  Update TinQt Console to read key presses properly and generically, instead of using this awful CharToInt() "event" value.
+*  Update TinConsole, to use a more "unix" like syntax for history...  !ex<tab> would tab complete the last command issued beginning with "ex" (e.g.  Exec("asteroids");)
+*  SocketCommand() works, as long as you don't have to refer to variables that exist on the target.  DemoTools.ts, in its implementation, still has to use SocketSend() in several places.
+*  Improve SocketCommand(), so it doesn't have to be parses, but can use the same pipeline as the execute() keyword?
