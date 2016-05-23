@@ -29,8 +29,8 @@ Starting with one of the basics, TinScript supports both single line and block c
 * 'do .. while' loops are not yet supported
 |-
 ! 'do..while' loop
-|| do<br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><statement block></nowiki><br><nowiki>while (<condition>)</nowiki>
-|| '''''<small><font color="purple">// Print 1 to 10<br>int counter = 1;<br><nowiki>while (counter <= 10)</nowiki><br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(counter);<br>&nbsp;&nbsp;&nbsp;&nbsp;counter = counter + 1;<br>}</font></small>'''''
+|| do<br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><statement block></nowiki><br><nowiki>while (<condition>);</nowiki>
+|| '''''<small><font color="purple">// Print 1 to 10<br>int counter = 1;<br>do {<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(i);<br>} <nowiki>while (++counter <= 10);</nowiki></font></small>'''''
 || * As with 'if' statements, you can<br>use { ... } to execute a statement block<br>
 * As with 'if' statements, the entire<br>conditional is evaluated.
 * 'do .. while' loops are not yet supported
