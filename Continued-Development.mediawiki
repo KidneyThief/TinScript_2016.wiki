@@ -2,8 +2,8 @@ Development of TinScript is an ongoing effort.  The current implementation is co
 
 === Syntax ===
 
-*  'do - while()' statements have not yet been added to the syntax.
-*  'switch' statements have also not yet been added.
+*  'switch' statements has not yet been added.
+*  'ternary' operator has not yet been added.
 
 === Strings ===
 
