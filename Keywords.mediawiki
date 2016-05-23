@@ -29,7 +29,7 @@ Starting with one of the basics, TinScript supports both single line and block c
 ! 'do..while' loop
 || do<br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><statement block></nowiki><br><nowiki>while (<condition>);</nowiki>
 || '''''<small><font color="purple">// Print 1 to 10<br>int counter = 1;<br>do {<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(i);<br>} <nowiki>while (++counter <= 10);</nowiki></font></small>'''''
-|| * You must use { ... } to for your statement block<br>
+|| * You must use { ... } for your statement block<br>
 |-
 ! 'for' loop
 || Contains three elements:<br>
