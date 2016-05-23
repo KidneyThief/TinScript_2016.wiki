@@ -35,6 +35,7 @@
 
 === D ===
 * [[Objects#destroy|destroy]]:  Keyword to delete an instance of [[Objects#object|object]].
+* [[Keywords#flow-control|do]]:  Keyword for implementing a 'do..while' loop.
 
 === E ===
 *  [[Keywords#flow-control|else]]:  Keyword for defining a statement block to be executed if the condition of an 'if' statement is false.
