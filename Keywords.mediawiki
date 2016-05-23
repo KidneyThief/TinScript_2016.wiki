@@ -39,7 +39,6 @@ Starting with one of the basics, TinScript supports both single line and block c
 <nowiki>for (<init>; <cont>; <iter>)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><statement block></nowiki>
 || '''''<small><font color="purple">// Print 1 to 10<br>int i;<br><nowiki>for (i= 1; i<= 10; i += 1)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;Print(i);</font></small>'''''
 || * As with 'if' statements, you can<br>use { ... } to execute a statement block<br>
-* As with 'if' statements, the entire<br>conditional is evaluated.<br>
 * Variable declarations must happen<br>before the 'for' loop - local variables<br>are not scoped beyond the function body.
 |-
 ! break
