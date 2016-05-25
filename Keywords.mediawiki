@@ -21,6 +21,12 @@ Starting with one of the basics, TinScript supports both single line and block c
 || * You can specify a statement block for<br>either the consequent or alternative,<br> using { ... }
 * You can also chain a sequence of<br>'if' statements using 'else if'
 |-
+! ternary expression<br><nowiki>(condition) ? <true expression> : <false expression>
+| <nowiki>if (<condition>)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><consequent statement></nowiki><br>else<br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><alternative statement></nowiki>
+|| '''''<small><font color="purple">// Determine if x is negative<br><nowiki>if (x < 0)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;Print("x is negative");<br>else<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("x is zero or positive");</font></small>'''''
+|| * You can specify a statement block for<br>either the consequent or alternative,<br> using { ... }
+* You can also chain a sequence of<br>'if' statements using 'else if'
+|-
 ! 'while' loop
 || <nowiki>while (<condition>)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><statement block></nowiki>
 || '''''<small><font color="purple">// Print 1 to 10<br>int counter = 1;<br><nowiki>while (counter <= 10)</nowiki><br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(counter);<br>&nbsp;&nbsp;&nbsp;&nbsp;counter = counter + 1;<br>}</font></small>'''''
