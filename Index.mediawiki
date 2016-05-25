@@ -5,6 +5,7 @@
 *  [[Operators#bitwise-operators|&lt;&lt;, &gt;&gt;, &, ^, &#124;]]:  Bit operators.
 *  [[Operators#bitwise-operators|&lt;&lt;=, &gt;&gt;=, &=, ^=, &#124;=]]:  Bit assignment operators.
 *  [[Operators#boolean-operators|&lt;, &gt;, &lt;=, &gt;=, ==, !=, &&, &#124; &#124;]]:  Boolean operators.
+*  [[Keywords#flow-control|? .. :]]:  Ternary expression operator, similar to an 'if' statement.
 *  [[Types#arrays|<nowiki>[  ]</nowiki>]]:  The array operator, both for de-referencing an array, and declaring a variable type to be an array.
 *  [[Types#object|<nowiki>.</nowiki>]]:  The object dereference object, for accessing object members and methods.
 *  [[Keywords#comment|<nowiki>/*</nowiki>]]:  Denotes the start of a multi-line comment.
