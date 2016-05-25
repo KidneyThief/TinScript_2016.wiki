@@ -24,8 +24,8 @@ Starting with one of the basics, TinScript supports both single line and block c
 ! ternary expression
 | <nowiki><condition> ? <true expression> : <false expression></nowiki>
 || '''''<small><font color="purple">int x = 5;<br><nowiki>Print(i < 10 ? "small" : "big");</nowiki></font></small>'''''
-|| * You can specify a statement block for<br>either the consequent or alternative,<br> using { ... }
-* You can also chain a sequence of<br>'if' statements using 'else if'
+|| * Similar to an 'if' statement, but only uses expressions, not full statements, and definitely not statement blocks.
+* You can also chain a sequence of<br> ternary expressions.
 |-
 ! 'while' loop
 || <nowiki>while (<condition>)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><statement block></nowiki>
