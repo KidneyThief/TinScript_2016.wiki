@@ -23,7 +23,7 @@ Starting with one of the basics, TinScript supports both single line and block c
 |-
 ! ternary expression
 | <nowiki><condition> ? <true expression> : <false expression></nowiki>
-|| '''''<small><font color="purple">// Determine if x is negative<br><nowiki>if (x < 0)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;Print("x is negative");<br>else<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("x is zero or positive");</font></small>'''''
+|| '''''<small><font color="purple">int x = 5;<br><nowiki></nowiki>Print(i < 10 ? "small" : "big");</font></small>'''''
 || * You can specify a statement block for<br>either the consequent or alternative,<br> using { ... }
 * You can also chain a sequence of<br>'if' statements using 'else if'
 |-
