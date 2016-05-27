@@ -47,6 +47,16 @@ Starting with one of the basics, TinScript supports both single line and block c
 || * As with 'if' statements, you can<br>use { ... } to execute a statement block<br>
 * Variable declarations must happen<br>before the 'for' loop - local variables<br>are not scoped beyond the function body.
 |-
+! 'switch' statement
+|| An alternative to chaining if then else if...  statements
+* switch <nowiki>(<variable>)</nowiki>
+* case <nowiki>(<value>): { statement block to be executed, if the <variable> == <value>,  break; }</nowiki><br>
+* ... as many cases
+*  default: <nowiki>{  statement block to be executed, if the <variable> doesn't match any of the cases. break; }</nowiki><br><nowiki>switch (<variable>) {</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;<nowiki>case (<value>):</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<nowiki><statement block></nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>}
+|| '''''<small><font color="purple">// Print 1 to 10<br>int i;<br><nowiki>for (i= 1; i<= 10; i += 1)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;Print(i);</font></small>'''''
+|| * As with 'if' statements, you can<br>use { ... } to execute a statement block<br>
+* Variable declarations must happen<br>before the 'for' loop - local variables<br>are not scoped beyond the function body.
+|-
 ! break
 || Used to prematurely exit the<br>body of any of the above statements
 || '''''<small><font color="purple">// Print 1 to 7<br>int i;<br><nowiki>for (i = 1; i < 100; i += 1)</nowiki><br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;// should we exit?<br>&nbsp;&nbsp;&nbsp;&nbsp;if (i == 7)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print(i);<br>}</font></small>'''''
