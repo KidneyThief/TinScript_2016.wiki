@@ -48,7 +48,7 @@ Starting with one of the basics, TinScript supports both single line and block c
 * Variable declarations must happen<br>before the 'for' loop - local variables<br>are not scoped beyond the function body.
 |-
 ! 'switch' statement
-|| An alternative to chaining if then else if...  statements
+|| An alternative to chaining '''''if .. else'''''  statements
 * switch <nowiki>(<variable>)</nowiki>
 * case <nowiki>(<value>): { statement block to be executed, if the <variable> == <value>,  break; }</nowiki><br>
 * ... as many cases
