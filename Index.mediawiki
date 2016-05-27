@@ -36,6 +36,7 @@
 *  [[Object-Groups-and-Sets#cobjectset|CObjectSet]]:  A registered container class to which you can add and remove [[Objects#object|objects]].
 
 === D ===
+* [[Keywords#flow-control|default]]:  Keyword to denote the [[Keywords#flow-control|default]] case of a [[Keywords#flow-control|switch]] statement.
 * [[Objects#destroy|destroy]]:  Keyword to delete an instance of [[Objects#object|object]].
 * [[Keywords#flow-control|do]]:  Keyword for implementing a 'do..while' loop.
 
