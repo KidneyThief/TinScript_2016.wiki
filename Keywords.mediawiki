@@ -55,8 +55,7 @@ Starting with one of the basics, TinScript supports both single line and block c
 *  default:<br><nowiki>{ statement block to be executed, if the <variable> doesn't match any of the cases }</nowiki><br>break;<br>
 || '''''int var = 5;<br>switch (var)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;case (4):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print("4");<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;case (5):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print("5");<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>}'''''
-|| * As with 'if' statements, you can<br>use { ... } to execute a statement block<br>
-* Variable declarations must happen<br>before the 'for' loop - local variables<br>are not scoped beyond the function body.
+|| * If no '''''break;''''' is found, "fall through" is supported, and execution will continue through the next '''''case''''' statement.
 |-
 ! break
 || Used to prematurely exit the<br>body of any of the above statements
