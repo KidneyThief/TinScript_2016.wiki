@@ -22,9 +22,10 @@
 *  [[Unit-Tests|BeginProfilingTests()]]:  Part of the [[Unit-Tests|unit tests]], a place to implement profiling tests and measure performance.
 *  [[Unit-Tests#beginunittests|BeginUnitTests()]]:  Begins the suite of [[Unit-Tests|unit tests]] to validate the integrity of TinScript. 
 *  [[Types#bool|bool]]:  A registered type for boolean variables.
-*  [[Keywords#flow-control|break]]:  Keyword for exiting out of the execution of a 'for' or 'while' loop.
+*  [[Keywords#flow-control|break]]:  Keyword for terminating the execution of a [[Keywords#flow-control|for]] or [[Keywords#flow-control|while]] loop, or the [[Keywords#flow-control|case]] of a [[Keywords#flow-control|switch]] statement.
 
 === C ===
+*  [[Keywords#flow-control|case]]:  Keyword, part of a [[Keywords#flow-control|switch]] statement.
 *  [[Basic-Functions#default-functions|Compile()]]:  Compiles a script without executing it, useful for resolving all compile errors.
 *  [[Object-Groups-and-Sets#contains--listobjects|Contains()]]:  A method from the registered [[Object-Groups-and-Sets#cobjectset|CObjectSet]] class to return true, if an [[Objects|object]] is part of the collection.
 *  [[Keywords#flow-control|continue]]:  Keyword for skipping the remaining instructions and continue at the next iteration of the 'for' or 'while' loop.
