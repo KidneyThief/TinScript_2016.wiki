@@ -1,10 +1,5 @@
 Development of TinScript is an ongoing effort.  The current implementation is complete in its feature set - in that there is nothing it does that is only partially implemented.  However, there are features missing - mostly C++ related concept - that will be implemented as time permits:
 
-=== Syntax ===
-
-*  'switch' statements has not yet been added.
-*  'ternary' operator has not yet been added.
-
 === Strings ===
 
 *  The one type registered with TinScript that does not have a defined size, further development supporting strings is a priority.
