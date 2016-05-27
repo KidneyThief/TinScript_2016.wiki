@@ -51,9 +51,10 @@ Starting with one of the basics, TinScript supports both single line and block c
 || An alternative to chaining ''''''if .. else''''''  statements
 * switch <nowiki>(<variable>)</nowiki>
 * case <nowiki>(<value>):</nowiki><br><nowiki>{ statement block to be executed, if the <variable> == <value> }</nowiki><br>break;<br>
-* ... as many cases
+* ... as many cases as needed
 *  default:<br><nowiki>{ statement block to be executed, if the <variable> doesn't match any of the cases }</nowiki><br>break;<br>
-|| '''''<small><font color="purple">// Print 1 to 10<br>int i;<br><nowiki>for (i= 1; i<= 10; i += 1)</nowiki><br>&nbsp;&nbsp;&nbsp;&nbsp;Print(i);</font></small>'''''
+|| '''''int var = 5;<br>switch (var)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;case (4):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print("var is 4");<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;case (5):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print("var is 5");<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>}'''''
 || * As with 'if' statements, you can<br>use { ... } to execute a statement block<br>
 * Variable declarations must happen<br>before the 'for' loop - local variables<br>are not scoped beyond the function body.
 |-
