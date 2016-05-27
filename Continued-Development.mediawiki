@@ -20,7 +20,6 @@ Development of TinScript is an ongoing effort.  The current implementation is co
 
 === Internal Implementation ===
 
-*  Conditional expressions are fully evaluated and not preempted.
 *  Infinite loops are possible in TinScript, just as in C++.  However, adding detection to the virtual machine, and asserting cleanly would be a benefit.
 *  Stack limitations - not unlike infinite loops, being detected and cleanly asserting will be a worthwhile improvement.
 
