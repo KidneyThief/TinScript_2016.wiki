@@ -59,6 +59,8 @@ Be sure to take a look at the [[TinQt-Demo#asteroids-demo-implementation|impleme
 *  Don't let it run off the edge of your window. 
 *  Have fun!
 
+Be sure to take a look at the [[TinQt-Demo#worms-network-demo-implementation|implementation]] overview, for examples on TinScript '''Network''' usage.
+
 -----
 
 === Asteroids Demo Implementation ===
@@ -167,6 +169,8 @@ Near the end of the file, we registered functions that we need accessible from s
 ***  Then we create the object manager that is our specific AsteroidsGame.
 ***  Third, we create the ship.
 ***  Finally, we use a schedule to give the player 5x seconds before spawning all the asteroids.
+
+-----
 
 === Worms (Network) Demo Implementation ===
 
