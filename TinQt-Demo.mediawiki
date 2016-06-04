@@ -176,7 +176,24 @@ Near the end of the file, we registered functions that we need accessible from s
 
 Updating worm positions, using an array to track "occupied" positions, etc - all of these are basic programming elements - so instead, we'll focus on just the Network communication.
 
-*  The same script runs on both '''Host''' and '''Client", and they both have a "WormsGame" object that essentially drives the application.  To differentiate the code that explicitly needs to run on one system or the other, this namespace has a member '''''m_isHost'''', which is set when the two systems are first connected.
+*  The same script runs on both '''Host''' and '''Client''', and they both have a "WormsGame" object that essentially drives the application.  There are a couple of concepts that will help decipher which system is executing what:
+** To differentiate the code that explicitly needs to run on one system or the other, this namespace has a member '''''m_isHost''''', which is set when the two systems are first connected.
+** Communication between the systems relies heavily on '''''SocketCommand(...)'''''
+**  In all cases, the function to be executed has a name beginning with the the system it's intended to be executed on.
+***  e.g.  '''''Host_NotifyPlayerMove()''''' is executed on the '''Host''' obviously sent from the '''Client'''.
+
+*  The initial connection:
+**  As mentioned in the instructions, the first step is for the '''Host''' to execute '''''StartWorms(...);'''''
+***  This creates the '''''WormsGame''''' object, setting the '''''m_isHost''''' to true
+***  It also issues the call to '''''SocketListen();''''', which places the app into a state listening for WinSock2 connections.
+**  The '''Client''' completes the connection by executing '''''ChallengeWorms(...);'''''
+***  This creates his '''''WormsGame''''' object, setting '''''m_isHost''''' to false.
+***  It also issues the call to '''''SocketConnect();''''' with the given IP Address, which, if all goes will, completes the WinSock2 connection between the two systems.
+
+*  Issuing move commands:
+**  Both systems receive key presses through '''''WormsGame::OnKeyEvent()'''''
+***  The '''Host''' system updates it's local player's move direction.
+***  The '''Client''' does this as well, but more importantly, it sends the move direction request to the '''Host''' by calling:  '''''SocketCommand("Host_NotifyPlayerMove", direction);'''''
 
 
 
