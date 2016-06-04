@@ -29,6 +29,8 @@ With this simple framework, combined with TinScript, I created a very simple (bu
 *  Re-type '''''<small><font color="purple">StartAsteroids();</font></small>''''' at any time, to restart the game.
 *  Have fun!
 
+Be sure to take a look at the [[TinQt-Demo#asteroids-demo-implementation|implementation]] overview, for examples on TinScript usage.
+
 === Worms (Network) Demo ===
 *  As this demo illustrates how to use simple network communication, you'll need two systems.
 *  On each system, press F5 from the debugger, or run TinQtDemo_d.exe out of the solution directory.
