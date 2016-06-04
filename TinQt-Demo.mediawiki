@@ -10,8 +10,9 @@ With this simple framework, combined with TinScript, I created a very simple (bu
 ** Add to your PATH environment variable:  <nowiki><your install path>/QT/5/3/msvc2013/bin</nowiki>
 * Navigate to //TinScript_2016/TinQtDemo
 * Open the TinQtDemo.sln (in VS 2013, or VS 2015), and build (I recommend the Debug configuration)
+* We have two demo scripts, you can choose either to explore the features of TinScript
 
-=== Run the demo: ===
+=== Asteroids Demo ===
 *  F5 to run the demo!
 **  Or run the TinQtDemo_d.exe directly, out of the solution directory
 *  You'll see two windows - a command shell, and a blank window titled "TinScript Demo"
@@ -28,10 +29,37 @@ With this simple framework, combined with TinScript, I created a very simple (bu
 *  Re-type '''''<small><font color="purple">StartAsteroids();</font></small>''''' at any time, to restart the game.
 *  Have fun!
 
------
-(Below this point is an overview of the implementation...  relatively detailed and verbose.)
+=== Worms (Network) Demo ===
+*  As this demo illustrates how to use simple network communication, you'll need two systems.
+*  On each system, press F5 from the debugger, or run TinQtDemo_d.exe out of the solution directory.
+*  You'll see two windows - a command shell, and a blank window titled "TinScript Demo"
+*  Choose one of the systems to be the "Host", the other, the "Client".
+*  On both systems, focus the command shell, and execute (case sensitive):
+**  '''''<small><font color="purple">Exec("worms.ts");</font></small>'''''
+*  On the '''Host''', execute:
+**  <nowiki>StartWorms("<host hame>", <apple count>);</nowiki>
+** e.g. '''''<nowiki>StartWorms("Player 1", 2);</nowiki>'''''
+** Notice the message:  CSocket::Listen():  listening for connection.
+*  On the '''Client''', execute:
+**  <nowiki>ChallengeWorms("<client hame>", "<ip address>");</nowiki>
+** e.g. '''''<nowiki>ChallengeWorms("Player 2", "192.168.x.xxx");</nowiki>'''''
+*** To find the '''Host IP Address''', open a windows cmd shell (type 'cmd' in the start menu), and execute '''ipconfig'''
+*** Look for the output message "IPv4 Address..."
+* On both systems, focus the "TinScript Demo" window, and notice a blue square, and a green square, with a 5x second countdown between them.
+**  The '''Host''' is blue, the '''Client''' is green, on both systems...
+*  The controls are:
+**  'i' to move '''UP'''
+**  'j' to move '''LEFT'''
+**  'l' to move '''RIGHT'''
+**  'k' to move '''DOWN'''
+*  Apples will spawn randomly, as red squares - Pick them up to increase the length of your worm.
+*  Don't let the head of your worm run into either yourself, or your opponent.
+*  Don't let it run off the edge of your window. 
+*  Have fun!
 
-=== Demo Implementation ===
+-----
+
+=== Asteroids Demo Implementation ===
 
 <b>TinQtDemo.cpp:</b>
 *  TinScript is integrated into the executable in three places:
