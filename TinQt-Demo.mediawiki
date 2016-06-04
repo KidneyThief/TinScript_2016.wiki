@@ -180,7 +180,7 @@ Updating worm positions, using an array to track "occupied" positions, etc - all
 ** To differentiate the code that explicitly needs to run on one system or the other, this namespace has a member '''''m_isHost''''', which is set when the two systems are first connected.
 ** Communication between the systems relies heavily on '''''SocketCommand(...)'''''
 **  In all cases, the function to be executed has a name beginning with the the system it's intended to be executed on.
-***  e.g.  '''''Host_NotifyPlayerMove()''''' is executed on the '''Host''' obviously sent from the '''Client'''.
+***  e.g.  '''''Host_NotifyPlayerMove()''''' is executed on the '''Host''', obviously sent from the '''Client'''.
 
 *  The initial connection:
 **  As mentioned in the instructions, the first step is for the '''Host''' to execute '''''StartWorms(...);'''''
@@ -194,6 +194,17 @@ Updating worm positions, using an array to track "occupied" positions, etc - all
 **  Both systems receive key presses through '''''WormsGame::OnKeyEvent()'''''
 ***  The '''Host''' system updates it's local player's move direction.
 ***  The '''Client''' does this as well, but more importantly, it sends the move direction request to the '''Host''' by calling:  '''''SocketCommand("Host_NotifyPlayerMove", direction);'''''
+*  Update each frame:
+**  In order to ensure each system has exactly the same view of the game state (player positions, apples, collisions, ...), the game state is updated only on the '''Host'''.
+**  In the '''''WormsGame::OnUpdate()''''' method, the '''Host''', theoretically having received any '''''Host_NotifyPlayerMove()''''' requests from the '''Client''', will perform three tasks:
+***  Update each player position
+***  Determine if any apples were "eaten", and adjust the player length(s)
+***  Determine any player out of bounds, or collisions, ending the game.
+**  Assuming the game isn't over, the '''Host''' will issue a '''''SocketCommand("Client_NotifyPlayerUpdate",...);'''''', one for each player, to let the '''Client''' know the current position of the head, and the tail length of each player.
+***  Important to note, that each update call has a '''required response ID''', as the first parameter.
+***  The '''Host''' will keep track of the latest '''required response ID''' value, and the '''Client''', upon receiving a '''''Client_NotifyPlayerUpdate(...)''''' call, will send a '''''SocketCommand("Host_NotifyPlayerUpdateResponse"...)''''' with the same '''''response ID''''', to acknowledge it has received the update.
+***  The '''Host''' will not perform another frame update, until it has received a response for the previous frame's position updates.
+***  This forces both systems into "lock step", and allows the game to adapt to a connection with lag spikes.
 
 
 
