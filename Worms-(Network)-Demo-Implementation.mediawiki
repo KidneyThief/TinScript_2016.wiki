@@ -2,7 +2,7 @@ For a more detailed description of how the TinScript is integrated into the TinQ
 
 Updating worm positions, using an array to track "occupied" positions, etc - all of these are basic programming elements - so instead, we'll focus on just the Network communication.
 
-==== worms.ts ====
+<b>worms.ts:</b>
 
 *  The same script runs on both '''Host''' and '''Client''', and they both have a "WormsGame" object that essentially drives the application.  There are a couple of concepts that will help decipher which system is executing what:
 ** To differentiate the code that explicitly needs to run on one system or the other, this namespace has a member '''''m_isHost''''', which is set when the two systems are first connected.
