@@ -204,7 +204,13 @@ Updating worm positions, using an array to track "occupied" positions, etc - all
 ***  Important to note, that each update call has a '''required response ID''', as the first parameter.
 ***  The '''Host''' will keep track of the latest '''required response ID''' value, and the '''Client''', upon receiving a '''''Client_NotifyPlayerUpdate(...)''''' call, will send a '''''SocketCommand("Host_NotifyPlayerUpdateResponse"...)''''' with the same '''''response ID''''', to acknowledge it has received the update.
 ***  The '''Host''' will not perform another frame update, until it has received a response for the previous frame's position updates.
-***  This forces both systems into "lock step", and allows the game to adapt to a connection with lag spikes.
+***  This forces both systems into "lock step", and allows the game to adapt to a poor connection, or lag spikes.
+* Game Over:
+**  The game is over when the '''Host''' determines that the one (or both) of the players has collided.
+**  The '''Host''' will both execute locally, and use a '''''SocketCommand(...)''''' to execute the function '''''NotifyGameOver(...)''''' on both systems.
+**  This sets the '''''WormsGame::m_gameStarted''''' member to false, for each system, causing the '''''WormsGame::OnUpdate()''''' to essentially pause execution.
+**  If the '''Host''' wishes to play again, pressing '''<nowiki><return></nowiki>''' will execute '''''SocketCommand("Client_NotifyRematchRequest");'''''
+**  If the '''Client''' then presses '''<nowiki><return></nowiki>''', this will execute '''''SocketCommand("Host_NotifyChallenge");''''', and we start all over again.
 
 
 
