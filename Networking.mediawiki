@@ -2,6 +2,7 @@ One of the features of TinScript is the ability to connect two Windows TinScript
 
 As a fun experiment, a new script has been added that demonstrates the Networking capabilities of TinScript.  While the [[TinQt Console (Debugger)|TinQt Console]] uses specific packet formats, custom for the debugger, the [[TinQt Demo|Worms (Network) Demo]] communicates between a '''Host''' and '''Client''' exclusively within script, primarily through the use of [[Networking#socketcommand|SocketCommand()]].
 
+
 === Connection Setup  ===
 
 *  As mentioned, both application instances must be Windows apps.
