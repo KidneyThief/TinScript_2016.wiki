@@ -59,7 +59,7 @@ Be sure to take a look at the [[asteroids-demo-implementation|implementation]] o
 *  Don't let it run off the edge of your window. 
 *  Have fun!
 
-Be sure to take a look at the [[TinQt-Demo#worms-network-demo-implementation|implementation]] overview, for examples on TinScript '''Network''' usage.
+Be sure to take a look at the [[Worms (Network) Demo Implementation|implementation]] overview, for examples on TinScript '''Network''' usage.
 
 -----
 
