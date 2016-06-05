@@ -29,7 +29,7 @@ With this simple framework, combined with TinScript, I created a very simple (bu
 *  Re-type '''''<small><font color="purple">StartAsteroids();</font></small>''''' at any time, to restart the game.
 *  Have fun!
 
-===== Asteroids Demo Implementation =====
+==== Asteroids Demo Implementation ====
 Be sure to take a look at the [[asteroids-demo-implementation|implementation]] overview, for examples on TinScript usage.
 
 === Worms (Network) Demo ===
@@ -60,5 +60,5 @@ Be sure to take a look at the [[asteroids-demo-implementation|implementation]] o
 *  Don't let it run off the edge of your window. 
 *  Have fun!
 
-===== Worms (Network) Demo Implementation =====
+==== Worms (Network) Demo Implementation ====
 Be sure to take a look at the [[Worms (Network) Demo Implementation|implementation]] overview, for examples on TinScript '''Network''' usage.
