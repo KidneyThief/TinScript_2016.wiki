@@ -1,0 +1,41 @@
+For a more detailed description of how the TinScript is integrated into the TinQt Demo cpp implementation, as well as a description of the registered functions, and base '''DefaultGame''' script implementation, visit the [[Asteroids Demo Implementation|Asteroids Demo Implementation]].
+
+Updating worm positions, using an array to track "occupied" positions, etc - all of these are basic programming elements - so instead, we'll focus on just the Network communication.
+
+==== worms.ts ====
+
+*  The same script runs on both '''Host''' and '''Client''', and they both have a "WormsGame" object that essentially drives the application.  There are a couple of concepts that will help decipher which system is executing what:
+** To differentiate the code that explicitly needs to run on one system or the other, this namespace has a member '''''m_isHost''''', which is set when the two systems are first connected.
+** Communication between the systems relies heavily on '''''SocketCommand(...)'''''
+**  In all cases, the function to be executed has a name beginning with the the system it's intended to be executed on.
+***  e.g.  '''''Host_NotifyPlayerMove()''''' is executed on the '''Host''', obviously sent from the '''Client'''.
+
+*  The initial connection:
+**  As mentioned in the instructions, the first step is for the '''Host''' to execute '''''StartWorms(...);'''''
+***  This creates the '''''WormsGame''''' object, setting the '''''m_isHost''''' to true
+***  It also issues the call to '''''SocketListen();''''', which places the app into a state listening for WinSock2 connections.
+**  The '''Client''' completes the connection by executing '''''ChallengeWorms(...);'''''
+***  This creates his '''''WormsGame''''' object, setting '''''m_isHost''''' to false.
+***  It also issues the call to '''''SocketConnect();''''' with the given IP Address, which, if all goes will, completes the WinSock2 connection between the two systems.
+
+*  Issuing move commands:
+**  Both systems receive key presses through '''''WormsGame::OnKeyEvent()'''''
+***  The '''Host''' system updates it's local player's move direction.
+***  The '''Client''' does this as well, but more importantly, it sends the move direction request to the '''Host''' by calling:  '''''SocketCommand("Host_NotifyPlayerMove", direction);'''''
+*  Update each frame:
+**  In order to ensure each system has exactly the same view of the game state (player positions, apples, collisions, ...), the game state is updated only on the '''Host'''.
+**  In the '''''WormsGame::OnUpdate()''''' method, the '''Host''', theoretically having received any '''''Host_NotifyPlayerMove()''''' requests from the '''Client''', will perform three tasks:
+***  Update each player position
+***  Determine if any apples were "eaten", and adjust the player length(s)
+***  Determine any player out of bounds, or collisions, ending the game.
+**  Assuming the game isn't over, the '''Host''' will issue a '''''SocketCommand("Client_NotifyPlayerUpdate",...);'''''', one for each player, to let the '''Client''' know the current position of the head, and the tail length of each player.
+***  Important to note, that each update call has a '''required response ID''', as the first parameter.
+***  The '''Host''' will keep track of the latest '''required response ID''' value, and the '''Client''', upon receiving a '''''Client_NotifyPlayerUpdate(...)''''' call, will send a '''''SocketCommand("Host_NotifyPlayerUpdateResponse"...)''''' with the same '''''response ID''''', to acknowledge it has received the update.
+***  The '''Host''' will not perform another frame update, until it has received a response for the previous frame's position updates.
+***  This forces both systems into "lock step", and allows the game to adapt to a poor connection, or lag spikes.
+* Game Over:
+**  The game is over when the '''Host''' determines that the one (or both) of the players has collided.
+**  The '''Host''' will both execute locally, and use a '''''SocketCommand(...)''''' to execute the function '''''NotifyGameOver(...)''''' on both systems.
+**  This sets the '''''WormsGame::m_gameStarted''''' member to false, for each system, causing the '''''WormsGame::OnUpdate()''''' to essentially pause execution.
+**  If the '''Host''' wishes to play again, pressing '''<nowiki><return></nowiki>''' will execute '''''SocketCommand("Client_NotifyRematchRequest");'''''
+**  If the '''Client''' then presses '''<nowiki><return></nowiki>''', this will execute '''''SocketCommand("Host_NotifyChallenge");''''', and we start all over again.
