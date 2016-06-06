@@ -27,6 +27,23 @@ Every CHashTable<> has two attributes to help control memory usage:
 **  Every '''''CHashTableEntry''''' is a fixed size class containing a pointer, a hash value, and linked list members.
 **  This means, you could if you choose, have one large pool of entries to be shared between all hash tables, regardless of type.
 
+==== CMemoryTracker ====
+
+At the top of '''integration.h''' is a define for '''MEMORY_TRACKER_ENABLE'''.  If this define is enabled, Two things will happen:
+*  All allocations (through TinAlloc()) will be tracked by type, and the current total for each allocation type can be retrieved.
+*  All objects are tracked by the script file/line from which they were created.
+**  You can then list the number of objects currently existing, that were created from each script location - useful for tracking leaks if you see an unusual number of objects from a location you didn't expect.
+**  You can search for the origin of a specific object - useful if you seen an object that perhaps shouldn't still exist - you can track down where it came from.
+There is a performance cost to this added integrity checking, which is why it requires a recompiled build to include the extra processing.
+
+The '''''CMemoryTracker''''' class provides access that you can extend from code, but there are three registered function currently available:
+*  '''''MemoryDumpTotals();'''''
+**  Prints out each allocation type, and the number of bytes currently allocated.
+*  '''''MemoryDumpObject();'''''
+** Prints out each script file/line, and the number of objects currently existing, that were created from that location.
+*  '''''<nowiki>MemoryFindObject(<object id>);</nowiki>'''''
+**  If the object exist, prints the script/file location from which it was created.
+
 ==== Memory Map ====
 
 Below is a memory map of TinScript, beginning with the (self contained) CScriptContext.
