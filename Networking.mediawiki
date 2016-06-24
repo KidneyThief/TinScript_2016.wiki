@@ -48,3 +48,20 @@ There are still some things to note:
 *  '''''SocketSend()''''' can send any string - a variable declaration, multiple statements, etc...
 *  '''''SocketCommand()'''''  specifically formats the arguments into a single function call, inserting the parenthesis, commas between arguments, and concluding semi-colon.
 *  '''''SocketCommand()''''' will construct the statement by converting every argument to a string, delineated by the rarely used back-quote character.  If you use this character yourself, the statement will probably not compile.
+
+=== SocketExec() ===
+
+As development continues, a third option for executing commands remotely has been added.  The syntax is almost the same:
+*  '''''<nowiki>SocketExec(hash(<function name>), arg1, arg2, ... arg7)</nowiki>'''''
+** Notice that instead of the first argument being the string name for the function, it's now hash.
+
+So what's the difference?  Performance!  A quick recap of the three options:
+*  '''''<nowiki>SocketSend(<command string>);</nowiki>'''''
+**  Multiple statements, variable declarations, you can even define a function remotely using this method.
+*  '''''<nowiki>SocketCommand(<function name>, <arg1>, ... <arg7>);</nowiki>'''''
+**  Formats the arguments into a function call statement, eliminating the excessive nesting of quotes and parenthesis.
+In both of the above, a string is sent to the remote target, and then parsed, compiled, and then executed through the virtual machine.
+*  '''''<nowiki>SocketExec(hash(<function name>), <arg1>, ... <arg7>);</nowiki>'''''
+**  Almost the same format, but this creates a command, queued directly to the scheduler, so it completely eliminates the need for parsing, compiling, and the use of the virtual machine to construct the function call.
+So is there still a reason to use '''''SocketCommand()'''''?  No, and it will probably soon be removed.
+
