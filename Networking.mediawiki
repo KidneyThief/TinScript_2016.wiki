@@ -36,32 +36,15 @@ Before describing how to use the above commands to connect two TinScript applica
 **  '''''SocketSend("Print(`Hello!`);");'''''
 **  The '''target''' console output will be the one to display '''Hello!'''
 
-=== SocketCommand() ===
-
-In the above example for '''''SocketSend("Print(`Hello!`);");''''', we see the typical, and clumsy nesting of a statement within a statement, and nested string delineators.  In order to clean up the readability for sending commands remotely,  we can use a simpler syntax through '''''<nowiki>SocketCommand(<function name>, <arg 0>, <arg 1>, ...)</nowiki>'''''
-*  The convoluted syntax of:
-** '''''SocketSend("Print(`Hello!`);");'''''
-*  Now becomes:
-** '''''SocketCommand("Print", "Hello!");'''''
-
-There are still some things to note:
-*  '''''SocketSend()''''' can send any string - a variable declaration, multiple statements, etc...
-*  '''''SocketCommand()'''''  specifically formats the arguments into a single function call, inserting the parenthesis, commas between arguments, and concluding semi-colon.
-*  '''''SocketCommand()''''' will construct the statement by converting every argument to a string, delineated by the rarely used back-quote character.  If you use this character yourself, the statement will probably not compile.
-
 === SocketExec() ===
 
-As development continues, a third option for executing commands remotely has been added.  The syntax is almost the same:
+While '''''SocketSend()''''' can be used to send any string to be executed remotely, it requires parsing, compiling, and executing through the virtual machine.  '''''SocketExec()''''' is specifically optimized to execute a function remotely.
 *  '''''<nowiki>SocketExec(hash(<function name>), arg1, arg2, ... arg7)</nowiki>'''''
 ** Notice that instead of the first argument being the string name for the function, it's now hash.
 
-So what's the difference?  Performance!  A quick recap of the three options:
+So what's the difference?  Performance:
 *  '''''<nowiki>SocketSend(<command string>);</nowiki>'''''
 **  Multiple statements, variable declarations, you can even define a function remotely using this method.
-*  '''''<nowiki>SocketCommand(<function name>, <arg1>, ... <arg7>);</nowiki>'''''
-**  Formats the arguments into a function call statement, eliminating the excessive nesting of quotes and parenthesis.
-In both of the above, a string is sent to the remote target, and then parsed, compiled, and then executed through the virtual machine.
 *  '''''<nowiki>SocketExec(hash(<function name>), <arg1>, ... <arg7>);</nowiki>'''''
-**  Almost the same format, but this creates a command, queued directly to the scheduler, so it completely eliminates the need for parsing, compiling, and the use of the virtual machine to construct the function call.
-So is there still a reason to use '''''SocketCommand()'''''?  No, and it will probably soon be removed.
-
+**  This can only be used to call a function, but it uses the scheduler (similar to the '''''execute''''' keyword), and doesn't require parsing or compiling.
+**  An additional optimization - when '''''SocketExec()''''' is used by the host, the arguments are sent to the target as strings, and converted by the target.  When the target detects the arguments require conversion, under the hood, it sends a packet containing the function signature back to the host - so the *next* time the same function is called remotely, the arguments are converted by the host, saving both network bandwidth, and removing the need for the conversion.
