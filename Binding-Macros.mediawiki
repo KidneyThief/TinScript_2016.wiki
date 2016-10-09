@@ -65,7 +65,7 @@ As with global variables, the macros to register global functions are almost ide
 ***  '''''int32 UnitTest_MultiplyBy2(int32 number);'''''
 ***  '''''CVector3f UnitTest_V3fNormalize(CVector3f v0);'''''
 
-=== NEW Function and Method Registration ===
+=== '''''NEW Function and Method Registration''''' ===
 
 With the addition of variadic templates in cx11, I've added a new simpler macro for function and method registration, that doesn't require you to specify the signature of the method as the original macros did.  The original macros are still supported, and if you build on a system that doesn't support variadic templates, simply remove the '''''#include "variadicclasses.h"''''' from the source file '''''TinRegistration.h'''''.
 
