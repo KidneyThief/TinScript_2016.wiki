@@ -69,7 +69,7 @@ As with global variables, the macros to register global functions are almost ide
 
 With the addition of variadic templates in cx11, I've added a new simpler macro for function and method registration, that doesn't require you to specify the signature of the method as the original macros did.  The original macros are still supported, and if you build on a system that doesn't support variadic templates, simply remove the '''''#include "variadicclasses.h"''''' from the source file '''''TinRegistration.h'''''.
 
-*  '''''<nowiki>REGISTER_FUNCTION(<script name>, <method name>);</nowiki>'''''
+*  '''''<nowiki>REGISTER_FUNCTION(<script name>, <function name>);</nowiki>'''''
 *  '''''<nowiki>REGISTER_METHOD(<class name>, <script name>, <method name>);</nowiki>'''''
 
 There are a few rules that will cause compile errors:
