@@ -65,6 +65,17 @@ As with global variables, the macros to register global functions are almost ide
 ***  '''''int32 UnitTest_MultiplyBy2(int32 number);'''''
 ***  '''''CVector3f UnitTest_V3fNormalize(CVector3f v0);'''''
 
+=== NEW Function and Method Registration ===
+
+With the addition of variadic templates in cx11, I've added a new simpler macro for function and method registration, that doesn't require you to specify the signature of the method as the original macros did.  The original macros are still supported, and if you build on a system that doesn't support variadic templates, simply remove the '''''#include "variadicclasses.h"''''' from the source file '''''TinRegistration.h'''''.
+
+*  '''''<nowiki>REGISTER_FUNCTION(<script name>, <method name>);</nowiki>'''''
+*  '''''<nowiki>REGISTER_METHOD(<class name>, <script name>, <method name>);</nowiki>'''''
+
+There are a few rules that will cause compile errors:
+*  The new macros don't allow the same method or function name to be registered twice.  If a base class registers a virtual method, there is no need to register the method from the derived class as well - but being virtual, the derived method will be called correctly.
+*  This also includes overloaded methods - because the signatures are inferred with the new macros, you'll have to use the original macros and explicitly specify the signature that matches the script name for the method/function you're trying to register.
+
 === Enum Registration ===
 
 If you consider an enum to be a set of named integer constants, it would be convenient to have the same access from script.  In fact, even in C++, it can be convenient to have an array of const char* enum_strings[], where each an enum value used to index into the array, will be the string corresponding to the enum name.  C# handles this with its .ToString() conversion, but C++ isn't so lucky.
