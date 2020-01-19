@@ -2,3 +2,10 @@
 * Demo the environment:
 ** ListFunctions();
 ** Print("hello world"); // use tab complete
+** SetDebugParseTree(true);
+** Print(2 + 3 * 5); // show the Mult node is leaf, as per operator precedence
+** SetDebugCodeBlock(true);
+** Print(2 + 3 * 5); // Push 2, then show the Mult happens first, push 3, push 5...  then Add
+** SetDebugTrace(true);
+** Print(2 + 3 * 5);
+** Edit demo.ts // and continue to use this to develop a script
