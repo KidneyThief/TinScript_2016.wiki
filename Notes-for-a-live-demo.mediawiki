@@ -8,4 +8,5 @@
 ** Print(2 + 3 * 5); // Push 2, then show the Mult happens first, push 3, push 5...  then Add
 ** SetDebugTrace(true);
 ** Print(2 + 3 * 5);
-** Edit demo.ts // and continue to use this to develop a script
+* Edit demo.ts // and continue to use this to develop a script
+** function MyClass::onCreate(string name) : ScriptObject 
