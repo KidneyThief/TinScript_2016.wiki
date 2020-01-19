@@ -1,3 +1,4 @@
 * Build the TinConsole Demo
 * Demo the environment:
-List Functions
+** ListFunctions();
+** Print("hello world"); // use tab complete
