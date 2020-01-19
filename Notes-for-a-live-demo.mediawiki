@@ -1,0 +1,3 @@
+* Build the TinConsole Demo
+* Demo the environment:
+List Functions
