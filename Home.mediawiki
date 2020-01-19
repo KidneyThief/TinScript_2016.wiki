@@ -9,6 +9,7 @@ This is a lightweight scripting language, using a C++ lite syntax (no pointers, 
 * [[TinQt Demo]]
 * [[TinQt Console (Debugger)]]
 * [[TinQt Console (IDE)]]
+* [[Notes for a live demo]]
 
 === Language Elements ===
 * [[Types]]
