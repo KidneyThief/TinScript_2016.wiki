@@ -9,6 +9,7 @@
 ** SetDebugTrace(true);
 ** Print(2 + 3 * 5);
 * Edit demo.ts // and continue to use this to develop a script
+**<br>'''''<small><font color=purple>void TestBase::OnCreate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int self.new_member = 15;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.TestNewMember(); // calls the method implemented below<br>}<br>void TestBase::TestNewMember()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print(self.new_member);  // prints 15<br>}</font></small>'''''
 ** '''''void MyClass::OnCreate(string name)
 {
 int self.myMember = 50;
