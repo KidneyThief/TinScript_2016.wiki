@@ -1,13 +1,13 @@
 * Build the TinConsole Demo
 * Demo the environment:
-** ListFunctions();
-** Print("hello world"); // use tab complete
-** SetDebugParseTree(true);
-** Print(2 + 3 * 5); // show the Mult node is leaf, as per operator precedence
-** SetDebugCodeBlock(true);
-** Print(2 + 3 * 5); // Push 2, then show the Mult happens first, push 3, push 5...  then Add
-** SetDebugTrace(true);
-** Print(2 + 3 * 5);
+** '''''<small><font color=purple>ListFunctions();''''''
+** '''''<small><font color=purple>Print("hello world"); // use tab complete'''''
+** '''''<small><font color=purple>SetDebugParseTree(true);'''''
+** '''''<small><font color=purple>Print(2 + 3 * 5); // show the Mult node is leaf, as per operator precedence'''''
+** '''''<small><font color=purple>SetDebugCodeBlock(true);'''''
+** '''''<small><font color=purple>Print(2 + 3 * 5); // Push 2, then show the Mult happens first, push 3, push 5...  then Add'''''
+** '''''<small><font color=purple>SetDebugTrace(true);'''''
+** '''''<small><font color=purple>Print(2 + 3 * 5);'''''
 * Edit demo.ts // and continue to use this to develop a script
 **'''''<small><font color=purple>void MyClass::OnCreate(string name)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.myMember = 50;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("My new object: ", self.GetObjectName());<br>}'''''
 ** object my_obj = create MyClass("foo"); // all constructors take a single 'name' arg
