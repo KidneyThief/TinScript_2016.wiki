@@ -1,6 +1,6 @@
 * Build the TinConsole Demo
 * Demo the environment:
-** '''''<small><font color=purple>ListFunctions();''''''
+** '''''<small><font color=purple>ListFunctions();'''''
 ** '''''<small><font color=purple>Print("hello world"); // use tab complete'''''
 ** '''''<small><font color=purple>SetDebugParseTree(true);'''''
 ** '''''<small><font color=purple>Print(2 + 3 * 5); // show the Mult node is leaf, as per operator precedence'''''
