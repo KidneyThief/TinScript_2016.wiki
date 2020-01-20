@@ -25,3 +25,6 @@
 ** '''''<small><font color=purple>UnPause();'''''
 ** Create a names object, which overrides a specific method
 **'''''<small><font color=purple>void Bob::OnUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Bob's private update");<br>&nbsp;&nbsp;&nbsp;&nbsp;MyClass::OnUpdate();<br>}'''''
+** '''''<small><font color=purple>create MyClass("Bob");'''''
+** '''''<small><font color=purple>ListObjects();'''''
+** '''''<small><font color=purple>2.OnUpdate();'''''
