@@ -15,5 +15,5 @@
 ** '''''<small><font color=purple>ListObjects();''''''
 ** '''''<small><font color=purple>2.ListMembers();''''''
 ** '''''<small><font color=purple>2.ListMethods();''''''
-**'''''<small><font color=purple>void MyClass::OnUpdate(string name)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.myMember = 50;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Simulation time: ", GetSimTime());<br>&nbsp;&nbsp;&nbsp;&nbsp;schedule(1000, self, hash("OnUpdate"));<br>}'''''
+**'''''<small><font color=purple>void MyClass::OnUpdate(string name)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Simulation time: ", GetSimTime());<br>&nbsp;&nbsp;&nbsp;&nbsp;schedule(1000, self, hash("OnUpdate"));<br>}'''''
 
