@@ -9,8 +9,7 @@
 ** SetDebugTrace(true);
 ** Print(2 + 3 * 5);
 * Edit demo.ts // and continue to use this to develop a script
-**'''''<small><font color=purple>void TestBase::OnCreate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int self.new_member = 15;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.TestNewMember(); // calls the method implemented below<br>}<br>void TestBase::TestNewMember()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print(self.new_member);  // prints 15<br>}</font></small>'''''
-**'''''<small><font color=purple>void MyClass::OnCreate(string name)<br>&nbsp;{&nbsp;int self.myMember = 50;&nbsp;Print("My new object: ", self.GetObjectName());&nbsp;} '''''
+**'''''<small><font color=purple>void MyClass::OnCreate(string name)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.myMember = 50;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("My new object: ", self.GetObjectName());<br>}'''''
 ** object my_obj = create MyClass("foo"); // all constructors take a single 'name' arg
 ** ListObjects();
 ** 2.ListMembers();
