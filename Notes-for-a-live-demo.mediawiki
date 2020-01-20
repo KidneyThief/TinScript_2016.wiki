@@ -19,3 +19,7 @@
 **'''''<small><font color=purple>void MyClass::OnUpdate(string name)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Simulation time: ", GetSimTime());<br>&nbsp;&nbsp;&nbsp;&nbsp;schedule(1000, self, hash("OnUpdate"));<br>}'''''
 ** '''''<small><font color=purple>1.ListMethods();''''' // note the new method is already hooked up
 ** '''''<small><font color=purple>1.OnUpdate();''''' // note the update thread is now running
+** '''''<small><font color=purple>Pause();'''''
+** '''''<small><font color=purple>ListSchedules();'''''
+** '''''<small><font color=purple>CancelSchedule(ReqID);'''''
+** '''''<small><font color=purple>UnPause();'''''
