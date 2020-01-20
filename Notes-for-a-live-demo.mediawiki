@@ -10,16 +10,18 @@
 ** '''''<small><font color=purple>Print(2 + 3 * 5);'''''
 * Edit demo.ts // and continue to use this to develop a script
 ** "Special" class definition/constructor
-**'''''<small><font color=purple>void MyClass::OnCreate(string name)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.myMember = 50;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("My new object: ", self.GetObjectName());<br>}'''''
+**'''''<small><font color=purple>void MyClass::OnCreate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.myMember = 50;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("My new object: ", self.GetObjectName());<br>}'''''
 ** '''''<small><font color=purple>object my_obj = create MyClass("foo");''''' // all constructors take a single 'name' arg
 ** '''''<small><font color=purple>ListObjects();''''''
 ** '''''<small><font color=purple>2.ListMembers();''''''
 ** '''''<small><font color=purple>2.ListMethods();''''''
 ** Add a method to the class
-**'''''<small><font color=purple>void MyClass::OnUpdate(string name)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Simulation time: ", GetSimTime());<br>&nbsp;&nbsp;&nbsp;&nbsp;schedule(1000, self, hash("OnUpdate"));<br>}'''''
+**'''''<small><font color=purple>void MyClass::OnUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Simulation time: ", GetSimTime());<br>&nbsp;&nbsp;&nbsp;&nbsp;schedule(1000, self, hash("OnUpdate"));<br>}'''''
 ** '''''<small><font color=purple>1.ListMethods();''''' // note the new method is already hooked up
 ** '''''<small><font color=purple>1.OnUpdate();''''' // note the update thread is now running
 ** '''''<small><font color=purple>Pause();'''''
 ** '''''<small><font color=purple>ListSchedules();'''''
 ** '''''<small><font color=purple>CancelSchedule(ReqID);'''''
 ** '''''<small><font color=purple>UnPause();'''''
+** Create a names object, which overrides a specific method
+**'''''<small><font color=purple>void Bob::OnUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Bob's private update");<br>&nbsp;&nbsp;&nbsp;&nbsp;MyClass::OnUpdate();<br>}'''''
