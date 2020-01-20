@@ -9,11 +9,10 @@
 ** SetDebugTrace(true);
 ** Print(2 + 3 * 5);
 * Edit demo.ts // and continue to use this to develop a script
-** <pre>void MyClass::OnCreate(string name)
-{
+** <code>void MyClass::OnCreate(string name)<br>{
 int self.myMember = 50;
 Print("My new object: ", self.GetObjectName());
-} </pre>
+} </code>
 ** object my_obj = create MyClass("foo"); // all constructors take a single 'name' arg
 ** ListObjects();
 ** 2.ListMembers();
