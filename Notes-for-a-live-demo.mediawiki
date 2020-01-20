@@ -9,4 +9,4 @@
 ** SetDebugTrace(true);
 ** Print(2 + 3 * 5);
 * Edit demo.ts // and continue to use this to develop a script
-** function MyClass::onCreate(string name) : ScriptObject 
+** void MyClass::OnCreate(string name) { Print("My new object: ", self.GetObjectName()); }
