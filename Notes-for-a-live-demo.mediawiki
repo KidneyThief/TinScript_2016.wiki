@@ -15,7 +15,7 @@
 ** '''''<small><font color=purple>ListObjects();''''''
 ** '''''<small><font color=purple>2.ListMembers();''''''
 ** '''''<small><font color=purple>2.ListMethods();''''''
-** Add a method to the class
+* Add a method to the class
 **'''''<small><font color=purple>void MyClass::OnUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Simulation time: ", GetSimTime());<br>&nbsp;&nbsp;&nbsp;&nbsp;schedule(1000, self, hash("OnUpdate"));<br>}'''''
 ** '''''<small><font color=purple>1.ListMethods();''''' // note the new method is already hooked up
 ** '''''<small><font color=purple>1.OnUpdate();''''' // note the update thread is now running
@@ -23,7 +23,7 @@
 ** '''''<small><font color=purple>ListSchedules();'''''
 ** '''''<small><font color=purple>CancelSchedule(ReqID);'''''
 ** '''''<small><font color=purple>UnPause();'''''
-** Create a names object, which overrides a specific method
+* Create a names object, which overrides a specific method
 **'''''<small><font color=purple>void Bob::OnUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Bob's private update");<br>&nbsp;&nbsp;&nbsp;&nbsp;MyClass::OnUpdate();<br>}'''''
 ** '''''<small><font color=purple>create MyClass("Bob");'''''
 ** '''''<small><font color=purple>ListObjects();'''''
