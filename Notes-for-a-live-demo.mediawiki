@@ -10,3 +10,4 @@
 ** Print(2 + 3 * 5);
 * Edit demo.ts // and continue to use this to develop a script
 ** void MyClass::OnCreate(string name) { Print("My new object: ", self.GetObjectName()); }
+** object my_obj = create MyClass("foo"); // all constructors take a single 'name' arg
