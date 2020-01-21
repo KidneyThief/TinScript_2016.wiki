@@ -10,7 +10,7 @@
 ** '''''<small><font color=purple>Print(2 + 3 * 5);'''''
 * Edit demo.ts // and continue to use this to develop a script
 ** "Special" class definition/constructor
-**'''''<small><font color=purple>void MyClass::OnCreate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.myMember = 50;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("My new object: ", self.GetObjectName());<br>}'''''
+**'''''<small><font color=purple>void MyClass::OnCreate() : CScriptObject<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.myMember = 50;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("My new object: ", self.GetObjectName());<br>}'''''
 ** '''''<small><font color=purple>object my_obj = create MyClass("foo");''''' // all constructors take a single 'name' arg
 ** '''''<small><font color=purple>ListObjects();''''''
 ** '''''<small><font color=purple>my_obj.ListMembers();''''''
