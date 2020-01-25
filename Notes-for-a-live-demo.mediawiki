@@ -43,6 +43,6 @@
 * '''''<small><font color=purple>int req = DrawText(ball, "100 150 0", "Ball!", 0xff0000ff);'''''
 * '''''<small><font color=purple>int req = CancelDrawRequests(ball);'''''
 * With those four functions...
-** Exec("asteroids.ts");
-** StartGame();
+** '''''<small><font color=purple>Exec("asteroids.ts");'''''
+** '''''<small><font color=purple>StartAsteroids();'''''
 
