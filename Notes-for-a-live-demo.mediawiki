@@ -23,8 +23,10 @@
 ** '''''<small><font color=purple>ListSchedules();'''''
 ** '''''<small><font color=purple>CancelSchedule(ReqID);'''''
 ** '''''<small><font color=purple>UnPause();'''''
-* Create a names object, which overrides a specific method
-**'''''<small><font color=purple>void Bob::OnUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Bob's private update");<br>&nbsp;&nbsp;&nbsp;&nbsp;MyClass::OnUpdate();<br>}'''''
+* Create an OnCreate(), which "derives a class"
+**'''''<small><font color=purple>void MyCharacter::OnCreate() : CScriptObject<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;int self.myHealth= self.myMember * 2;<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("My new Character: ", self.GetObjectName());<br>}'''''
+* Create a named object, which overrides a specific method
+**'''''<small><font color=purple>void Bob::OnUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;Print("Bob's private update");<br>&nbsp;&nbsp;&nbsp;&nbsp;MyCharacter::OnUpdate();<br>}'''''
 ** '''''<small><font color=purple>create MyClass("Bob");'''''
 ** '''''<small><font color=purple>ListObjects();'''''
 ** '''''<small><font color=purple>my_obj.OnUpdate();'''''
