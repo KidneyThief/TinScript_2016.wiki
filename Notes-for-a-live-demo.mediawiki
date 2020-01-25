@@ -35,7 +35,7 @@
 -----
 * Build the TinQt Demo
 * Create a "ball" class:
-**'''''<small><font color=purple>void Ball::OnCreate() : CScriptObject<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;vector3f self.myPosition;<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>}'''''
+**'''''<small><font color=purple>void Ball::OnCreate() : CScriptObject<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;vector3f self.myPosition;<br>}'''''
 ** '''''<small><font color=purple>object ball = create Ball();'''''
 * Four bound functions:
-* int req = DrawCircle(ball, "100 100 0", 50, 0xff00ff00);
+* '''''<small><font color=purple>int req = DrawCircle(ball, "100 100 0", 50, 0xff00ff00);''''
