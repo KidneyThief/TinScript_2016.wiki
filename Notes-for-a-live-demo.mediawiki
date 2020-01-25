@@ -1,3 +1,4 @@
+-----
 * Build the TinConsole Demo
 * Demo the environment:
 ** '''''<small><font color=purple>ListFunctions();'''''
@@ -30,5 +31,6 @@
 ** '''''<small><font color=purple>create MyCharacter("Bob");'''''
 ** '''''<small><font color=purple>ListObjects();'''''
 ** '''''<small><font color=purple>my_obj.OnUpdate();'''''
+
 -----
-Build the TinQt Demo
+* Build the TinQt Demo
