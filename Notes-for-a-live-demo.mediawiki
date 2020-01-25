@@ -45,4 +45,5 @@
 * With those four functions...
 ** '''''<small><font color=purple>Exec("asteroids.ts");'''''
 ** '''''<small><font color=purple>StartAsteroids();'''''
+** Notes on the implementation: [[Asteroids-Demo-Implementation]]
 
