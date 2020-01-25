@@ -30,3 +30,5 @@
 ** '''''<small><font color=purple>create MyCharacter("Bob");'''''
 ** '''''<small><font color=purple>ListObjects();'''''
 ** '''''<small><font color=purple>my_obj.OnUpdate();'''''
+---
+Build the TinQt Demo
