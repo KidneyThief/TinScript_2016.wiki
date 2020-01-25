@@ -39,3 +39,6 @@
 ** '''''<small><font color=purple>object ball = create Ball();'''''
 * Four bound functions:
 * '''''<small><font color=purple>int req = DrawCircle(ball, "100 100 0", 50, 0xff00ff00);'''''
+* '''''<small><font color=purple>int req = DrawLine(ball, "100 100 0", "250 250 0", 0xff00ff00);'''''
+* '''''<small><font color=purple>int req = DrawText(ball, "100 150 0", "Ball!", 0xff0000ff);'''''
+
