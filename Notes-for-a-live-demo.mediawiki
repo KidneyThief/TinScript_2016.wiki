@@ -42,6 +42,8 @@
 ** '''''<small><font color=purple>int req = DrawLine(ball, "100 100 0", "250 250 0", 0xff00ff00);'''''
 ** '''''<small><font color=purple>int req = DrawText(ball, "100 150 0", "Ball!", 0xff0000ff);'''''
 ** '''''<small><font color=purple>int req = CancelDrawRequests(ball);'''''
+* Add an update:
+** '''''<small><font color=purple>void Ball::OnUpdate()<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp;CancelDrawRequests(self);<br>&nbsp;&nbsp;&nbsp;&nbsp;self.myPosition:x += 2;<br>&nbsp;&nbsp;&nbsp;&nbsp;DrawCircle(self, self.myPosition, 50, 0xff0000ff);<br>&nbsp;&nbsp;&nbsp;&nbsp;schedule(self, 1, hash("OnUpdate"));<br>}'''''
 * With those four functions...
 ** '''''<small><font color=purple>Exec("asteroids.ts");'''''
 ** '''''<small><font color=purple>StartAsteroids();'''''
