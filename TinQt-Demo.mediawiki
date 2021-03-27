@@ -8,7 +8,7 @@ With this simple framework, combined with TinScript, I created a very simple (bu
 ** The package you want is Qt/5.3/msvc2013
 * In order to make things simple, you'll need to make two changes to your environment:
 ** Add the environment variable:  QT_ROOT = <nowiki><your install path>/Qt/5.3/msvc2013</nowiki>
-** Add to your PATH environment variable:  <nowiki><your install path>/QT/5/3/msvc2013/bin</nowiki>
+** Add to your PATH environment variable:  <nowiki><your install path>/QT/5.3/msvc2013/bin</nowiki>
 * Navigate to //TinScript_2016/TinQtDemo
 * Open the TinQtDemo.sln (in VS 2013, or VS 2015), and build (I recommend the Debug configuration)
 * We have two demo scripts, you can choose either to explore the features of TinScript
