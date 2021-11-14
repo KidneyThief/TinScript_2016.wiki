@@ -11,6 +11,8 @@ With this simple framework, combined with TinScript, I created a very simple (bu
 ** Add to your PATH environment variable:  <nowiki><your install path>/QT/5.3/msvc2013/bin</nowiki>
 * Navigate to //TinScript_2016/TinQtDemo
 * Open the TinQtDemo.sln (in VS 2013, or VS 2015), and build (I recommend the Debug configuration)
+** You can use VS 2019, be sure to accept when it asks to convert the solution and projects to v142
+** NOTE:  update Source/integration.h to set the #define PLATFORM_VS_2019 1, or you'll get compile errors for REGISTER_METHOD()
 * We have two demo scripts, you can choose either to explore the features of TinScript
 
 === Asteroids Demo ===
