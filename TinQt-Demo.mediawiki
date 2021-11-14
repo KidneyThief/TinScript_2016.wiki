@@ -5,7 +5,7 @@ With this simple framework, combined with TinScript, I created a very simple (bu
 * Download the TinScript_2016 zip file https://github.com/KidneyThief/TinScript_2016/archive/master.zip
 * Install Qt (version 5.3) installation from http://www.qt.io/download
 ** Or possibly https://download.qt.io/new_archive/qt/5.3/5.3.2/
-** The package you want is Qt/5.3/msvc2013
+** The package you want is Qt/5.3/msvc2013  (specifically, the 32-bit installation)
 * In order to make things simple, you'll need to make two changes to your environment:
 ** Add the environment variable:  QT_ROOT = <nowiki><your install path>/Qt/5.3/msvc2013</nowiki>
 ** Add to your PATH environment variable:  <nowiki><your install path>/QT/5.3/msvc2013/bin</nowiki>
