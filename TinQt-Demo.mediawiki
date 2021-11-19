@@ -12,7 +12,10 @@ With this simple framework, combined with TinScript, I created a very simple (bu
 * Navigate to //TinScript_2016/TinQtDemo
 * Open the TinQtDemo.sln (in VS 2013, or VS 2015), and build (I recommend the Debug configuration)
 ** You can use VS 2019, be sure to accept when it asks to convert the solution and projects to v142
-** NOTE:  update Source/integration.h to set the #define PLATFORM_VS_2019 1, or you'll get compile errors for REGISTER_METHOD()
+** NOTE:  update Source/integration.h to set the #define PLATFORM_VS_2019 1, or you'll get compile errors for REGISTER_METHOD()**
+** You can use VS 2022 as well, but you may need to install separately, the 2013 VS redistributable pack from:
+*** https://www.microsoft.com/en-us/download/details.aspx?id=40784
+*** the error will be related to TinQtMOC.bat, for a missing MSVCP120.dll file
 * We have two demo scripts, you can choose either to explore the features of TinScript
 
 === Asteroids Demo ===
